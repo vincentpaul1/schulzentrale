@@ -39,6 +39,7 @@ ol.steps span{color:var(--mute);font-size:15px}
 .log .item:first-child{border-top:0;padding-top:0}
 .log .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .log .d{font-size:13px;color:var(--mute)}
+.log .sub{font-size:14px;color:var(--mute);margin-top:2px}
 .log ul{margin:6px 0 0;padding-left:20px;font-size:15px}
 .note{font-size:14px;color:var(--mute);margin-top:12px}
 code{font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--blue-soft);color:var(--ink);padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px}
@@ -52,7 +53,7 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
   <p class="lead">Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.</p>
   <div class="dl">
     <a class="btn" id="dlBtn" href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Herunterladen</a>
-    <div class="ver">Version <b id="vNum">1.1</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · Mac und Windows (Test) mit der Claude-App</div>
+    <div class="ver">Version <b id="vNum">1.2</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · Mac und Windows (Test) mit der Claude-App</div>
   </div>
 
   <section>
@@ -104,12 +105,13 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
   <section>
     <h2>Termine der Stufe</h2>
     <div class="card log" id="termine"><span class="d">Lade …</span></div>
-    <p class="note">Diese Termine kommen automatisch in die App, Prüfungstermine nur bei passenden Fächern.</p>
+    <p class="note">Diese Termine kommen automatisch in die App, Prüfungstermine nur bei deinen Abifächern. GK-Prüfungen gelten nur für das 3. Abifach (schriftlich), beim mündlichen 4. Fach zeigt die App keinen schriftlichen Termin. Nachschreibetermine: 10. bis 24. Mai 2027.</p>
   </section>
 
   <section>
     <h2>Was ist neu</h2>
-    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.1</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: „Einrichtung &amp; Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt</li><li>Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten</li><li>Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)</li><li>Neu: Nach jedem Update zeigt die App, was neu ist</li><li>Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern</li><li>Neu: Dunkles Design, passend zur Systemeinstellung</li><li>Neu: Erste Windows-Version (Testphase)</li></ul></div>
+    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.2</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung &amp; Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung</li><li>Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)</li><li>Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine</li><li>Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender</li><li>Behoben: Links öffnen unter Windows wieder</li></ul></div>
+<div class="item"><div class="h"><b>Version 1.1</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: „Einrichtung &amp; Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt</li><li>Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten</li><li>Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)</li><li>Neu: Nach jedem Update zeigt die App, was neu ist</li><li>Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern</li><li>Neu: Dunkles Design, passend zur Systemeinstellung</li><li>Neu: Erste Windows-Version (Testphase)</li></ul></div>
 <div class="item"><div class="h"><b>Version 1.0</b><span class="d">18. Dezember 2026</span></div><ul><li>Erste Version auf der Download-Seite</li><li>Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt</li></ul></div></div>
   </section>
 
@@ -119,9 +121,19 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
  document.getElementById('vNum').textContent=j.version;document.getElementById('vDate').textContent=j.dateLabel||j.date;
  const f=j.file||'Schulzentrale-Mitschueler.html';const b=document.getElementById('dlBtn');b.href=f+'?v='+j.build;b.setAttribute('download',f)}).catch(()=>{});
-fetch('termine.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const el=document.getElementById('termine');const L=((j&&j.termine)||[]).filter(x=>x.d>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.d<b.d?-1:1);
- el.textContent='';if(!L.length){el.textContent='Gerade keine Termine eingetragen.';return}
- L.forEach(x=>{const it=document.createElement('div');it.className='item';const h=document.createElement('div');h.className='h';const b=document.createElement('b');b.textContent=x.t;const d=document.createElement('span');d.className='d';d.textContent=new Date(x.d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:'numeric'});h.append(b,d);it.append(h);el.append(it)})}).catch(()=>{});
+fetch('termine.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const el=document.getElementById('termine');el.textContent='';
+ const td=new Date().toISOString().slice(0,10);const all=((j&&j.termine)||[]).filter(x=>x.d>=td);
+ if(!all.length){el.textContent='Gerade keine Termine eingetragen.';return}
+ const fmtD=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
+ const row=(title,date,sub)=>{const it=document.createElement('div');it.className='item';const h=document.createElement('div');h.className='h';const b=document.createElement('b');b.textContent=title;const d=document.createElement('span');d.className='d';d.textContent=date;h.append(b,d);it.append(h);if(sub){const p=document.createElement('div');p.className='sub';p.textContent=sub;it.append(p)}el.append(it)};
+ const name=t=>t.replace(/^Abiturprüfung /,'').replace(/ (LK|GK).*$/,'');
+ const by={};all.forEach(x=>{const k=x.fach?x.d+'|exam':x.d+'|'+x.t;(by[k]=by[k]||[]).push(x)});
+ Object.keys(by).sort().forEach(k=>{const L=by[k];const d=L[0].d;
+  if(!L[0].fach){row(L[0].t,fmtD(d));return}
+  const lk=[...new Set(L.filter(x=>x.kurs==='LK').map(x=>name(x.t)))],gk=[...new Set(L.filter(x=>x.kurs==='GK').map(x=>name(x.t)))];
+  const both=lk.filter(n=>gk.includes(n)),onlyLK=lk.filter(n=>!gk.includes(n)),onlyGK=gk.filter(n=>!lk.includes(n));
+  const parts=[];if(both.length)parts.push(both.join(', ')+' (LK und GK)');if(onlyLK.length)parts.push(onlyLK.join(', ')+' (LK)');if(onlyGK.length)parts.push(onlyGK.join(', ')+' (GK)');
+  row('Abiturprüfung: '+parts.join(' · '),fmtD(d))})}).catch(()=>{});
 </script>
 </body>
 </html>

@@ -1,16 +1,14 @@
 {
-  "build": 2,
-  "version": "1.1",
+  "build": 3,
+  "version": "1.2",
   "date": "2026-12-18",
   "dateLabel": "18. Dezember 2026",
   "notes": [
-    "Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt",
-    "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten",
-    "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)",
-    "Neu: Nach jedem Update zeigt die App, was neu ist",
-    "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern",
-    "Neu: Dunkles Design, passend zur Systemeinstellung",
-    "Neu: Erste Windows-Version (Testphase)"
+    "Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung & Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung",
+    "Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)",
+    "Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine",
+    "Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender",
+    "Behoben: Links öffnen unter Windows wieder"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }

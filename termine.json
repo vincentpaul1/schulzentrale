@@ -78,7 +78,7 @@
   },
   {
    "d": "2027-04-15",
-   "t": "Abiturprüfung Spanisch GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Spanisch GK",
    "fach": "S",
    "kurs": "GK",
    "abi": true
@@ -92,7 +92,7 @@
   },
   {
    "d": "2027-04-16",
-   "t": "Abiturprüfung Biologie GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Biologie GK",
    "fach": "Bi",
    "kurs": "GK",
    "abi": true
@@ -106,7 +106,7 @@
   },
   {
    "d": "2027-04-16",
-   "t": "Abiturprüfung Informatik GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Informatik GK",
    "fach": "If",
    "kurs": "GK",
    "abi": true
@@ -120,70 +120,70 @@
   },
   {
    "d": "2027-04-19",
-   "t": "Abiturprüfung Erdkunde GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Erdkunde GK",
    "fach": "Ek",
    "kurs": "GK",
    "abi": true
   },
   {
    "d": "2027-04-19",
-   "t": "Abiturprüfung Ev. Religion GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Ev. Religion GK",
    "fach": "Er",
    "kurs": "GK",
    "abi": true
   },
   {
    "d": "2027-04-19",
-   "t": "Abiturprüfung Geschichte GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Geschichte GK",
    "fach": "Ge",
    "kurs": "GK",
    "abi": true
   },
   {
    "d": "2027-04-19",
-   "t": "Abiturprüfung Kath. Religion GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Kath. Religion GK",
    "fach": "Kr",
    "kurs": "GK",
    "abi": true
   },
   {
    "d": "2027-04-19",
-   "t": "Abiturprüfung Kunst GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Kunst GK",
    "fach": "Ku",
    "kurs": "GK",
    "abi": true
   },
   {
    "d": "2027-04-19",
-   "t": "Abiturprüfung Musik GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Musik GK",
    "fach": "Mu",
    "kurs": "GK",
    "abi": true
   },
   {
    "d": "2027-04-19",
-   "t": "Abiturprüfung Philosophie GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Philosophie GK",
    "fach": "Pl",
    "kurs": "GK",
    "abi": true
   },
   {
    "d": "2027-04-19",
-   "t": "Abiturprüfung Pädagogik GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Pädagogik GK",
    "fach": "Pa",
    "kurs": "GK",
    "abi": true
   },
   {
    "d": "2027-04-19",
-   "t": "Abiturprüfung SoWi GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung SoWi GK",
    "fach": "Sw",
    "kurs": "GK",
    "abi": true
   },
   {
    "d": "2027-04-20",
-   "t": "Abiturprüfung Physik GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Physik GK",
    "fach": "Ph",
    "kurs": "GK",
    "abi": true
@@ -197,7 +197,7 @@
   },
   {
    "d": "2027-04-21",
-   "t": "Abiturprüfung Chemie GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Chemie GK",
    "fach": "Ch",
    "kurs": "GK",
    "abi": true
@@ -211,7 +211,7 @@
   },
   {
    "d": "2027-04-26",
-   "t": "Abiturprüfung Latein GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Latein GK",
    "fach": "L",
    "kurs": "GK",
    "abi": true
@@ -225,7 +225,7 @@
   },
   {
    "d": "2027-04-27",
-   "t": "Abiturprüfung Deutsch GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Deutsch GK",
    "fach": "D",
    "kurs": "GK",
    "abi": true
@@ -239,7 +239,7 @@
   },
   {
    "d": "2027-04-30",
-   "t": "Abiturprüfung Englisch GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Englisch GK",
    "fach": "E",
    "kurs": "GK",
    "abi": true
@@ -253,7 +253,7 @@
   },
   {
    "d": "2027-05-03",
-   "t": "Abiturprüfung Französisch GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Französisch GK",
    "fach": "F",
    "kurs": "GK",
    "abi": true
@@ -267,7 +267,7 @@
   },
   {
    "d": "2027-05-05",
-   "t": "Abiturprüfung Mathematik GK (nur als 3. Abifach)",
+   "t": "Abiturprüfung Mathematik GK",
    "fach": "M",
    "kurs": "GK",
    "abi": true
