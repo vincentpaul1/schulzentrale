@@ -1,12 +1,11 @@
 {
-  "build": 8,
-  "version": "1.7",
+  "build": 9,
+  "version": "1.8",
   "date": "2026-12-18",
   "dateLabel": "18. Dezember 2026",
   "notes": [
-    "Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht",
-    "Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche",
-    "Neu: Modus pro Gerät umschaltbar unter „Einrichtung & Hilfe“: Automatisch, Einfach oder Voll"
+    "Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil & Fächer“ das Fach als „4. Fach“ wählen",
+    "Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
