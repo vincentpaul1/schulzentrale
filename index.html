@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schulzentrale – Download</title>
 <meta name="description" content="Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.">
+<meta name="theme-color" content="#2457c5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Schulzentrale">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -43,6 +51,15 @@ ol.steps span{color:var(--mute);font-size:15px}
 .log ul{margin:6px 0 0;padding-left:20px;font-size:15px}
 .note{font-size:14px;color:var(--mute);margin-top:12px}
 code{font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--blue-soft);color:var(--ink);padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+.two h3{font-size:15px;margin:0 0 6px}
+.two ul{margin:0;padding-left:18px;font-size:15px}
+.two .no li{color:var(--mute)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;font-weight:500;color:var(--mute);cursor:pointer}
+.tab[aria-selected=true]{background:var(--blue-soft);border-color:var(--blue-soft);color:var(--blue)}
+.pane[hidden]{display:none}
+.btn2{display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);color:var(--blue);border:0;font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;margin-top:12px}
 footer{margin-top:48px;font-size:13px;color:var(--mute)}
 </style>
 </head>
@@ -53,7 +70,7 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
   <p class="lead">Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.</p>
   <div class="dl">
     <a class="btn" id="dlBtn" href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Herunterladen</a>
-    <div class="ver">Version <b id="vNum">1.6</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · Mac und Windows (Test) mit der Claude-App</div>
+    <div class="ver">Version <b id="vNum">1.6</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · Mac und Windows (Test) mit der Claude-App, dazu Handy und iPad</div>
   </div>
 
   <section>
@@ -86,6 +103,60 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
         <li><div><b>Dein bestehendes Artifact aktualisieren</b><br><span>Zieh die Datei in einen Claude-Chat und schreib: <code>Aktualisiere mein Artifact „Schulzentrale“ mit dieser Datei.</code> Wichtig: kein neues Artifact anlegen. Nur so bleiben deine Aufgaben, Fächer und Noten erhalten.</span></div></li>
         <li><div><b>Zur Sicherheit vorher sichern</b><br><span>In der App unter „Einrichtung &amp; Hilfe“ auf „Backup speichern“. Falls doch etwas fehlt, holst du es mit „Backup laden“ zurück.</span></div></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="handy">
+    <h2>Auf dem Handy und iPad</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><div><b>Erst am Rechner einrichten</b><br><span>Die Schulzentrale wie oben beschrieben auf dem Mac oder Windows-PC anlegen und Untis, EduDocs und Teams verbinden. Der Rechner holt die Daten und gibt sie ans Handy weiter.</span></div></li>
+        <li><div><b>Claude-App aufs Handy</b><br><span>Die Claude-App aus dem App Store oder von Google Play laden und mit <b>demselben Konto</b> anmelden wie am Rechner.</span></div></li>
+        <li><div><b>Schulzentrale öffnen</b><br><span>In der Claude-App den Chat öffnen, in dem du die Schulzentrale angelegt hast, und auf das Artifact tippen. Stundenplan, Dalton, Aufgaben und Teams-Nachrichten sind dann dieselben wie am Rechner.</span></div></li>
+      </ol>
+      <p class="note">Aktuell ist das Handy immer dann, wenn die App am Rechner zuletzt lief. Am besten lässt du sie am Mac oder PC einfach geöffnet oder in der Menüleiste.</p>
+    </div>
+  </section>
+
+  <section id="ohne-rechner">
+    <h2>Nur Handy oder iPad, kein Computer?</h2>
+    <div class="card">
+      <p style="margin:0">Das geht auch, aber mit weniger Funktionen. Die Verbindungen zu den Schulservern brauchen einen Mac oder PC, ein Handy oder iPad allein darf sie nicht aufbauen.</p>
+      <ol class="steps" style="margin-top:14px">
+        <li><div><b>Datei laden</b><br><span>Oben auf „Herunterladen“ tippen. Die Datei landet in der App „Dateien“ (iPhone/iPad) bzw. unter „Downloads“ (Android).</span></div></li>
+        <li><div><b>In der Claude-App anlegen</b><br><span>Neuen Chat öffnen, die Datei über das Plus anhängen und denselben Satz wie bei „Installieren“ dazuschreiben.</span></div></li>
+      </ol>
+      <div class="two">
+        <div><h3>Geht</h3><ul><li>Aufgaben und To-dos</li><li>Abi-Checkliste und Lernplan</li><li>Termine der Stufe</li><li>Lernzettel aus Google Docs, Fotos und Uploads</li><li>Daltonpläne per Foto einsortieren</li><li>Claude-Assistent</li></ul></div>
+        <div class="no"><h3>Geht nicht automatisch</h3><ul><li>Stundenplan und Vertretungen aus Untis</li><li>Daltonpläne von Ankerplatz und Moodle</li><li>Teams- und Talk-Nachrichten</li><li>Schulordner (OneDrive)</li></ul></div>
+      </div>
+      <p class="note">Tipp: Wer zu Hause einen Familien-Computer hat, kann die App dort mit dem eigenen Claude-Konto einrichten. Dann bekommt auch das iPad alle Daten.</p>
+    </div>
+  </section>
+
+  <section id="homescreen">
+    <h2>Diese Seite auf den Home-Bildschirm</h2>
+    <div class="card">
+      <p style="margin:0 0 14px">So hast du Updates und Termine der Stufe mit einem Tipp parat.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-os="ios" aria-selected="true">iPhone und iPad</button>
+        <button class="tab" role="tab" data-os="android" aria-selected="false">Android</button>
+      </div>
+      <div class="pane" data-pane="ios">
+        <ol class="steps">
+          <li><div><b>In Safari öffnen</b><br><span>Diese Seite in Safari aufrufen.</span></div></li>
+          <li><div><b>Teilen tippen</b><br><span>Unten (iPhone) oder oben (iPad) auf das Teilen-Symbol, das Quadrat mit Pfeil nach oben.</span></div></li>
+          <li><div><b>„Zum Home-Bildschirm“</b><br><span>Etwas nach unten scrollen, antippen und mit „Hinzufügen“ bestätigen.</span></div></li>
+        </ol>
+      </div>
+      <div class="pane" data-pane="android" hidden>
+        <ol class="steps">
+          <li><div><b>In Chrome öffnen</b><br><span>Diese Seite in Chrome aufrufen.</span></div></li>
+          <li><div><b>Menü öffnen</b><br><span>Oben rechts auf die drei Punkte tippen.</span></div></li>
+          <li><div><b>„App installieren“</b><br><span>Oder „Zum Startbildschirm hinzufügen“ wählen und bestätigen.</span></div></li>
+        </ol>
+        <button class="btn2" id="instBtn" type="button" hidden>Jetzt installieren</button>
+      </div>
     </div>
   </section>
 
@@ -144,6 +215,19 @@ fetch('termine.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():nul
 /* Downloads als eigenes Ereignis zählen (ohne persönliche Daten, ohne Cookies) */
 document.getElementById('dlBtn').addEventListener('click',()=>{const v=(document.getElementById('vNum')||{}).textContent||'';
  try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'download-'+v.trim(),title:'Download Version '+v.trim(),event:true})}catch(_){}});
+</script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+(function(){const tabs=[...document.querySelectorAll('.tab')],panes=[...document.querySelectorAll('.pane')];
+ const pick=os=>{tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.os===os));panes.forEach(p=>p.hidden=p.dataset.pane!==os)};
+ tabs.forEach(t=>t.addEventListener('click',()=>pick(t.dataset.os)));
+ if(/android/i.test(navigator.userAgent))pick('android');
+ let ev=null;const b=document.getElementById('instBtn');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+ b.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true});
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(standalone){const h=document.getElementById('homescreen');if(h)h.hidden=true}
+})();
 </script>
 </body>
 </html>
