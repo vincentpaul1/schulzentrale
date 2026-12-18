@@ -1,13 +1,12 @@
 {
-  "build": 7,
-  "version": "1.6",
+  "build": 8,
+  "version": "1.7",
   "date": "2026-12-18",
   "dateLabel": "18. Dezember 2026",
   "notes": [
-    "Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“",
-    "Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen",
-    "Verbessert: Passwortfelder so breit wie die übrigen Felder",
-    "Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung & Hilfe → Teams → Anleitung)"
+    "Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht",
+    "Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche",
+    "Neu: Modus pro Gerät umschaltbar unter „Einrichtung & Hilfe“: Automatisch, Einfach oder Voll"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }

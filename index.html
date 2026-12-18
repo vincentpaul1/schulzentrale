@@ -60,6 +60,15 @@ code{font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--blue-soft);colo
 .tab[aria-selected=true]{background:var(--blue-soft);border-color:var(--blue-soft);color:var(--blue)}
 .pane[hidden]{display:none}
 .btn2{display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);color:var(--blue);border:0;font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;margin-top:12px}
+.need{margin:0;padding-left:20px}.need li{padding:3px 0}
+.why{margin:14px 0 0;font-size:15px;color:var(--mute)}.why b{color:var(--ink)}
+.small{font-size:15px;margin:0}
+.opt{font-size:12px;font-weight:600;color:var(--mute);background:var(--hover,#f1f3f6);padding:1px 8px;border-radius:99px;margin-left:4px}
+.copy{display:flex;gap:8px;align-items:flex-start;margin:6px 0 4px}.copy code{flex:1;margin-top:0;display:block;padding:8px 10px;line-height:1.45}
+.cpb{flex:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--blue);cursor:pointer}
+details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:500}details.more p{font-size:15px;color:var(--mute);margin:8px 0}details.more p b{color:var(--ink)}
+#log details.more .item:first-child{border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+a{color:var(--blue)}
 footer{margin-top:48px;font-size:13px;color:var(--mute)}
 </style>
 </head>
@@ -70,8 +79,21 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
   <p class="lead">Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.</p>
   <div class="dl">
     <a class="btn" id="dlBtn" href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Herunterladen</a>
-    <div class="ver">Version <b id="vNum">1.6</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · Mac und Windows (Test) mit der Claude-App, dazu Handy und iPad</div>
+    <div class="ver">Version <b id="vNum">1.7</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · läuft in der Claude-App</div>
   </div>
+
+  <section id="brauchst">
+    <h2>Das brauchst du</h2>
+    <div class="card">
+      <ul class="need">
+        <li><b>Ein Claude-Konto</b> und die <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude-App</a> für Mac oder Windows</li>
+        <li><b>Deine Untis-Daten</b> (wie in der Untis-App) und deinen <b>EduDocs-Zugang</b></li>
+        <li><b>Etwa 15 Minuten</b> für die Einrichtung</li>
+      </ul>
+      <p class="why"><b>Warum Claude?</b> Die Schulzentrale ist keine App aus dem App Store, sie läuft in Claude. Claude speichert deine Aufgaben und Fächer, verbindet sich mit Untis, Dalton und Moodle und ist der Assistent in der App, der Aufgaben findet und in deine Daltonstunden einplant.</p>
+      <p class="note">Kein Mac oder PC? Geht auch, mit weniger Funktionen: <a href="#ohne-rechner">Nur Handy oder iPad</a>.</p>
+    </div>
+  </section>
 
   <section>
     <h2>Was drin ist</h2>
@@ -83,54 +105,67 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
     </div>
   </section>
 
-  <section>
-    <h2>Installieren</h2>
+  <section id="einrichten">
+    <h2>Einrichten in 7 Schritten</h2>
     <div class="card">
       <ol class="steps">
-        <li><div><b>Datei herunterladen</b><br><span>Oben auf „Herunterladen“ tippen.</span></div></li>
-        <li><div><b>In Claude als Artifact anlegen</b><br><span>Öffne die Claude-App, zieh die Datei in einen neuen Chat und schreib: <code>Veröffentliche diese Datei als mein Artifact „Schulzentrale“ mit denselben Funktionen (Datenbank, Desktop-App, Downloads, Diktat, Google Drive und Kalender).</code></span></div></li>
-        <li><div><b>Als App installieren</b><br><span>Im Menü des Artifacts „Als App installieren“ wählen und die App öffnen. Beim ersten Start fragt sie nach vollem Zugriff. Den braucht sie für die Verbindungen zu Untis, Dalton, Moodle und Teams.</span></div></li>
-        <li><div><b>Einrichten</b><br><span>Fächer eintragen, dann zeigt „Einrichtung &amp; Hilfe“ Schritt für Schritt, was noch fehlt. Deine Passwörter bleiben auf deinem Computer und gehen an niemanden sonst.</span></div></li>
+        <li><div><b>Claude installieren</b><br><span>Die <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude-App</a> für Mac oder Windows laden und dich anmelden (oder ein Konto anlegen).</span></div></li>
+        <li><div><b>Schulzentrale herunterladen</b><br><span>Oben auf „Herunterladen“ klicken. Die Datei landet in deinem Download-Ordner.</span></div></li>
+        <li><div><b>In Claude anlegen</b><br><span>In der Claude-App einen neuen Chat öffnen, die Datei hineinziehen und diesen Satz dazuschreiben:</span>
+          <div class="copy"><code id="cpA">Veröffentliche diese Datei als mein Artifact „Schulzentrale“ mit denselben Funktionen (Datenbank, Desktop-App, Downloads, Diktat, Google Drive und Kalender).</code><button class="cpb" type="button" data-copy="cpA">Kopieren</button></div></div></li>
+        <li><div><b>Als App installieren</b><br><span>Im Menü des Artifacts „Als App installieren“ wählen und öffnen. Beim ersten Start fragt sie nach vollem Zugriff: Erlauben. Nur so darf sie sich selbst bei Untis, Dalton und Moodle anmelden.</span></div></li>
+        <li><div><b>Fächer wählen</b><br><span>Die App fragt beim Start nach deinen Fächern und Lehrkräften. Danach zeigt „Einrichtung &amp; Hilfe“ mit Häkchen, was schon läuft.</span></div></li>
+        <li><div><b>Untis und EduDocs verbinden</b><br><span>In „Einrichtung &amp; Hilfe“ deinen EduDocs-Zugang eintragen (für Ankerplatz, Moodle und Talk) und darunter deine Untis-Daten. Untis ist ein eigener Zugang, nicht EduDocs.</span></div></li>
+        <li><div><b>Teams verbinden</b> <span class="opt">optional, geht auch später</span><br><span>Nur nötig, wenn du Teams-Nachrichten und EVA-Aufgaben in der App sehen willst.</span>
+          <details class="more"><summary>Anleitung für Mac und Windows</summary>
+            <p><b>Mac:</b> Teams in Safari öffnen und mit dem Schulkonto anmelden („Angemeldet bleiben“). Dann in Safari unter Einstellungen → Erweitert „Funktionen für Webentwickler anzeigen“ einschalten und im Menü Entwickler „JavaScript von Apple Events erlauben“ anhaken. Fragt macOS, ob die App Safari steuern darf: Erlauben.</p>
+            <p><b>Warum das?</b> Die App liest so deine Teams-Nachrichten aus dem Safari-Fenster, in dem du schon angemeldet bist. Sie bekommt dabei kein Passwort und ändert nichts an Safari. Die Schritte sehen technisch aus, sind aber harmlos und jederzeit wieder abschaltbar. In der App gibt es dazu eine Bild-für-Bild-Anleitung unter Einrichtung &amp; Hilfe → Teams → Anleitung.</p>
+            <p><b>Windows:</b> Auf „Mit Microsoft verbinden“ klicken, den Code auf microsoft.com/devicelogin eingeben und mit dem Schul-Microsoft-Konto anmelden. Lässt die Schule das nicht zu, „Ohne Kanal-Beiträge verbinden“ wählen.</p>
+          </details></div></li>
       </ol>
-    </div>
-  </section>
-
-  <section id="update">
-    <h2>Aktualisieren</h2>
-    <div class="card">
-      <ol class="steps">
-        <li><div><b>Neue Datei laden</b><br><span>Wenn die App „Update verfügbar“ meldet, hier die neue Datei herunterladen.</span></div></li>
-        <li><div><b>Dein bestehendes Artifact aktualisieren</b><br><span>Zieh die Datei in einen Claude-Chat und schreib: <code>Aktualisiere mein Artifact „Schulzentrale“ mit dieser Datei.</code> Wichtig: kein neues Artifact anlegen. Nur so bleiben deine Aufgaben, Fächer und Noten erhalten.</span></div></li>
-        <li><div><b>Zur Sicherheit vorher sichern</b><br><span>In der App unter „Einrichtung &amp; Hilfe“ auf „Backup speichern“. Falls doch etwas fehlt, holst du es mit „Backup laden“ zurück.</span></div></li>
-      </ol>
+      <p class="note">Passwörter liegen auf dem Mac im Schlüsselbund, unter Windows verschlüsselt in deinem Benutzerkonto. Sie gehen direkt an die Schulserver, nicht an Vincent, nicht an Claude und nicht in die Datenbank der App.</p>
     </div>
   </section>
 
   <section id="handy">
-    <h2>Auf dem Handy und iPad</h2>
+    <h2>Danach aufs Handy und iPad</h2>
     <div class="card">
       <ol class="steps">
-        <li><div><b>Erst am Rechner einrichten</b><br><span>Die Schulzentrale wie oben beschrieben auf dem Mac oder Windows-PC anlegen und Untis, EduDocs und Teams verbinden. Der Rechner holt die Daten und gibt sie ans Handy weiter.</span></div></li>
         <li><div><b>Claude-App aufs Handy</b><br><span>Die Claude-App aus dem App Store oder von Google Play laden und mit <b>demselben Konto</b> anmelden wie am Rechner.</span></div></li>
-        <li><div><b>Schulzentrale öffnen</b><br><span>In der Claude-App den Chat öffnen, in dem du die Schulzentrale angelegt hast, und auf das Artifact tippen. Stundenplan, Dalton, Aufgaben und Teams-Nachrichten sind dann dieselben wie am Rechner.</span></div></li>
+        <li><div><b>Schulzentrale öffnen</b><br><span>In der Claude-App den Chat öffnen, in dem du die Schulzentrale angelegt hast, und auf das Artifact tippen. Alles ist dasselbe wie am Rechner.</span></div></li>
       </ol>
-      <p class="note">Aktuell ist das Handy immer dann, wenn die App am Rechner zuletzt lief. Am besten lässt du sie am Mac oder PC einfach geöffnet oder in der Menüleiste.</p>
+      <p class="note">Das Handy ist so aktuell, wie die App am Rechner zuletzt lief. Am besten lässt du sie am Mac oder PC geöffnet oder in der Menüleiste.</p>
     </div>
   </section>
 
   <section id="ohne-rechner">
     <h2>Nur Handy oder iPad, kein Computer?</h2>
     <div class="card">
-      <p style="margin:0">Das geht auch, aber mit weniger Funktionen. Die Verbindungen zu den Schulservern brauchen einen Mac oder PC, ein Handy oder iPad allein darf sie nicht aufbauen.</p>
+      <p style="margin:0">Das geht auch. Die App merkt selbst, dass kein Computer dabei ist, und schaltet in den <b>Einfach-Modus</b>: Sie blendet aus, was ohne Computer nicht geht, und du trägst deinen Stundenplan einmal selbst ein.</p>
       <ol class="steps" style="margin-top:14px">
         <li><div><b>Datei laden</b><br><span>Oben auf „Herunterladen“ tippen. Die Datei landet in der App „Dateien“ (iPhone/iPad) bzw. unter „Downloads“ (Android).</span></div></li>
-        <li><div><b>In der Claude-App anlegen</b><br><span>Neuen Chat öffnen, die Datei über das Plus anhängen und denselben Satz wie bei „Installieren“ dazuschreiben.</span></div></li>
+        <li><div><b>In der Claude-App anlegen</b><br><span>Neuen Chat öffnen, die Datei über das Plus anhängen und den Satz aus Schritt 3 oben dazuschreiben.</span></div></li>
+        <li><div><b>Stundenplan eintragen</b><br><span>In der App unter Stundenplan → „Selbst eintragen“ deine festen Stunden einmal eintragen, auch getrennt nach A- und B-Woche.</span></div></li>
       </ol>
       <div class="two">
-        <div><h3>Geht</h3><ul><li>Aufgaben und To-dos</li><li>Abi-Checkliste und Lernplan</li><li>Termine der Stufe</li><li>Lernzettel aus Google Docs, Fotos und Uploads</li><li>Daltonpläne per Foto einsortieren</li><li>Claude-Assistent</li></ul></div>
-        <div class="no"><h3>Geht nicht automatisch</h3><ul><li>Stundenplan und Vertretungen aus Untis</li><li>Daltonpläne von Ankerplatz und Moodle</li><li>Teams- und Talk-Nachrichten</li><li>Schulordner (OneDrive)</li></ul></div>
+        <div><h3>Geht</h3><ul><li>Stundenplan (selbst eingetragen)</li><li>Aufgaben und To-dos</li><li>Abi-Checkliste und Lernplan</li><li>Termine der Stufe</li><li>Lernzettel aus Google Docs, Fotos und Uploads</li><li>Daltonpläne per Foto</li><li>Claude-Assistent</li></ul></div>
+        <div class="no"><h3>Geht nur mit Computer</h3><ul><li>Vertretungen aus Untis</li><li>Dalton-Prognose und Raumtipps</li><li>Teams- und Talk-Nachrichten, Moodle</li><li>Schulordner (OneDrive)</li></ul></div>
       </div>
-      <p class="note">Tipp: Wer zu Hause einen Familien-Computer hat, kann die App dort mit dem eigenen Claude-Konto einrichten. Dann bekommt auch das iPad alle Daten.</p>
+      <p class="note">Richtest du die App später doch auf einem Computer ein (auch einem Familien-Computer mit deinem eigenen Claude-Konto), schaltet sie von selbst auf den vollen Umfang. Umstellen kannst du den Modus jederzeit unter Einrichtung &amp; Hilfe → „Modus auf diesem Gerät“.</p>
+    </div>
+  </section>
+
+  <section id="update">
+    <h2>Aktualisieren</h2>
+    <div class="card">
+      <p style="margin:0 0 14px">Die App meldet sich mit „Update verfügbar“, wenn es eine neue Version gibt.</p>
+      <ol class="steps">
+        <li><div><b>Vorher sichern</b><br><span>In der App unter „Einrichtung &amp; Hilfe“ auf „Backup speichern“.</span></div></li>
+        <li><div><b>Neue Datei laden</b><br><span>Hier oben auf „Herunterladen“.</span></div></li>
+        <li><div><b>Dein Artifact aktualisieren</b><br><span>Die Datei in einen Claude-Chat ziehen und dazuschreiben:</span>
+          <div class="copy"><code id="cpB">Aktualisiere mein Artifact „Schulzentrale“ mit dieser Datei.</code><button class="cpb" type="button" data-copy="cpB">Kopieren</button></div>
+          <span>Wichtig: kein neues Artifact anlegen, sonst sind deine Aufgaben und Fächer weg. Falls doch etwas fehlt, holst du es mit „Backup laden“ zurück.</span></div></li>
+      </ol>
     </div>
   </section>
 
@@ -143,33 +178,12 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
         <button class="tab" role="tab" data-os="android" aria-selected="false">Android</button>
       </div>
       <div class="pane" data-pane="ios">
-        <ol class="steps">
-          <li><div><b>In Safari öffnen</b><br><span>Diese Seite in Safari aufrufen.</span></div></li>
-          <li><div><b>Teilen tippen</b><br><span>Unten (iPhone) oder oben (iPad) auf das Teilen-Symbol, das Quadrat mit Pfeil nach oben.</span></div></li>
-          <li><div><b>„Zum Home-Bildschirm“</b><br><span>Etwas nach unten scrollen, antippen und mit „Hinzufügen“ bestätigen.</span></div></li>
-        </ol>
+        <p class="small">In Safari auf das Teilen-Symbol tippen (Quadrat mit Pfeil nach oben), dann „Zum Home-Bildschirm“ und „Hinzufügen“.</p>
       </div>
       <div class="pane" data-pane="android" hidden>
-        <ol class="steps">
-          <li><div><b>In Chrome öffnen</b><br><span>Diese Seite in Chrome aufrufen.</span></div></li>
-          <li><div><b>Menü öffnen</b><br><span>Oben rechts auf die drei Punkte tippen.</span></div></li>
-          <li><div><b>„App installieren“</b><br><span>Oder „Zum Startbildschirm hinzufügen“ wählen und bestätigen.</span></div></li>
-        </ol>
+        <p class="small">In Chrome oben rechts auf die drei Punkte tippen, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p>
         <button class="btn2" id="instBtn" type="button" hidden>Jetzt installieren</button>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Verbindungen einrichten</h2>
-    <div class="card">
-      <ol class="steps">
-        <li><div><b>EduDocs: für Ankerplatz, Moodle und Talk</b><br><span>In „Einrichtung &amp; Hilfe“ auf „Eintragen“ klicken und deinen EduDocs-Benutzernamen und dein Passwort eintragen.</span></div></li>
-        <li><div><b>Untis: eigener Zugang</b><br><span>Untis ist nicht mit EduDocs verknüpft. Trag im selben Feld die Daten aus der Untis-App ein und klick auf „Speichern &amp; verbinden“.</span></div></li>
-        <li><div><b>Teams auf dem Mac: über Safari</b><br><span>Teams in Safari öffnen und mit dem Schulkonto anmelden („Angemeldet bleiben“). Dann in Safari unter Einstellungen → Erweitert „Funktionen für Webentwickler anzeigen“ einschalten und im Menü Entwickler „JavaScript von Apple Events erlauben“ anhaken. Wenn macOS fragt, ob die App Safari steuern darf: Erlauben.</span></div></li>
-        <li><div><b>Teams unter Windows: mit Code</b><br><span>Auf „Mit Microsoft verbinden“ klicken, den Code auf microsoft.com/devicelogin eingeben und mit dem Schul-Microsoft-Konto anmelden. Lässt die Schule das nicht zu, „Ohne Kanal-Beiträge verbinden“ wählen.</span></div></li>
-      </ol>
-      <p class="note">Passwörter liegen auf dem Mac im Schlüsselbund, unter Windows verschlüsselt in deinem Benutzerkonto. Sie gehen direkt an die Schulserver, nicht an Vincent, nicht an Claude und nicht in die Datenbank der App.</p>
     </div>
   </section>
 
@@ -181,13 +195,17 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
 
   <section>
     <h2>Was ist neu</h2>
-    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.6</b><span class="d">18. Dezember 2026</span></div><ul><li>Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“</li><li>Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen</li><li>Verbessert: Passwortfelder so breit wie die übrigen Felder</li><li>Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung &amp; Hilfe → Teams → Anleitung)</li></ul></div>
+    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.7</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht</li><li>Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche</li><li>Neu: Modus pro Gerät umschaltbar unter „Einrichtung &amp; Hilfe“: Automatisch, Einfach oder Voll</li></ul></div>
+      <details class="more"><summary>Ältere Versionen</summary>
+<div class="item"><div class="h"><b>Version 1.6</b><span class="d">18. Dezember 2026</span></div><ul><li>Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“</li><li>Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen</li><li>Verbessert: Passwortfelder so breit wie die übrigen Felder</li><li>Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung &amp; Hilfe → Teams → Anleitung)</li></ul></div>
 <div class="item"><div class="h"><b>Version 1.5</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu</li><li>Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)</li><li>Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad</li><li>Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht</li><li>Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“</li></ul></div>
 <div class="item"><div class="h"><b>Version 1.4</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)</li><li>Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert</li><li>Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK</li><li>Behoben: Spanisch-Lernzettel werden wieder angezeigt</li></ul></div>
 <div class="item"><div class="h"><b>Version 1.3</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)</li><li>Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“</li><li>Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton</li></ul></div>
 <div class="item"><div class="h"><b>Version 1.2</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung &amp; Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung</li><li>Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)</li><li>Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine</li><li>Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender</li><li>Behoben: Links öffnen unter Windows wieder</li></ul></div>
 <div class="item"><div class="h"><b>Version 1.1</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: „Einrichtung &amp; Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt</li><li>Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten</li><li>Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)</li><li>Neu: Nach jedem Update zeigt die App, was neu ist</li><li>Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern</li><li>Neu: Dunkles Design, passend zur Systemeinstellung</li><li>Neu: Erste Windows-Version (Testphase)</li></ul></div>
-<div class="item"><div class="h"><b>Version 1.0</b><span class="d">18. Dezember 2026</span></div><ul><li>Erste Version auf der Download-Seite</li><li>Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt</li></ul></div></div>
+<div class="item"><div class="h"><b>Version 1.0</b><span class="d">18. Dezember 2026</span></div><ul><li>Erste Version auf der Download-Seite</li><li>Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt</li></ul></div>
+      </details>
+    </div>
   </section>
 
   <footer>Gebaut von Vincent für die Q2. Bitte den Link nur in der Stufe teilen.</footer>
@@ -228,6 +246,11 @@ if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWo
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  if(standalone){const h=document.getElementById('homescreen');if(h)h.hidden=true}
 })();
+</script>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;
+ try{await navigator.clipboard.writeText(t)}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(_){}}
+ const o=b.textContent;b.textContent='Kopiert';setTimeout(()=>b.textContent=o,1500)});
 </script>
 </body>
 </html>
