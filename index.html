@@ -139,5 +139,11 @@ fetch('termine.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():nul
   const parts=[];if(both.length)parts.push(both.join(', ')+' (LK und GK)');if(onlyLK.length)parts.push(onlyLK.join(', ')+' (LK)');if(onlyGK.length)parts.push(onlyGK.join(', ')+' (GK)');
   row('Abiturprüfung: '+parts.join(' · '),fmtD(d))})}).catch(()=>{});
 </script>
+<script data-goatcounter="https://vincentpaul1.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Downloads als eigenes Ereignis zählen (ohne persönliche Daten, ohne Cookies) */
+document.getElementById('dlBtn').addEventListener('click',()=>{const v=(document.getElementById('vNum')||{}).textContent||'';
+ try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'download-'+v.trim(),title:'Download Version '+v.trim(),event:true})}catch(_){}});
+</script>
 </body>
 </html>
