@@ -90,6 +90,7 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
         <li><b>Claude Pro</b> (oder höher) und die <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude-App</a> für Mac oder Windows</li>
         <li><b>Deine Untis-Daten</b> (wie in der Untis-App) und deinen <b>EduDocs-Zugang</b></li>
         <li><b>Etwa 15 Minuten</b> für die Einrichtung</li>
+        <li><b>Mindestens 18 Jahre</b>: Claude darf laut den Regeln von Anthropic erst ab 18 genutzt werden, <a href="#wichtig">mehr dazu</a></li>
       </ul>
       <p class="why"><b>Warum Claude?</b> Die Schulzentrale ist keine App aus dem App Store, sie läuft in Claude. Claude speichert deine Aufgaben und Fächer, verbindet sich mit Untis, Dalton und Moodle und ist der Assistent in der App, der Aufgaben findet und in deine Daltonstunden einplant.</p>
       <div class="plan">
@@ -97,6 +98,31 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
         <p><b>Nur kostenloses Konto?</b> Die App läuft trotzdem, als <b>Sparversion</b>: Sie speichert dann nur auf dem einen Gerät. Untis, Dalton und Teams gehen am Computer weiter, aber es gibt keinen Abgleich mit dem Handy und keinen Google Kalender. Der Claude-Assistent hat mit dem kostenlosen Konto nur ein kleines Limit.</p>
       </div>
       <p class="note">Kein Mac oder PC? Geht auch, mit weniger Funktionen: <a href="#ohne-rechner">Nur Handy oder iPad</a>.</p>
+    </div>
+  </section>
+
+  <section id="wichtig">
+    <h2>Wichtig zu wissen</h2>
+    <div class="card" style="border-color:#f1d9a8;background:#fffaf0">
+      <ol class="steps">
+        <li><div><b>Erst ab 18</b><br><span>Die Schulzentrale läuft in Claude, und Claude darf laut den <a href="https://www.anthropic.com/legal/consumer-terms" target="_blank" rel="noopener">Nutzungsbedingungen von Anthropic</a> nur nutzen, wer mindestens 18 ist. Wer jünger ist, riskiert, dass Claude das Konto sperrt. Bitte erst einrichten, wenn du 18 bist.</span></div></li>
+        <li><div><b>Kein Angebot der Schule</b><br><span>Die App ist ein privates Projekt von Vincent und kein offizielles Angebot des Theodor-Heuss-Gymnasiums. Die Schule ist nicht verantwortlich, und die App kann Fehler haben: Verlass dich bei Terminen, Vertretungen und Abgaben im Zweifel auf Untis, Teams und deine Lehrer.</span></div></li>
+        <li><div><b>Deine Zugänge</b><br><span>Die App meldet sich mit deinen eigenen Daten bei Untis, EduDocs und Teams an und liest nur, was du selbst auch sehen kannst. Passwörter speichert sie nur auf deinem Gerät (Mac: Schlüsselbund, Windows: geschützter Windows-Speicher), nie in Claude und nie bei Vincent. Ob die Schule das in ihrer IT-Nutzungsordnung erlaubt, prüfst du am besten selbst.</span></div></li>
+        <li><div><b>KI fair nutzen</b><br><span>Lernzettel sortieren, Lernpläne machen, mündliche Prüfung üben: dafür ist die App gedacht. Was Claude schreibt, darfst du in Klausuren, Facharbeiten und bewerteten Abgaben nicht als eigene Leistung abgeben, das wäre eine Täuschung.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="datenschutz">
+    <h2>Datenschutz</h2>
+    <div class="card">
+      <ul class="need">
+        <li><b>Was bei dir bleibt:</b> Stundenplan, Aufgaben, Fächer, Notizen und Lernzettel liegen in deinem eigenen Claude-Konto bzw. auf deinem Gerät. Vincent kann sie nicht sehen.</li>
+        <li><b>Was an Claude geht:</b> Wenn die App Claude nutzt, etwa um Aufgaben zu finden, Lernzettel einzusortieren oder Handschrift abzutippen, gehen diese Inhalte an Anthropic, den Anbieter von Claude. Es gelten die <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Datenschutzbestimmungen von Anthropic</a> und deine Einstellungen in Claude.</li>
+        <li><b>Was bei Vincent ankommt:</b> Nur, was du selbst schickst: Fehlerberichte und den <a href="fragebogen.html">Fragebogen</a>, beides per E-Mail und freiwillig.</li>
+        <li><b>Diese Website:</b> Liegt bei GitHub Pages. Besuche und Downloads zählt <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> anonym, ohne Cookies und ohne Namen. Vincent sieht nur Zahlen, zum Beispiel wie oft die Seite aufgerufen wurde, nicht wer sie aufgerufen hat.</li>
+      </ul>
+      <p class="note">Fragen oder Daten löschen lassen: <a href="mailto:Vincent.paule@icloud.com">Vincent.paule@icloud.com</a></p>
     </div>
   </section>
 
@@ -221,7 +247,7 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
     </div>
   </section>
 
-  <footer>Gebaut von Vincent für die Q2. Bitte den Link nur in der Stufe teilen.</footer>
+  <footer>Gebaut von Vincent für die Q2. Privates Projekt, kein Angebot der Schule. Bitte den Link nur in der Stufe teilen. · <a href="#wichtig">Wichtig zu wissen</a> · <a href="#datenschutz">Datenschutz</a> · <a href="fragebogen.html">Fragebogen</a></footer>
 </div>
 <script>
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
