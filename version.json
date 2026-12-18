@@ -1,12 +1,13 @@
 {
-  "build": 4,
-  "version": "1.3",
+  "build": 5,
+  "version": "1.4",
   "date": "2026-12-18",
   "dateLabel": "18. Dezember 2026",
   "notes": [
-    "Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)",
-    "Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“",
-    "Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton"
+    "Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)",
+    "Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert",
+    "Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK",
+    "Behoben: Spanisch-Lernzettel werden wieder angezeigt"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }

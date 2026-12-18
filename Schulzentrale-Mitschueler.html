@@ -279,9 +279,9 @@ label.f{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:0 
 @media(max-width:860px){.lz{grid-template-columns:1fr}.reader{position:static;max-height:none}}
 </style>
 <section class="view" id="v-lernzettel">
-  <div class="head"><div><h1>Lernen</h1><p id="lzSub">Lernzettel aus Google Drive und Karteikarten</p></div><div class="acts"><input type="search" id="lzQ" placeholder="Suchen" aria-label="Lernzettel suchen" style="width:190px"><button class="btn" id="lzReload" type="button">Aktualisieren</button></div></div>
+  <div class="head"><div><h1>Lernen</h1><p id="lzSub">Lernzettel und Karteikarten</p></div><div class="acts"><input type="search" id="lzQ" placeholder="Suchen" aria-label="Lernzettel suchen" style="width:190px"><button class="btn" id="szLzUp" type="button">Hochladen</button><button class="btn" id="szLzSrc" type="button">Quellen</button><button class="btn" id="lzReload" type="button">Aktualisieren</button><input type="file" id="szLzFile" multiple hidden accept=".docx,.pdf,.pptx,.txt,.md,.odt,.html,.rtf,image/*"></div></div>
   <div style="margin-bottom:14px"><div class="seg" id="lzMode"><button type="button" data-lm="zettel" aria-pressed="true">Lernzettel</button><button type="button" data-lm="karten" aria-pressed="false">Karteikarten <span id="cardDue"></span></button></div></div>
-  <div id="cardsView" hidden></div>
+  <div class="note" id="szLzMsg" hidden style="margin-bottom:12px;display:block"></div><div id="cardsView" hidden></div>
   <div class="lz" id="zettelView"><div class="card" id="lzTree"></div><div class="card reader" id="lzReader"><div class="empty">Lernzettel auswählen. „Bearbeiten“ öffnet das Original in Google Docs – Änderungen sind überall sofort da.</div></div></div>
 </section>
 
@@ -723,17 +723,17 @@ function classify(f){const t=f.title.replace(/^Lernzettel\s*/i,'').replace(/^(De
  if(s==='S'){topic=/Latinoam|trabajo|Bolivia/i.test(t)?'Latinoamérica':'Sprache und Klausurmethodik';if(/^(Grammatik|Formulierungshilfen|Vokabelliste)/i.test(t))name=t}
  return{...f,s,topic,name:name.replace(/^:\s*/,'')}}
 async function loadLZ(force){
- if(!mcp){$('#lzTree').innerHTML='<div class="empty">Google Drive ist in dieser Ansicht nicht erreichbar.</div>';return}
+ if(!mcp||!szLzCfg().google){if(S.lz&&!force)return renderLZ();$('#lzTree').innerHTML='<div class="empty">Lade …</div>';S.lz=await szLzExtra(force);renderLZ();if(!S.lz.length)$('#lzTree').innerHTML='<div class="empty">Noch keine Lernzettel. Lade Dateien hoch oder wähle unter „Quellen“, woher sie kommen.</div>';return}
  if(S.lz&&!force)return renderLZ();
  $('#lzTree').innerHTML='<div class="empty">Lade aus Google Drive …</div>';
  try{const p=await callTool('Google Drive','search_files',{query:"title contains 'Lernzettel' and trashed = false",pageSize:100,excludeContentSnippets:true,orderBy:'modifiedTime desc'});
   const files=(p.files||[]).map(f=>({id:f.id,title:f.title,url:f.viewUrl,mod:f.modifiedTime}));const seen={};files.forEach(f=>{if(seen[f.title])f.dup=true;else seen[f.title]=1});
-  S.lz=files.map(classify);renderLZ()}catch(e){$('#lzTree').innerHTML=`<div class="empty">Google Drive konnte nicht geladen werden. <button class="btn" type="button" id="lzRetry">Erneut</button></div>`}}
-function renderLZ(){if(!S.lz)return;const q=($('#lzQ').value||'').toLowerCase();const L=S.lz.filter(f=>f.s!=='S'&&(!q||f.title.toLowerCase().includes(q)));
- const dups=S.lz.filter(f=>f.dup&&f.s!=='S').length;$('#lzSub').textContent=S.lz.filter(f=>f.s!=='S').length+' Lernzettel'+(dups?' · '+dups+' doppelt':'');
+  S.lz=files.map(f=>({...classify(f),src:'drive'})).concat(await szLzExtra(force));renderLZ()}catch(e){$('#lzTree').innerHTML=`<div class="empty">Google Drive konnte nicht geladen werden. <button class="btn" type="button" id="lzRetry">Erneut</button></div>`}}
+function renderLZ(){if(!S.lz)return;const q=($('#lzQ').value||'').toLowerCase();const L=S.lz.filter(f=>true&&(!q||f.title.toLowerCase().includes(q)));
+ const dups=S.lz.filter(f=>f.dup&&true).length;$('#lzSub').textContent=S.lz.filter(f=>true).length+' Lernzettel'+(dups?' · '+dups+' doppelt':'');
  const by={};L.forEach(f=>{(by[f.s]=by[f.s]||{});(by[f.s][f.topic]=by[f.s][f.topic]||[]).push(f)});
  $('#lzTree').innerHTML=Object.keys(by).sort((a,b)=>SK.indexOf(a)-SK.indexOf(b)).map(s=>{const tp=by[s];return`<div class="subj"><h3>${sdot(s)}${esc(SUB[s]?SUB[s].n:'Ohne Fach')} <span>${Object.values(tp).flat().length}</span></h3>${Object.keys(tp).sort().map(t=>`<div class="topic">${esc(t)}</div>${tp[t].map(f=>`<button type="button" class="doc${S.lzSel===f.id?' sel':''}" data-lz="${esc(f.id)}">${esc(f.name)}${f.dup?' <small>· doppelt</small>':''}</button>`).join('')}`).join('')}</div>`}).join('')||'<div class="empty">Nichts gefunden.</div>'}
-async function openLZ(id){const f=S.lz.find(x=>x.id===id);if(!f)return;S.lzSel=id;S.lzSelText='';renderLZ();
+async function openLZ(id){const f=S.lz.find(x=>x.id===id);if(!f)return;if(f.src==='fs'||f.src==='up')return szOpenLZ(f);S.lzSel=id;S.lzSelText='';renderLZ();
  $('#lzReader').innerHTML=`<div class="acts" style="margin-bottom:12px"><a class="btn pri" href="${f.url&&f.url.startsWith('https://')?esc(f.url):'#'}" target="_blank" rel="noopener">Bearbeiten</a><button class="btn" type="button" id="lzQuiz">Abfragen</button><button class="btn" type="button" id="lzSum">Zusammenfassen</button><button class="btn" type="button" id="lzCards">Karteikarten erstellen</button><button class="btn" type="button" id="lzExp">Stelle erklären</button></div><h2 style="font-size:18px">${esc(f.name)}</h2><p class="small muted">${esc(SUB[f.s]?SUB[f.s].n:'')} · ${esc(f.topic)} · geändert ${esc(fmt(new Date(f.mod),{day:'numeric',month:'long'}))}</p><div id="lzAI"></div><div class="txt" id="lzTxt">Lade …</div>`;
  try{const p=await callTool('Google Drive','read_file_content',{fileId:id});f.text=typeof p==='string'?p:(p.fileContent||p.content||p.text||JSON.stringify(p));$('#lzTxt').textContent=f.text.replace(/\*\*/g,'').replace(/^#+\s*/gm,'').slice(0,20000)}catch(e){$('#lzTxt').textContent='Inhalt nicht verfügbar – öffne ihn in Google Docs.'}}
 
@@ -1236,7 +1236,7 @@ const TOOLS=[
  {name:'lernplan_erstellen',description:'Lernplan für eine Klausur aus der Aufgabenliste erstellen und als Aufgaben eintragen (Klausur per Titelwort)',inputSchema:{type:'object',properties:{klausur:{type:'string'}},required:['klausur']},execute:async({klausur})=>{const t=S.todos.find(x=>x.kind==='klausur'&&!x.done&&x.title.toLowerCase().includes(klausur.toLowerCase()));if(!t)return'Klausur nicht gefunden';await makePlan(t.id);return'Lernplan erstellt'}},
  {name:'abi_hochrechnung',description:'Aktuelle Abi-Hochrechnung aus den eingetragenen Noten',inputSchema:{type:'object',properties:{}},execute:()=>{const r=calcAbi(grades());return{blockI:r.b1,blockII:r.b2,gesamt:r.tot,note:r.note,kurseEingetragen:r.n}}},
  {name:'teams_nachrichten',description:'Letzte Teams-Nachrichten der Kurse',inputSchema:{type:'object',properties:{}},execute:()=>S.teams&&S.teams.messages||[]},
- {name:'lernzettel_suchen',description:'Lernzettel nach Stichwort finden',inputSchema:{type:'object',properties:{q:{type:'string'}},required:['q']},execute:async({q})=>{if(!S.lz)await loadLZ();return(S.lz||[]).filter(f=>f.s!=='S'&&(f.title+' '+f.topic).toLowerCase().includes(q.toLowerCase())).slice(0,8).map(f=>({id:f.id,titel:f.title,fach:f.s,thema:f.topic}))}},
+ {name:'lernzettel_suchen',description:'Lernzettel nach Stichwort finden',inputSchema:{type:'object',properties:{q:{type:'string'}},required:['q']},execute:async({q})=>{if(!S.lz)await loadLZ();return(S.lz||[]).filter(f=>true&&(f.title+' '+f.topic).toLowerCase().includes(q.toLowerCase())).slice(0,8).map(f=>({id:f.id,titel:f.title,fach:f.s,thema:f.topic}))}},
  {name:'lernzettel_lesen',description:'Inhalt eines Lernzettels per id',inputSchema:{type:'object',properties:{id:{type:'string'}},required:['id']},execute:async({id})=>{const p=await callTool('Google Drive','read_file_content',{fileId:id});return String(typeof p==='string'?p:(p.fileContent||JSON.stringify(p))).slice(0,12000)}}];
 async function ask(text,o={}){if(!sample){foot('Claude ist hier nicht verfügbar.');return null}const msgs=o.msgs||[{role:'user',content:ctx()+'\n\n'+text}];return sample(msgs,{tools:o.tools===false?undefined:TOOLS,cache:false,onText:o.onText,modelTier:o.tier})}
 async function sendChat(text){if(!text.trim())return;S.chat.push({role:'user',content:text},{role:'assistant',content:'…'});renderChat();
@@ -1718,7 +1718,7 @@ function spClose(){if(spDone)return;spDone=true;clearInterval(spT);const el=$('#
 
 
 /* ========== Mitschüler-Erweiterungen: Version, Updates, Einrichtung, Backup, Problem melden, Stufen-Termine, Windows ========== */
-var SZ_BUILD=4,SZ_VER='1.3',SZ_UPD='https://vincentpaul1.github.io/schulzentrale/',SZ_MAIL='Vincent.paule@icloud.com',SZ_NOTES=[{"build": 4, "version": "1.3", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)", "Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“", "Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton"]}, {"build": 3, "version": "1.2", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung & Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung", "Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)", "Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine", "Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender", "Behoben: Links öffnen unter Windows wieder"]}, {"build": 2, "version": "1.1", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt", "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten", "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)", "Neu: Nach jedem Update zeigt die App, was neu ist", "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern", "Neu: Dunkles Design, passend zur Systemeinstellung", "Neu: Erste Windows-Version (Testphase)"]}, {"build": 1, "version": "1.0", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Erste Version auf der Download-Seite", "Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt"]}];
+var SZ_BUILD=5,SZ_VER='1.4',SZ_UPD='https://vincentpaul1.github.io/schulzentrale/',SZ_MAIL='Vincent.paule@icloud.com',SZ_NOTES=[{"build": 5, "version": "1.4", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)", "Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert", "Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK", "Behoben: Spanisch-Lernzettel werden wieder angezeigt"]}, {"build": 4, "version": "1.3", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)", "Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“", "Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton"]}, {"build": 3, "version": "1.2", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung & Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung", "Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)", "Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine", "Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender", "Behoben: Links öffnen unter Windows wieder"]}, {"build": 2, "version": "1.1", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt", "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten", "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)", "Neu: Nach jedem Update zeigt die App, was neu ist", "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern", "Neu: Dunkles Design, passend zur Systemeinstellung", "Neu: Erste Windows-Version (Testphase)"]}, {"build": 1, "version": "1.0", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Erste Version auf der Download-Seite", "Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt"]}];
 var IS_WIN=false,STUFE=[];
 try{STUFE=JSON.parse(localStorage.getItem('sz_stufe')||'[]')}catch(_){STUFE=[]}
 
@@ -1927,6 +1927,93 @@ window.__szDebug={setUntis:u=>{S.untis=u;SZ_WF.k='';renderAll()},examOf:()=>exam
 /* ---------- Themenlisten weiterer Abifächer (Abiturvorgaben NRW 2027) ----------
    [Bereich, id, Thema, Stichwörter, Kurs] – Kurs: 'LK' nur Leistungskurs, 'GK' nur Grundkurs, leer = beide */
 var TOPICS_X={
+ Bi:[['Neurobiologie','bi-np','Ruhe- und Aktionspotenzial, Erregungsleitung','neuro|aktionspotenzial|ruhepotenzial|nerv|erregung','GK'],
+  ['Neurobiologie','bi-np','Ruhe- und Aktionspotenzial, Erregungsleitung, Sinneszellen und Rezeptorpotenzial','neuro|aktionspotenzial|ruhepotenzial|nerv|erregung|sinneszelle','LK'],
+  ['Neurobiologie','bi-syn','Erregende chemische Synapse, Stoffwirkung an Synapsen, neuromuskuläre Synapse','neuro|synapse|gift|droge'],
+  ['Neurobiologie','bi-plast','Neuronale Plastizität: hemmende Synapsen, Summation, zelluläres Lernen, Störungen','neuro|plastizit|summation|lernen','LK'],
+  ['Neurobiologie','bi-horm','Hormone und Zusammenspiel mit dem Nervensystem (Stressreaktion)','hormon|stress|neuro','LK'],
+  ['Neurobiologie','bi-nverf','Potenzialmessung, Ableitung von Membranpotenzialen','neuro|potenzial|messung','GK'],
+  ['Neurobiologie','bi-nverf','Potenzialmessung und neurophysiologische Verfahren','neuro|potenzial|messung','LK'],
+  ['Stoffwechselphysiologie','bi-stw','Grundlagen: Enzymregulation, Kompartimente, chemiosmotische ATP-Bildung, Redox, ATP/ADP','stoffwechsel|enzym|atp'],
+  ['Stoffwechselphysiologie','bi-foto','Fotosynthese: Blatt, Chloroplast, Absorptions- und Wirkungsspektrum, abiotische Faktoren, Calvin-Zyklus','fotosynthese|photosynthese|calvin|chloroplast','GK'],
+  ['Stoffwechselphysiologie','bi-foto','Fotosynthese: Chloroplast, Spektren, Lichtsammelkomplex, energetisches Modell der Lichtreaktion, Calvin-Zyklus, C4-Pflanzen','fotosynthese|photosynthese|calvin|chloroplast','LK'],
+  ['Stoffwechselphysiologie','bi-zell','Zellatmung: Mitochondrium, Glykolyse, oxidative Decarboxylierung, Citratzyklus, Atmungskette, Bilanz','zellatmung|glykolyse|citrat|atmungskette','GK'],
+  ['Stoffwechselphysiologie','bi-zell','Zellatmung und Gärung: energetisches Modell der Atmungskette, alkoholische und Milchsäuregärung, Bilanz','zellatmung|glykolyse|citrat|atmungskette|gärung','LK'],
+  ['Stoffwechselphysiologie','bi-sverf','Chromatografie, Dünnschichtchromatografie von Blattfarbstoffen','chromatogra','GK'],
+  ['Stoffwechselphysiologie','bi-sverf','Chromatografie, Dünnschichtchromatografie, Tracer-Methode','chromatogra|tracer','LK'],
+  ['Ökologie','bi-oeko','Ökosysteme: Faktoren, Toleranz und Potenz, Beziehungen, Nische, Kohlenstoffkreislauf, Nahrungsnetz','ökolog|ökosystem|nische','GK'],
+  ['Ökologie','bi-oeko','Ökosysteme: Faktoren, Toleranz, Beziehungen, Nische, C- und N-Kreislauf, r/K-Strategien, exponentielles/logistisches Wachstum','ökolog|ökosystem|nische|population|wachstum','LK'],
+  ['Ökologie','bi-mensch','Mensch und Ökosysteme: Treibhauseffekt, Ökosystemmanagement, Biodiversität','ökolog|treibhaus|biodiversit|nachhaltig','GK'],
+  ['Ökologie','bi-mensch','Mensch und Ökosysteme: Treibhauseffekt, Ökosystemmanagement, hormonartige Stoffe, ökologischer Fußabdruck','ökolog|treibhaus|biodiversit|fußabdruck','LK'],
+  ['Ökologie','bi-oeverf','Erfassung ökologischer Faktoren, qualitative Artenerfassung, Bestimmungsschlüssel','ökolog|bestimmung|arten','GK'],
+  ['Ökologie','bi-oeverf','Erfassung ökologischer Faktoren, qualitative und quantitative Artenerfassung, Bestimmungsschlüssel','ökolog|bestimmung|arten','LK'],
+  ['Genetik und Evolution','bi-molgen','DNA, Replikation, Transkription, Translation, Genmutationen','genetik|dna|replikation|transkription|translation|mutation'],
+  ['Genetik und Evolution','bi-genreg','Genregulation bei Eukaryoten: Transkriptionsfaktoren, DNA-Methylierung','genregulation|epigenetik|methylierung','GK'],
+  ['Genetik und Evolution','bi-genreg','Genregulation bei Eukaryoten und Epigenetik (Methylierung, Histone, RNAi)','genregulation|epigenetik|methylierung','LK'],
+  ['Genetik und Evolution','bi-krank','Genetik menschlicher Erkrankungen: Stammbäume, Gentest und Beratung, Gentherapie','stammbaum|gentherapie|gentest','GK'],
+  ['Genetik und Evolution','bi-krank','Stammbäume, Gentest, Gentherapie, Krebs (Onkogene, Anti-Onkogene, personalisierte Medizin)','stammbaum|krebs|gentherapie','LK'],
+  ['Genetik und Evolution','bi-gentech','PCR, Gelelektrophorese, Gentechnik, gentherapeutische Verfahren','pcr|gelelektrophorese|gentechnik','LK'],
+  ['Genetik und Evolution','bi-evo','Synthetische Evolutionstheorie: Selektion, Gendrift, Fitness, Kosten-Nutzen, Koevolution','evolution|selektion|gendrift|koevolution|fitness'],
+  ['Genetik und Evolution','bi-art','Artbildung, Artbegriff, Isolation, Stammbäume, Homologien','artbildung|artbegriff|homolog|stammb'],
+  ['Genetik und Evolution','bi-verh','Sozial- und Fortpflanzungsverhalten bei Primaten, Evolution des Menschen','primaten|verhalten|mensch','LK']],
+ M:[['Funktionen und Analysis','m-fkt','Funktionen: ganzrational, Exponential-, Sinus/Kosinus, √x und 1/x, Transformationen','funktion|exponential|transformation','GK'],
+  ['Funktionen und Analysis','m-fkt','Funktionen: ganzrational, e, a·sin(bx+c)+d, ln, Potenzfunktionen mit rationalem Exponenten, Transformationen','funktion|exponential|logarithmus|transformation','LK'],
+  ['Funktionen und Analysis','m-unters','Funktionsuntersuchung','funktionsunters|analysis','GK'],
+  ['Funktionen und Analysis','m-unters','Funktionsuntersuchung und Funktionsscharen mit Parametern','funktionsunters|schar','LK'],
+  ['Funktionen und Analysis','m-abl','Ableitungen hilfsmittelfrei: Produktregel, Kettenregel nur bei e-Funktion mit linearer innerer Funktion','ableitung|produktregel','GK'],
+  ['Funktionen und Analysis','m-abl','Ableitungen hilfsmittelfrei inkl. ln und Potenzfunktionen: Produkt- und Kettenregel','ableitung|kettenregel|produktregel','LK'],
+  ['Funktionen und Analysis','m-extrem','Extremwertprobleme und Steckbriefaufgaben','extremwert|steckbrief'],
+  ['Funktionen und Analysis','m-int','Integralrechnung: Bestand, Integralfunktion, Hauptsatz, Flächen','integral'],
+  ['Analytische Geometrie und Lineare Algebra','m-vek','Skalarprodukt und Ebenen (Parameter-, Koordinatenform, Normalenvektor)','vektor|ebene|skalarprodukt','GK'],
+  ['Analytische Geometrie und Lineare Algebra','m-vek','Skalarprodukt und Ebenen (Parameter-, Koordinaten-, Normalenform)','vektor|ebene|skalarprodukt','LK'],
+  ['Analytische Geometrie und Lineare Algebra','m-lage','Schnittpunkte, Schnittwinkel und Lagebeziehungen','lage|schnitt'],
+  ['Analytische Geometrie und Lineare Algebra','m-abst','Abstände zwischen Punkten, Geraden und Ebenen','abst','LK'],
+  ['Analytische Geometrie und Lineare Algebra','m-lgs','Lineare Gleichungssysteme','gleichungssystem|lgs'],
+  ['Stochastik','m-mehr','Mehrstufige Zufallsexperimente, Vierfeldertafel, bedingte Wahrscheinlichkeit','vierfelder|baumdiagramm|bedingte'],
+  ['Stochastik','m-zg','Zufallsgrößen: Erwartungswert, Varianz, Standardabweichung','erwartungswert|zufallsgr'],
+  ['Stochastik','m-bin','Binomialverteilung: Kenngrößen, Histogramme','binomial','GK'],
+  ['Stochastik','m-bin','Binomialverteilung: Binomialkoeffizient, Kenngrößen, Histogramme, σ-Regeln','binomial|sigma','LK'],
+  ['Stochastik','m-norm','Normalverteilung (Gauß-Kurve, μ und σ)','normalverteil','LK'],
+  ['Prüfungsformat','m-hmf','Hilfsmittelfreier Prüfungsteil (gemischt)','hilfsmittelfrei|pflichtteil']],
+ D:[['Texte','d-krug','Kleist: Der zerbrochne Krug (gekürzte Fassung und Variant des 12. Auftritts)','krug|kleist|drama'],
+  ['Texte','d-heim','Erpenbeck: Heimsuchung','heimsuchung|erpenbeck'],
+  ['Texte','d-1800','Literatur um 1800, Romantik, Motive und Rezeption im 20./21. Jh.','romantik|1800|epoche'],
+  ['Texte','d-lyrik','Lyrik aus verschiedenen Epochen analysieren','lyrik|gedicht'],
+  ['Texte','d-poet','Poetologische Konzepte in Drama, Epik und Lyrik; Autor-Rezipienten-Kommunikation','poetolog|poetik','LK'],
+  ['Texte','d-film','Literaturverfilmung und Bühneninszenierung','verfilmung|inszenierung|film'],
+  ['Sprache und Kommunikation','d-pol','Sprache in politisch-gesellschaftlicher Kommunikation (Verständigung und Strategie)','politisch|rhetorik|rede'],
+  ['Sprache und Kommunikation','d-sprache','Sprache, Denken, Wirklichkeit; Varietäten; Sprachwandel','sprache|sapir|varietät|sprachwandel','GK'],
+  ['Sprache und Kommunikation','d-sprache','Sprache, Denken, Wirklichkeit und Sprachskepsis; Varietäten; Sprachwandel','sprache|sapir|skepsis|varietät|sprachwandel','LK'],
+  ['Sprache und Kommunikation','d-erwerb','Spracherwerb: Erstspracherwerb und Mehrsprachigkeit','spracherwerb|mehrsprach','LK'],
+  ['Sprache und Kommunikation','d-komm','Kommunikation: symmetrisch/asymmetrisch, Verständigung und Manipulation','kommunikation|watzlawick','GK'],
+  ['Sprache und Kommunikation','d-komm','Kommunikation: vernetzt, symmetrisch/asymmetrisch, Verständigung und Manipulation','kommunikation|watzlawick','LK'],
+  ['Medien','d-medien','Medien: Information, Partizipation, multimodales Erzählen','medien|multimodal','GK'],
+  ['Medien','d-medien','Medien: Information, Partizipation und politische Willensbildung, multimodales Erzählen in verschiedenen Formaten','medien|multimodal','LK'],
+  ['Medien','d-medtheo','Medientheorie: mediale Umbrüche und ihre Wirkung','medientheorie|umbruch','LK'],
+  ['Methoden','d-sach','Sachtextanalyse und Erörterung','sachtext|erörterung|analyse']],
+ Sw:[['Wirtschaftspolitik','sw-legit','Legitimation staatlichen Handelns in der Wirtschaftspolitik','wirtschaftspolitik|staat|markt'],
+  ['Wirtschaftspolitik','sw-ziel','Zielgrößen der gesamtwirtschaftlichen Entwicklung, qualitatives Wachstum und Nachhaltigkeit','zielgr|wachstum|nachhaltig|bip'],
+  ['Wirtschaftspolitik','sw-konj','Konjunktur- und Wachstumsschwankungen','konjunktur|wachstum'],
+  ['Wirtschaftspolitik','sw-konz','Wirtschaftspolitische Konzeptionen und Staatsverschuldung','angebot|nachfrage|keynes|staatsverschuldung'],
+  ['Wirtschaftspolitik','sw-instr','Bereiche und Instrumente der Wirtschaftspolitik','wirtschaftspolitik|geldpolitik|fiskal'],
+  ['Europäische Union','sw-inst','EU-Normen, Institutionen, Interventions- und Regulationsmechanismen','eu|institution|kommission|parlament'],
+  ['Europäische Union','sw-hist','Historische Entwicklung der EU als wirtschaftliche und politische Union','eu|geschichte|maastricht'],
+  ['Europäische Union','sw-binnen','Europäischer Binnenmarkt','binnenmarkt|eu'],
+  ['Europäische Union','sw-waehr','Euro, Wirtschafts- und Währungsunion, europäische Geldpolitik (EZB)','euro|währung|ezb|geldpolitik','LK'],
+  ['Europäische Union','sw-integ','Integrationsmodelle: Föderalismus, Intergouvernementalismus, Funktionalismus','integration|föderal|intergouvernement|funktional'],
+  ['Europäische Union','sw-krise','Strategien und Maßnahmen europäischer Krisenbewältigung','krise|migration|geas|asyl'],
+  ['Soziale Ungleichheit','sw-ungl','Erscheinungsformen und Auswirkungen sozialer Ungleichheit','ungleichheit|armut|reichtum'],
+  ['Soziale Ungleichheit','sw-wandel','Sozialer Wandel','sozialer wandel|individualisierung','GK'],
+  ['Soziale Ungleichheit','sw-wandel','Wandel gesellschaftlicher und wirtschaftlicher Strukturen','wandel|strukturwandel','LK'],
+  ['Soziale Ungleichheit','sw-modelle','Modelle und Theorien: Schichten, Lagen, Milieus','schicht|milieu|lage'],
+  ['Soziale Ungleichheit','sw-sozst','Sozialstaatliches Handeln','sozialstaat|rente|sozialversicherung'],
+  ['Globale Strukturen','sw-frieden','Friedens- und Sicherheitspolitik: Realismus und Institutionalismus','frieden|sicherheit|realismus|institutionalismus','GK'],
+  ['Globale Strukturen','sw-frieden','Friedens- und Sicherheitspolitik: Realismus, Institutionalismus, Liberalismus','frieden|sicherheit|realismus|liberalismus','LK'],
+  ['Globale Strukturen','sw-gg','Global Governance','global governance','LK'],
+  ['Globale Strukturen','sw-un','Beitrag der UN zu Konfliktbewältigung und Friedenssicherung','vereinte nationen|sicherheitsrat'],
+  ['Globale Strukturen','sw-mr','Menschenrechte und Demokratie in der internationalen Politik','menschenrecht|demokratie'],
+  ['Globale Strukturen','sw-glob','Globalisierung; Freihandel und Protektionismus; Wirtschaftsstandort Deutschland','globalisierung|freihandel|protektion|standort'],
+  ['Prüfungsformat','sw-muendl','Mündliche Prüfung: Vortrag und Prüfungsgespräch','mündlich|vortrag|kolloquium']],
  E:[['Vereinigtes Königreich','e-uk','UK: Politik, Kultur, Gesellschaft zwischen Wandel und Tradition','uk|britain|british|vereinigtes königreich'],
   ['Vereinigtes Königreich','e-ukcol','UK: Nationale Selbstkonzepte zwischen kolonialem Erbe und europäischer Verortung','uk|colonial|brexit|empire|commonwealth'],
   ['USA','e-us','USA: Politik, Kultur, Gesellschaft zwischen Wandel und Tradition','usa|america|american'],
@@ -2028,7 +2115,7 @@ var TOPICS_X={
 var SZ_TOPIC_SET={};
 function szTopicsInit(){if(!TOPICS_X)return;
  Object.keys(SZ_TOPIC_SET).forEach(k=>{(SZ_TOPIC_SET[k]||[]).forEach(id=>delete TOPIC_BY[id]);delete TOPICS[k]});SZ_TOPIC_SET={};
- const add=(k,list)=>{TOPICS[k]=list.map(t=>t.slice(0,4));SZ_TOPIC_SET[k]=list.map(t=>t[1]);list.forEach(([g,id,n,kw])=>TOPIC_BY[id]={s:k,g,id,n,k:String(kw||n.toLowerCase()).split('|')})};
+ const add=(k,list)=>{Object.keys(TOPIC_BY).forEach(id=>{if(TOPIC_BY[id].s===k)delete TOPIC_BY[id]});TOPICS[k]=list.map(t=>t.slice(0,4));SZ_TOPIC_SET[k]=list.map(t=>t[1]);list.forEach(([g,id,n,kw])=>TOPIC_BY[id]={s:k,g,id,n,k:String(kw||n.toLowerCase()).split('|')})};
  Object.keys(TOPICS_X).forEach(k=>{const lk=!!(SUB[k]&&SUB[k].lk);add(k,TOPICS_X[k].filter(t=>!t[4]||(t[4]==='LK')===lk))});
  /* eigene Themen (für Fächer ohne Liste oder als Ergänzung) */
  const C=(S.topics&&S.topics.custom)||{};Object.keys(C).forEach(k=>{if(!CAT[k]||!Array.isArray(C[k])||!C[k].length)return;
@@ -2038,13 +2125,13 @@ function szTopicsInit(){if(!TOPICS_X)return;
 
 var SZ_OWN_KEY='';
 function szSyncCustom(){const k=JSON.stringify((S.topics&&S.topics.custom)||{})+'|'+SK.join(',')+'|'+SK.map(x=>SUB[x].lk?1:0).join('');if(k===SZ_OWN_KEY)return;SZ_OWN_KEY=k;refreshAbi()}
-function szHasOfficial(k){return['Bi','M','D','Sw'].includes(k)||!!TOPICS_X[k]}
+function szHasOfficial(k){return!!TOPICS_X[k]}
 function szOwnRender(){const el=document.getElementById('szOwn');if(!el)return;const A=SK.filter(k=>SUB[k].abi);const C=(S.topics&&S.topics.custom)||{};
  if(!A.length){el.innerHTML='<div class="empty">Trag unter „Profil &amp; Fächer“ deine Abifächer ein.</div>';return}
- el.innerHTML=A.map(k=>{const own=(C[k]||[]);const off=szHasOfficial(k);if(['Bi','M','D','Sw'].includes(k)&&!own.length)return'';
+ el.innerHTML=A.map(k=>{const own=(C[k]||[]);const off=szHasOfficial(k);
   return'<div class="szo" style="padding:10px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>'+esc(SUB[k].n)+'</b><span class="small muted">'+(off?'offizielle Liste + eigene Themen':'keine offizielle Liste – eigene Themen')+'</span></div>'+
   (own.length?'<div style="margin:6px 0">'+own.map(x=>'<div style="display:flex;gap:8px;align-items:center;font-size:14px"><span style="flex:1">'+esc(x.n)+'</span><button class="ib" type="button" data-szowndel="'+esc(k)+'|'+esc(x.id)+'" aria-label="Thema entfernen">×</button></div>').join('')+'</div>':'')+
-  (['Bi','M','D','Sw'].includes(k)?'':'<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:6px"><input type="text" data-szownin="'+esc(k)+'" placeholder="Thema, z. B. aus deinen Abiturvorgaben" maxlength="140"><button class="btn" type="button" data-szownadd="'+esc(k)+'">Hinzufügen</button></div>')+'</div>'}).join('')||'<div class="small muted">Alle deine Abifächer haben eine Themenliste.</div>'}
+  ('<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:6px"><input type="text" data-szownin="'+esc(k)+'" placeholder="Thema, z. B. aus deinen Abiturvorgaben" maxlength="140"><button class="btn" type="button" data-szownadd="'+esc(k)+'">Hinzufügen</button></div>')+'</div>'}).join('')||'<div class="small muted">Alle deine Abifächer haben eine Themenliste.</div>'}
 (function(){const tc=document.getElementById('tcList');const card=tc&&tc.closest('.card');if(!card)return;const c=document.createElement('div');c.className='card';c.style.marginTop='16px';
  c.innerHTML='<h2>Eigene Themen <span class="small muted">für Abifächer ohne Liste oder als Ergänzung</span></h2><div id="szOwn"></div>';card.after(c)})();
 function szOwnSave(){topicsDoc();saveTopics();SZ_OWN_KEY='';szSyncCustom();renderAbiPlus();szOwnRender()}
@@ -2124,6 +2211,108 @@ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
  if(t.closest('#szKoopBtn'))szKoopOpen();else if(t.id==='szKAdd')szKoopAddManual();else if(t.id==='szK2Save')szKoop2Save();else if(t.id==='szK2Del')szKoop2Del();
  else{const d=t.closest('[data-szkdel]');if(d){const K={...(S.koop||{})};K.manual=(K.manual||[]).filter(m=>m.id!==d.dataset.szkdel);szKoopSave(K)}}});
 if(window.__szDebug)Object.assign(window.__szDebug,{setKoop:k=>{S.koop=k;szKoopApply()},setU2:u=>{S.untis2=u;SZ_WF.k='';renderAll()},day:k=>dayLessons(parseD(k)),abi:()=>({ABI3:[...ABI3],E:(TOPICS.E||[]).length,Ph:(TOPICS.Ph||[]).map(t=>t[1]),Ge:(TOPICS.Ge||[]).map(t=>t[1])}),addOwn:(k,n)=>{topicsDoc();const C={...((S.topics&&S.topics.custom)||{})};C[k]=[...(C[k]||[]),{id:'own-t'+Date.now(),n}];S.topics={...S.topics,custom:C};szOwnSave()},topicsOf:k=>(TOPICS[k]||[]).map(t=>t[2])});
+
+
+/* ========== Lernzettel-Quellen: Google Docs, Ordner auf dem Computer, hochgeladene Dateien ========== */
+var SZLZ={fs:null,fsBusy:false,up:[],sub:false};
+function szLzCfg(){let c=null;try{c=JSON.parse(localStorage.getItem('sz_lzcfg')||'null')}catch(_){}c=c||(S.lzcfg||{});return{google:c.google!==false,folders:Array.isArray(c.folders)?c.folders:[],named:c.named!==false}}
+function szLzSetCfg(c){S.lzcfg=c;try{localStorage.setItem('sz_lzcfg',JSON.stringify(c))}catch(_){}if(db)db.doc('settings/lz').set({...c,updated:Date.now()}).catch(()=>{})}
+const SZLZ_EXT=/\.(docx|pdf|pptx|txt|md|rtf|odt|html?)$/i;
+async function szLzScan(){const c=szLzCfg();if(!c.folders.length||!desktop||!desktop.fs)return[];const out=[];
+ const home=(typeof ENV0!=='undefined'&&ENV0.HOME)||String(await desktop.os.homedir().catch(()=>'')).replace(/\\/g,'/');
+ const walk=async(dir,depth)=>{let ents;try{ents=await desktop.fs.readdir(dir)}catch(_){return}
+  for(const e of ents){if(out.length>400)return;if(e.name.startsWith('.')||e.name.startsWith('~$'))continue;const full=dir+'/'+e.name;
+   if(e.isDirectory&&depth<5)await walk(full,depth+1);
+   else if(e.isFile&&SZLZ_EXT.test(e.name)&&(!c.named||/lernzettel|zusammenfassung|lz\b/i.test(e.name))){let mod=0;try{mod=(await desktop.fs.stat(full)).mtimeMs}catch(_){}out.push({id:'fs:'+full,title:e.name.replace(SZLZ_EXT,''),path:full,mod:new Date(mod||Date.now()).toISOString(),src:'fs'})}}};
+ for(const f of c.folders){const p=String(f).replace(/^~(?=\/|$)/,home);await walk(p,0)}
+ return out}
+async function szLzExtra(force){if(force||!SZLZ.fs){if(!SZLZ.fsBusy){SZLZ.fsBusy=true;try{SZLZ.fs=(await szLzScan()).map(f=>({...classify(f),src:'fs',path:f.path}))}catch(_){SZLZ.fs=[]}SZLZ.fsBusy=false}}
+ const up=SZLZ.up.map(x=>({id:'up:'+x.id,title:x.title||x.name,name:x.name||x.title,s:x.s||'?',topic:x.topic||'Allgemein',mod:x.mod||new Date().toISOString(),src:'up',text:x.text||'',asset:x.asset||null,ext:x.ext||'',upId:x.id}));
+ return[...(SZLZ.fs||[]),...up]}
+function szLzMerge(){if(!S.lz)return;S.lz=S.lz.filter(f=>f.src!=='up').concat(SZLZ.up.map(x=>({id:'up:'+x.id,title:x.title||x.name,name:x.name||x.title,s:x.s||'?',topic:x.topic||'Allgemein',mod:x.mod,src:'up',text:x.text||'',asset:x.asset||null,ext:x.ext||'',upId:x.id})));renderLZ()}
+(function sub(n){if(typeof db!=='undefined'&&db){db.collection('lzup').onSnapshot(s=>{SZLZ.up=s.docs.map(d=>({...d.data(),id:d.id}));szLzMerge()},()=>{});
+  db.doc('settings/lz').onSnapshot(s=>{if(s.exists){const d=s.data();S.lzcfg=d;try{localStorage.setItem('sz_lzcfg',JSON.stringify(d))}catch(_){}}},()=>{});return}
+ if(n<60)setTimeout(()=>sub(n+1),2000)})(0);
+/* Text lesen */
+const szXml=x=>String(x).replace(/<\/(w|a):p>/g,'\n').replace(/<w:tab\/>/g,'\t').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+async function szZipText(buf,ext){if(typeof JSZip==='undefined')return'';const z=await JSZip.loadAsync(buf);
+ if(ext==='docx'){const f=z.file('word/document.xml');return f?szXml(await f.async('string')):''}
+ if(ext==='odt'){const f=z.file('content.xml');return f?String(await f.async('string')).replace(/<\/text:p>/g,'\n').replace(/<[^>]+>/g,''):''}
+ if(ext==='pptx'){const N=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]);let o='';for(const n of N)o+=szXml(await z.file(n).async('string'))+'\n';return o}return''}
+async function szFileText(path){const ext=(path.split('.').pop()||'').toLowerCase();
+ try{if(['txt','md','html','htm'].includes(ext)){const t=await desktop.fs.readFile(path,'utf8');return ext.startsWith('htm')?new DOMParser().parseFromString(t,'text/html').body.textContent:t}
+  if(['docx','pptx','odt'].includes(ext))return await szZipText(await desktop.fs.readFile(path),ext);
+  const win=typeof IS_WIN!=='undefined'&&IS_WIN;
+  if(!win&&(ext==='pdf'||ext==='rtf'||ext==='doc')){const q=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
+   const cmd=ext==='pdf'?"/usr/bin/osascript -l JavaScript -e 'ObjC.import(\"PDFKit\");function run(a){var d=$.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(a[0]));return d?ObjC.unwrap(d.string):\"\"}' "+q(path):'/usr/bin/textutil -convert txt -stdout '+q(path);
+   const r=await desktop.childProcess.exec(cmd,{timeout:30000});return String(r.stdout||'')}}catch(_){}
+ return''}
+/* Hochladen und automatisch einsortieren */
+function szLzTopics(){const by={};(S.lz||[]).forEach(f=>{if(f.s&&f.s!=='?')(by[f.s]=by[f.s]||new Set()).add(f.topic)});return Object.keys(by).map(k=>k+': '+[...by[k]].slice(0,12).join(', ')).join('\n')}
+function szGuess(title,text){const all=(title+' '+String(text||'').slice(0,4000)).toLowerCase();const byName=classify({id:'x',title,url:null,mod:''});
+ let s=byName.s;if(s==='?')s=classify({id:'x',title:title+' '+String(text||'').slice(0,400),url:null,mod:''}).s;
+ const hits=k=>Object.values(TOPIC_BY||{}).filter(x=>x.s===k).map(x=>({x,n:x.k.filter(w=>w.length>3&&all.includes(w)).length})).sort((a,b)=>b.n-a.n);
+ if(s==='?'){let best=null,bn=0;SK.forEach(k=>{const n=(SUB[k].re?(all.match(new RegExp(SUB[k].re.source,'gi'))||[]).length:0)+((hits(k)[0]||{}).n||0);if(n>bn){bn=n;best=k}});s=best||'?'}
+ let topic=byName.topic&&byName.topic!=='Allgemein'?byName.topic:'Allgemein';if(topic==='Allgemein'&&s!=='?'){const h=hits(s)[0];if(h&&h.n)topic=h.x.g}
+ const name=String(byName.name||title).replace(/^lz[_ -]*/i,'').replace(/[_]+/g,' ').trim()||title;
+ return{s,topic,name}}
+async function szClassify(title,text,img){let g=szGuess(title,text);
+ if(sample&&(text||img)){try{const prompt='Ordne diesen Lernzettel eines Oberstufenschülers (NRW, Q2) ein.\nFächer (Kürzel = Name): '+SK.filter(k=>k!=='Sport').map(k=>k+' = '+SUB[k].n).join('; ')+'.\nVorhandene Themen je Fach:\n'+(szLzTopics()||'–')+'\nNimm ein vorhandenes Thema, wenn es passt, sonst ein kurzes neues (2–5 Wörter).\nDateiname: '+title+'\n'+(text?'Inhalt (Anfang):\n'+String(text).slice(0,3500):'Der Inhalt ist auf dem Bild.')+'\nAntworte NUR mit JSON: {"fach":"Kürzel","thema":"…","titel":"kurzer Titel"}';
+  const r=await sample(prompt,img?{images:[img],cache:false}:{cache:false});const m=String(r.text||'').match(/\{[\s\S]*\}/);const j=m?JSON.parse(m[0]):null;
+  if(j){if(SK.includes(j.fach))g.s=j.fach;if(j.thema)g.topic=String(j.thema).slice(0,60);if(j.titel)g.name=String(j.titel).slice(0,100)}}catch(_){}}
+ return g}
+async function szUploadOne(file){const ext=(file.name.split('.').pop()||'').toLowerCase();const title=file.name.replace(/\.[^.]+$/,'');let text='',img=null;
+ try{if(['txt','md'].includes(ext))text=await file.text();else if(['html','htm'].includes(ext))text=new DOMParser().parseFromString(await file.text(),'text/html').body.textContent;
+  else if(['docx','pptx','odt'].includes(ext))text=await szZipText(await file.arrayBuffer(),ext);
+  else if(/^image\//.test(file.type)){img=typeof shrinkImg==='function'?await shrinkImg(file):file;
+   if(sample){const r=await sample('Schreib den Text dieses Lernzettels (Foto) vollständig und sauber ab. Formeln in einfacher Schreibweise. Nur den Text, keine Kommentare.',{images:[img],cache:false});text=String(r.text||'')}}
+  else if(ext==='pdf'&&desktop&&desktop.fs&&!(typeof IS_WIN!=='undefined'&&IS_WIN)){const h=(typeof ENV0!=='undefined'&&ENV0.HOME)||await desktop.os.homedir();const tmp=h+'/Library/Caches/sz-upload-'+Date.now()+'.pdf';
+   await desktop.fs.writeFile(tmp,new Uint8Array(await file.arrayBuffer()));text=await szFileText(tmp);desktop.fs.rm(tmp,{force:true}).catch(()=>{})}}catch(_){}
+ text=String(text||'').replace(/\r/g,'').replace(/\n{3,}/g,'\n\n').trim();
+ const g=await szClassify(title,text,img&&!text?img:null);
+ let asset=null;try{const A=await window.claude.use('assets');if(A&&file.size<15e6){const r=await A.upload(file);asset=r&&r.id||null}}catch(_){}
+ const doc={name:g.name||title,title,s:g.s,topic:g.topic,text:text.slice(0,60000),asset,ext,mod:new Date().toISOString(),size:file.size};
+ if(db){const id='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await db.doc('lzup/'+id).set(doc)}else{SZLZ.up.push({...doc,id:'u'+Date.now()});szLzMerge()}
+ return doc}
+async function szUpload(files){const L=[...files].slice(0,20);if(!L.length)return;const box=$('#szLzMsg');box.hidden=false;const done=[];
+ for(let i=0;i<L.length;i++){box.textContent='Sortiere '+(i+1)+' von '+L.length+': '+L[i].name+' …';try{const d=await szUploadOne(L[i]);done.push((SUB[d.s]?SUB[d.s].n:'Ohne Fach')+' › '+d.topic+' › '+d.name+(d.text?'':' (Text nicht lesbar – nur Datei)'))}catch(e){done.push(L[i].name+': Fehler '+(e.message||e))}}
+ box.innerHTML='<b>Einsortiert:</b><br>'+done.map(esc).join('<br>')+' <button class="ib" type="button" id="szLzMsgX" aria-label="Schließen">×</button>';if(S.lz)szLzMerge();else loadLZ()}
+/* Anzeigen */
+async function szOpenLZ(f){S.lzSel=f.id;S.lzSelText='';renderLZ();const isUp=f.src==='up';
+ const subjOpts=SK.filter(k=>k!=='Sport').map(k=>'<option value="'+k+'"'+(k===f.s?' selected':'')+'>'+esc(SUB[k].n)+'</option>').join('');
+ $('#lzReader').innerHTML='<div class="acts" style="margin-bottom:12px">'+(isUp?(f.asset?'<a class="btn pri" href="/_blob/'+esc(f.asset)+'" target="_blank" rel="noopener">Original öffnen</a>':''):'<button class="btn pri" type="button" id="szLzOpen">Datei öffnen</button>')+'<button class="btn" type="button" id="lzQuiz">Abfragen</button><button class="btn" type="button" id="lzSum">Zusammenfassen</button><button class="btn" type="button" id="lzCards">Karteikarten erstellen</button><button class="btn" type="button" id="lzExp">Stelle erklären</button></div>'+
+ '<h2 style="font-size:18px">'+esc(f.name)+'</h2><p class="small muted">'+esc(SUB[f.s]?SUB[f.s].n:'Ohne Fach')+' · '+esc(f.topic)+' · '+(isUp?'hochgeladen':'aus deinem Ordner')+' · '+esc(fmt(new Date(f.mod),{day:'numeric',month:'long'}))+'</p>'+
+ (isUp?'<details style="margin:-4px 0 10px"><summary class="small" style="cursor:pointer;color:var(--blue)">Einsortierung ändern oder löschen</summary><div style="display:grid;grid-template-columns:1fr 1fr 1fr auto auto;gap:6px;margin-top:6px;align-items:end"><select id="szLzS">'+subjOpts+'</select><input type="text" id="szLzT" value="'+esc(f.topic)+'" aria-label="Thema"><input type="text" id="szLzN" value="'+esc(f.name)+'" aria-label="Titel"><button class="btn" type="button" id="szLzSave">Speichern</button><button class="btn" type="button" id="szLzDel">Löschen</button></div></details>':'')+
+ '<div id="lzAI"></div><div class="txt" id="lzTxt">'+(f.text?'':'Lade …')+'</div>';
+ if(!f.text&&f.src==='fs')f.text=await szFileText(f.path);
+ $('#lzTxt').textContent=f.text?String(f.text).slice(0,20000):'Kein Text lesbar'+(f.src==='fs'?' – öffne die Datei direkt.':'.')}
+document.addEventListener('click',async e=>{const t=e.target;if(!t||!t.closest)return;const f=S.lz&&S.lz.find(x=>x.id===S.lzSel);
+ if(t.id==='szLzUp')$('#szLzFile').click();
+ else if(t.id==='szLzSrc')szLzSrcOpen();
+ else if(t.id==='szLzMsgX')$('#szLzMsg').hidden=true;
+ else if(t.id==='szLzOpen'&&f&&f.path&&desktop&&desktop.shell)desktop.shell.openPath(f.path).catch(()=>foot('Öffnen fehlgeschlagen'));
+ else if(t.id==='szLzSave'&&f&&f.upId&&db){await db.doc('lzup/'+f.upId).update({s:$('#szLzS').value,topic:$('#szLzT').value.trim().slice(0,60)||'Allgemein',name:$('#szLzN').value.trim().slice(0,100)||f.name}).catch(()=>foot('Nicht gespeichert'))}
+ else if(t.id==='szLzDel'&&f&&f.upId&&db){if(t.dataset.sure){await db.doc('lzup/'+f.upId).delete().catch(()=>{});S.lzSel=null;$('#lzReader').innerHTML='<div class="empty">Gelöscht.</div>'}else{t.dataset.sure='1';t.textContent='Wirklich löschen?'}}
+ else if(t.id==='szLzSrcSave')szLzSrcSave();else if(t.id==='szLzAddF'){const v=$('#szLzF').value.trim();if(v){const c=szLzCfg();c.folders=[...new Set([...c.folders,v])];szLzSetCfg(c);$('#szLzF').value='';szLzSrcRender()}}
+ else{const d=t.closest('[data-szlzf]');if(d){const c=szLzCfg();c.folders=c.folders.filter(x=>x!==d.dataset.szlzf);szLzSetCfg(c);szLzSrcRender()}}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='szLzFile'){szUpload(e.target.files);e.target.value=''}});
+/* Quellen-Dialog */
+(function(){const d=document.createElement('dialog');d.id='szLzDlg';d.setAttribute('aria-labelledby','szLH');d.innerHTML='<form class="dlg" method="dialog"><h2 id="szLH" style="font-size:18px">Woher kommen deine Lernzettel?</h2>'+
+ '<label class="chk"><input type="checkbox" id="szLzG"> Google Docs (Dokumente mit „Lernzettel“ im Titel)</label>'+
+ '<div><b class="small">Ordner auf diesem Computer</b><p class="small muted" style="margin:2px 0 6px">Word, PDF, PowerPoint, Text. Unterordner werden mit durchsucht.</p><div id="szLzFL" class="small"></div>'+
+ '<div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:6px"><input type="text" id="szLzF" placeholder="z. B. ~/Library/CloudStorage/OneDrive-…/Qualifikationsphase"><button class="btn" type="button" id="szLzAddF">Hinzufügen</button></div>'+
+ '<div class="acts" style="margin-top:6px"><button class="btn" type="button" id="szLzOD">Schul-OneDrive vorschlagen</button></div>'+
+ '<label class="chk" style="margin-top:6px"><input type="checkbox" id="szLzNamed"> Nur Dateien mit „Lernzettel“ oder „Zusammenfassung“ im Namen</label></div>'+
+ '<p class="small muted" style="margin:0">Hochgeladene Dateien (Button „Hochladen“ oder per Ziehen auf die Liste) sind immer dabei und werden automatisch nach Fach und Thema einsortiert.</p>'+
+ '<div class="acts"><button class="btn pri" type="button" id="szLzSrcSave">Speichern</button><button class="btn" value="cancel">Abbrechen</button></div></form>';document.body.appendChild(d)})();
+function szLzSrcRender(){const c=szLzCfg();$('#szLzG').checked=c.google;$('#szLzNamed').checked=c.named;
+ $('#szLzFL').innerHTML=c.folders.length?c.folders.map(f=>'<div style="display:flex;gap:8px;align-items:center"><span style="flex:1;overflow-wrap:anywhere">'+esc(f)+'</span><button class="ib" type="button" data-szlzf="'+esc(f)+'" aria-label="Ordner entfernen">×</button></div>').join(''):'<span class="muted">Kein Ordner gewählt.</span>'+(desktop&&desktop.fs?'':' <span class="muted">(nur in der installierten App)</span>')}
+function szLzSrcOpen(){szLzSrcRender();$('#szLzDlg').showModal()}
+function szLzSrcSave(){const c=szLzCfg();c.google=$('#szLzG').checked;c.named=$('#szLzNamed').checked;szLzSetCfg(c);$('#szLzDlg').close();SZLZ.fs=null;loadLZ(true)}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='szLzOD'){const od=(typeof OD!=='undefined'&&OD)||'';if(od){$('#szLzF').value=od+'/Qualifikationsphase'}}});
+/* Ziehen und Ablegen */
+(function(){const z=document.getElementById('zettelView');if(!z)return;z.addEventListener('dragover',e=>{e.preventDefault();z.style.outline='2px dashed var(--blue)'});z.addEventListener('dragleave',()=>{z.style.outline=''});
+ z.addEventListener('drop',e=>{e.preventDefault();z.style.outline='';if(e.dataTransfer&&e.dataTransfer.files.length)szUpload(e.dataTransfer.files)})})();
 
 /* ---------- Start ---------- */
 show((location.hash||'#heute').slice(1));renderAll();
