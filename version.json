@@ -1,13 +1,14 @@
 {
-  "build": 5,
-  "version": "1.4",
+  "build": 6,
+  "version": "1.5",
   "date": "2026-12-18",
   "dateLabel": "18. Dezember 2026",
   "notes": [
-    "Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)",
-    "Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert",
-    "Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK",
-    "Behoben: Spanisch-Lernzettel werden wieder angezeigt"
+    "Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu",
+    "Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)",
+    "Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad",
+    "Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht",
+    "Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
