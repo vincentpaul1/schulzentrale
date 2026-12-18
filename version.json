@@ -1,11 +1,10 @@
 {
-  "build": 9,
-  "version": "1.8",
+  "build": 10,
+  "version": "1.9",
   "date": "2026-12-18",
   "dateLabel": "18. Dezember 2026",
   "notes": [
-    "Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil & Fächer“ das Fach als „4. Fach“ wählen",
-    "Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch"
+    "Neu: Läuft jetzt auch mit kostenlosem Claude-Konto – dann speichert die App nur auf diesem Gerät (ohne Abgleich mit dem Handy und ohne Google)"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }

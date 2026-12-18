@@ -61,6 +61,7 @@ code{font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--blue-soft);colo
 .pane[hidden]{display:none}
 .btn2{display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);color:var(--blue);border:0;font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;margin-top:12px}
 .need{margin:0;padding-left:20px}.need li{padding:3px 0}
+.plan{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--blue-soft);font-size:15px}.plan p{margin:0 0 8px}.plan p:last-child{margin:0}
 .why{margin:14px 0 0;font-size:15px;color:var(--mute)}.why b{color:var(--ink)}
 .small{font-size:15px;margin:0}
 .opt{font-size:12px;font-weight:600;color:var(--mute);background:var(--hover,#f1f3f6);padding:1px 8px;border-radius:99px;margin-left:4px}
@@ -79,18 +80,22 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
   <p class="lead">Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.</p>
   <div class="dl">
     <a class="btn" id="dlBtn" href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Herunterladen</a>
-    <div class="ver">Version <b id="vNum">1.8</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · läuft in der Claude-App</div>
+    <div class="ver">Version <b id="vNum">1.9</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · läuft in der Claude-App</div>
   </div>
 
   <section id="brauchst">
     <h2>Das brauchst du</h2>
     <div class="card">
       <ul class="need">
-        <li><b>Ein Claude-Konto</b> und die <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude-App</a> für Mac oder Windows</li>
+        <li><b>Claude Pro</b> (oder höher) und die <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude-App</a> für Mac oder Windows</li>
         <li><b>Deine Untis-Daten</b> (wie in der Untis-App) und deinen <b>EduDocs-Zugang</b></li>
         <li><b>Etwa 15 Minuten</b> für die Einrichtung</li>
       </ul>
       <p class="why"><b>Warum Claude?</b> Die Schulzentrale ist keine App aus dem App Store, sie läuft in Claude. Claude speichert deine Aufgaben und Fächer, verbindet sich mit Untis, Dalton und Moodle und ist der Assistent in der App, der Aufgaben findet und in deine Daltonstunden einplant.</p>
+      <div class="plan">
+        <p><b>Warum Pro?</b> Mit Pro speichert Claude deine Daten in einer Datenbank. Nur so kommen sie vom Computer aufs Handy, und nur so gehen Google Kalender und Google Docs in der App. Die Claude-Anfragen der App zählen dabei auf dein eigenes Konto, nicht auf Vincents.</p>
+        <p><b>Nur kostenloses Konto?</b> Die App läuft trotzdem, als <b>Sparversion</b>: Sie speichert dann nur auf dem einen Gerät. Untis, Dalton und Teams gehen am Computer weiter, aber es gibt keinen Abgleich mit dem Handy und keinen Google Kalender. Der Claude-Assistent hat mit dem kostenlosen Konto nur ein kleines Limit.</p>
+      </div>
       <p class="note">Kein Mac oder PC? Geht auch, mit weniger Funktionen: <a href="#ohne-rechner">Nur Handy oder iPad</a>.</p>
     </div>
   </section>
@@ -109,7 +114,7 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
     <h2>Einrichten in 7 Schritten</h2>
     <div class="card">
       <ol class="steps">
-        <li><div><b>Claude installieren</b><br><span>Die <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude-App</a> für Mac oder Windows laden und dich anmelden (oder ein Konto anlegen).</span></div></li>
+        <li><div><b>Claude installieren</b><br><span>Die <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude-App</a> für Mac oder Windows laden und dich anmelden. Für den vollen Umfang mit Claude Pro, siehe „Das brauchst du“.</span></div></li>
         <li><div><b>Schulzentrale herunterladen</b><br><span>Oben auf „Herunterladen“ klicken. Die Datei landet in deinem Download-Ordner.</span></div></li>
         <li><div><b>In Claude anlegen</b><br><span>In der Claude-App einen neuen Chat öffnen, die Datei hineinziehen und diesen Satz dazuschreiben:</span>
           <div class="copy"><code id="cpA">Veröffentliche diese Datei als mein Artifact „Schulzentrale“ mit denselben Funktionen (Datenbank, Desktop-App, Downloads, Diktat, Google Drive und Kalender).</code><button class="cpb" type="button" data-copy="cpA">Kopieren</button></div></div></li>
@@ -151,6 +156,7 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
         <div><h3>Geht</h3><ul><li>Stundenplan (selbst eingetragen)</li><li>Aufgaben und To-dos</li><li>Abi-Checkliste und Lernplan</li><li>Termine der Stufe</li><li>Lernzettel aus Google Docs, Fotos und Uploads</li><li>Daltonpläne per Foto</li><li>Claude-Assistent</li></ul></div>
         <div class="no"><h3>Geht nur mit Computer</h3><ul><li>Vertretungen aus Untis</li><li>Dalton-Prognose und Raumtipps</li><li>Teams- und Talk-Nachrichten, Moodle</li><li>Schulordner (OneDrive)</li></ul></div>
       </div>
+      <p class="note">Mit einem kostenlosen Claude-Konto bleiben die Daten nur auf diesem einen Gerät. Mit Claude Pro sind sie auf Handy und iPad gleichzeitig da.</p>
       <p class="note">Richtest du die App später doch auf einem Computer ein (auch einem Familien-Computer mit deinem eigenen Claude-Konto), schaltet sie von selbst auf den vollen Umfang. Umstellen kannst du den Modus jederzeit unter Einrichtung &amp; Hilfe → „Modus auf diesem Gerät“.</p>
     </div>
   </section>
@@ -195,7 +201,7 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
 
   <section>
     <h2>Was ist neu</h2>
-    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.8</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil &amp; Fächer“ das Fach als „4. Fach“ wählen</li><li>Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch</li></ul></div><div class="item"><div class="h"><b>Version 1.7</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht</li><li>Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche</li><li>Neu: Modus pro Gerät umschaltbar unter „Einrichtung &amp; Hilfe“: Automatisch, Einfach oder Voll</li></ul></div>
+    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.9</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Läuft jetzt auch mit kostenlosem Claude-Konto – dann speichert die App nur auf diesem Gerät (ohne Abgleich mit dem Handy und ohne Google)</li></ul></div><div class="item"><div class="h"><b>Version 1.8</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil &amp; Fächer“ das Fach als „4. Fach“ wählen</li><li>Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch</li></ul></div><div class="item"><div class="h"><b>Version 1.7</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht</li><li>Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche</li><li>Neu: Modus pro Gerät umschaltbar unter „Einrichtung &amp; Hilfe“: Automatisch, Einfach oder Voll</li></ul></div>
       <details class="more"><summary>Ältere Versionen</summary>
 <div class="item"><div class="h"><b>Version 1.6</b><span class="d">18. Dezember 2026</span></div><ul><li>Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“</li><li>Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen</li><li>Verbessert: Passwortfelder so breit wie die übrigen Felder</li><li>Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung &amp; Hilfe → Teams → Anleitung)</li></ul></div>
 <div class="item"><div class="h"><b>Version 1.5</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu</li><li>Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)</li><li>Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad</li><li>Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht</li><li>Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“</li></ul></div>
