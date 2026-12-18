@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schulzentrale – Fragebogen für Tester</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#16191d;--mute:#6b7280;--line:#e6e8ec;--blue:#2457c5;--blue-soft:#eef3fc;--ok:#1f7a4d;--ok-soft:#ecf6f0;--warn:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fff 0,#f1f5fd 320px,var(--bg) 320px);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:44px 20px 64px}
+a{color:var(--blue)}
+.back{font-size:14px;text-decoration:none}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.02em;margin:14px 0 0}
+.lead{color:var(--mute);margin:10px 0 26px;max-width:560px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.q h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline}
+.q h2 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:13px;display:grid;place-items:center;transform:translateY(-1px)}
+.q .hint{font-size:14px;color:var(--mute);margin:0 0 12px 36px}
+.body{margin-left:36px}
+@media(max-width:520px){.q .hint,.body{margin-left:0}}
+.sub{font-size:14px;font-weight:600;margin:12px 0 6px}
+.sub:first-child{margin-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:15px;background:#fff;user-select:none}
+.opts input{accent-color:var(--blue);margin:0}
+.opts label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale.s6{grid-template-columns:repeat(6,1fr)}
+.scale label{display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 0;cursor:pointer;font-weight:600;background:#fff}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:checked){border-color:var(--blue);background:var(--blue);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+.hide{display:none}
+.send{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{border:0;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:13px 22px;border-radius:12px;cursor:pointer;box-shadow:0 6px 20px rgba(36,87,197,.25)}
+.btn:hover{background:#1d4aa8}
+.btn2{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;cursor:pointer}
+.msg{font-size:14px;margin-top:12px}
+.msg.err{color:var(--warn)}
+.msg.ok{color:var(--ok)}
+.req{color:var(--warn);font-weight:600}
+footer{margin-top:40px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="./">← Zurück zur Schulzentrale</a>
+<h1>Fragebogen für Tester</h1>
+<p class="lead">Danke, dass du die Schulzentrale testest. Das Ausfüllen dauert etwa 3 Minuten. Am Ende öffnet sich eine fertige E-Mail an Vincent, die du nur noch abschicken musst. Fragen mit <span class="req">*</span> sind Pflicht.</p>
+
+<form id="f" novalidate>
+
+<div class="q"><h2><span class="n">1</span>Auf welchen Geräten nutzt du die App? <span class="req">*</span></h2>
+<p class="hint">Bei jedem Gerät eine Antwort wählen.</p>
+<div class="body">
+ <div class="sub">Computer</div>
+ <div class="opts">
+  <label><input type="radio" name="pc" value="Windows">Windows</label>
+  <label><input type="radio" name="pc" value="Mac">Mac</label>
+  <label><input type="radio" name="pc" value="nicht genutzt">nicht genutzt</label>
+ </div>
+ <div class="sub">Handy</div>
+ <div class="opts">
+  <label><input type="radio" name="handy" value="iPhone">iPhone</label>
+  <label><input type="radio" name="handy" value="Android">Android</label>
+  <label><input type="radio" name="handy" value="nicht genutzt">nicht genutzt</label>
+ </div>
+ <div class="sub">Tablet</div>
+ <div class="opts">
+  <label><input type="radio" name="tablet" value="iPad">iPad</label>
+  <label><input type="radio" name="tablet" value="Android-Tablet">Android-Tablet</label>
+  <label><input type="radio" name="tablet" value="nicht genutzt">nicht genutzt</label>
+ </div>
+</div></div>
+
+<div class="q"><h2><span class="n">2</span>Wie verständlich ist die App? <span class="req">*</span></h2>
+<p class="hint">Findest du dich zurecht, ohne nachzufragen? Sind Einrichtung und Erklärungen klar?</p>
+<div class="body">
+ <div class="scale" data-name="verst"></div>
+ <div class="ends"><span>gar nicht</span><span>sehr verständlich</span></div>
+ <div class="sub">Was war unklar?</div>
+ <textarea name="verst_txt" placeholder="z. B. Ich wusste nicht, wo ich Untis verbinde"></textarea>
+</div></div>
+
+<div class="q"><h2><span class="n">3</span>Wie effizient ist die App? <span class="req">*</span></h2>
+<p class="hint">Sparst du Zeit? Lädt sie schnell? Brauchst du wenige Klicks für das, was du willst?</p>
+<div class="body">
+ <div class="scale" data-name="eff"></div>
+ <div class="ends"><span>umständlich</span><span>sehr effizient</span></div>
+ <div class="sub">Was dauert zu lange oder ist umständlich?</div>
+ <textarea name="eff_txt"></textarea>
+</div></div>
+
+<div class="q"><h2><span class="n">4</span>Sind dir Fehler aufgefallen? <span class="req">*</span></h2>
+<div class="body">
+ <div class="opts">
+  <label><input type="radio" name="fehler" value="ja">Ja</label>
+  <label><input type="radio" name="fehler" value="nein">Nein</label>
+ </div>
+ <div class="hide" id="fehlerBox">
+  <div class="sub">Was ist passiert? Wo in der App, und was hast du davor gemacht?</div>
+  <textarea name="fehler_txt" placeholder="z. B. Bei „Dalton“ war der Stundenplan leer, nachdem ich Untis verbunden hatte"></textarea>
+ </div>
+</div></div>
+
+<div class="q"><h2><span class="n">5</span>Welche Teile nutzt du wirklich?</h2>
+<p class="hint">Alles ankreuzen, was dir etwas bringt.</p>
+<div class="body">
+ <div class="opts" id="feat">
+  <label><input type="checkbox" name="teile" value="Heute">Heute</label>
+  <label><input type="checkbox" name="teile" value="Stundenplan">Stundenplan</label>
+  <label><input type="checkbox" name="teile" value="Dalton">Dalton</label>
+  <label><input type="checkbox" name="teile" value="Aufgaben">Aufgaben</label>
+  <label><input type="checkbox" name="teile" value="Teams/EVA">Teams/EVA</label>
+  <label><input type="checkbox" name="teile" value="Lernzettel">Lernzettel</label>
+  <label><input type="checkbox" name="teile" value="Abi-Lernplan">Abi-Lernplan</label>
+  <label><input type="checkbox" name="teile" value="Termine">Termine</label>
+  <label><input type="checkbox" name="teile" value="Dateien">Dateien</label>
+  <label><input type="checkbox" name="teile" value="Goodnotes">Goodnotes</label>
+  <label><input type="checkbox" name="teile" value="Koop-Kurse">Koop-Kurse</label>
+ </div>
+</div></div>
+
+<div class="q"><h2><span class="n">6</span>Wie viel bringt dir die App insgesamt? <span class="req">*</span></h2>
+<div class="body">
+ <div class="scale" data-name="nutzen"></div>
+ <div class="ends"><span>bringt mir nichts</span><span>hilft mir sehr</span></div>
+ <div class="sub">Wobei hilft sie dir am meisten?</div>
+ <textarea name="nutzen_txt"></textarea>
+</div></div>
+
+<div class="q"><h2><span class="n">7</span>Welche Note gibst du der App? <span class="req">*</span></h2>
+<p class="hint">Wie in der Schule: 1 ist sehr gut, 6 ist ungenügend.</p>
+<div class="body">
+ <div class="scale s6" data-name="note" data-max="6"></div>
+</div></div>
+
+<div class="q"><h2><span class="n">8</span>Hast du die App selbst verändert? <span class="req">*</span></h2>
+<p class="hint">Zum Beispiel Claude gebeten, etwas hinzuzufügen, umzubauen oder anders aussehen zu lassen.</p>
+<div class="body">
+ <div class="opts">
+  <label><input type="radio" name="eigen" value="ja">Ja</label>
+  <label><input type="radio" name="eigen" value="nein">Nein</label>
+ </div>
+ <div class="hide" id="eigenBox">
+  <div class="sub">Welche Änderungen hast du gemacht?</div>
+  <textarea name="eigen_txt" placeholder="z. B. Farben geändert, eigenen Notenrechner eingebaut"></textarea>
+ </div>
+</div></div>
+
+<div class="q"><h2><span class="n">9</span>Was fehlt dir noch?</h2>
+<div class="body">
+ <textarea name="wunsch" placeholder="Ideen, Wünsche, sonstiges Feedback"></textarea>
+ <div class="sub">Dein Name (freiwillig)</div>
+ <input type="text" name="name" placeholder="leer lassen für anonym">
+</div></div>
+
+<div class="send">
+ <button class="btn" type="submit">Antworten senden</button>
+ <button class="btn2" type="button" id="copy">Antworten kopieren</button>
+</div>
+<div class="msg" id="msg"></div>
+</form>
+
+<footer>Die Antworten gehen nur an Vincent. Kopieren ist für den Fall gedacht, dass sich keine E-Mail öffnet: dann einfach per WhatsApp oder Teams an Vincent schicken.</footer>
+</div>
+
+<script>
+const MAIL='Vincent.paule@icloud.com';
+let VER='';
+fetch('version.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{VER=j.version||''}).catch(()=>{});
+document.querySelectorAll('.scale').forEach(el=>{
+ const n=el.dataset.name,max=+(el.dataset.max||5);
+ for(let i=1;i<=max;i++)el.insertAdjacentHTML('beforeend',`<label><input type="radio" name="${n}" value="${i}">${i}</label>`);
+});
+const f=document.getElementById('f'),msg=document.getElementById('msg');
+function toggle(name,box){f.querySelectorAll(`[name=${name}]`).forEach(r=>r.addEventListener('change',()=>{
+ document.getElementById(box).classList.toggle('hide',f[name].value!=='ja')}))}
+toggle('fehler','fehlerBox');toggle('eigen','eigenBox');
+const v=n=>(f[n]&&f[n].value||'').trim();
+const REQ=[['pc','Computer (Frage 1)'],['handy','Handy (Frage 1)'],['tablet','Tablet (Frage 1)'],['verst','Verständlichkeit (2)'],['eff','Effizienz (3)'],['fehler','Fehler (4)'],['nutzen','Nutzen (6)'],['note','Note (7)'],['eigen','Eigene Änderungen (8)']];
+function text(){
+ const teile=[...f.querySelectorAll('[name=teile]:checked')].map(c=>c.value).join(', ')||'–';
+ const L=[
+  'Schulzentrale – Tester-Feedback'+(VER?' (Version '+VER+')':''),'',
+  '1. Geräte: Computer: '+v('pc')+' | Handy: '+v('handy')+' | Tablet: '+v('tablet'),
+  '2. Verständlichkeit: '+v('verst')+'/5'+(v('verst_txt')?'\n   Unklar: '+v('verst_txt'):''),
+  '3. Effizienz: '+v('eff')+'/5'+(v('eff_txt')?'\n   Umständlich: '+v('eff_txt'):''),
+  '4. Fehler: '+v('fehler')+(v('fehler')==='ja'&&v('fehler_txt')?'\n   '+v('fehler_txt'):''),
+  '5. Genutzte Teile: '+teile,
+  '6. Nutzen: '+v('nutzen')+'/5'+(v('nutzen_txt')?'\n   Hilft bei: '+v('nutzen_txt'):''),
+  '7. Note: '+v('note'),
+  '8. Eigene Änderungen: '+v('eigen')+(v('eigen')==='ja'&&v('eigen_txt')?'\n   Welche: '+v('eigen_txt'):''),
+  '9. Wünsche: '+(v('wunsch')||'–'),'',
+  'Name: '+(v('name')||'anonym')];
+ return L.join('\n');
+}
+function check(){const miss=REQ.filter(([n])=>!v(n)).map(x=>x[1]);
+ if(miss.length){msg.className='msg err';msg.textContent='Bitte noch beantworten: '+miss.join(', ');return false}return true}
+function count(kind){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'fragebogen-'+kind,title:'Fragebogen '+kind,event:true})}catch(_){}}
+f.addEventListener('submit',e=>{e.preventDefault();if(!check())return;
+ const sub='Schulzentrale Feedback'+(v('name')?' von '+v('name'):'');
+ location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(text());
+ count('gesendet');
+ msg.className='msg ok';msg.textContent='Deine E-Mail-App sollte sich jetzt öffnen. Dort nur noch auf Senden tippen. Falls nichts passiert: „Antworten kopieren“ und an Vincent schicken.';
+});
+document.getElementById('copy').addEventListener('click',async()=>{if(!check())return;
+ try{await navigator.clipboard.writeText(text());msg.className='msg ok';msg.textContent='Kopiert. Jetzt per WhatsApp, Teams oder Mail an Vincent schicken.';count('kopiert')}
+ catch(_){msg.className='msg err';msg.textContent='Kopieren ging nicht. Bitte „Antworten senden“ nutzen.'}});
+</script>
+<script data-goatcounter="https://vincentpaul1.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
