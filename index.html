@@ -41,6 +41,7 @@ ol.steps span{color:var(--mute);font-size:15px}
 .log .d{font-size:13px;color:var(--mute)}
 .log ul{margin:6px 0 0;padding-left:20px;font-size:15px}
 .note{font-size:14px;color:var(--mute);margin-top:12px}
+code{font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--blue-soft);color:var(--ink);padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px}
 footer{margin-top:48px;font-size:13px;color:var(--mute)}
 </style>
 </head>
@@ -51,7 +52,7 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
   <p class="lead">Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.</p>
   <div class="dl">
     <a class="btn" id="dlBtn" href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Herunterladen</a>
-    <div class="ver">Version <b id="vNum">1.0</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · für Mac mit der Claude-App</div>
+    <div class="ver">Version <b id="vNum">1.1</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · Mac und Windows (Test) mit der Claude-App</div>
   </div>
 
   <section>
@@ -65,13 +66,24 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
   </section>
 
   <section>
-    <h2>So geht’s</h2>
+    <h2>Installieren</h2>
     <div class="card">
       <ol class="steps">
         <li><div><b>Datei herunterladen</b><br><span>Oben auf „Herunterladen“ tippen.</span></div></li>
-        <li><div><b>In der Claude-App auf dem Mac öffnen</b><br><span>Die App läuft nur auf dem Mac, Windows wird noch nicht unterstützt. Die App braucht Zugriff auf deinen Mac, damit sie sich mit Untis, Moodle und Teams synchronisieren kann.</span></div></li>
-        <li><div><b>Profil und Fächer einrichten</b><br><span>Beim ersten Start wählst du deine Kurse und meldest dich an. Deine Passwörter bleiben im Schlüsselbund auf deinem Mac und gehen an niemanden sonst.</span></div></li>
-        <li><div><b>Updates</b><br><span>Gibt es eine neue Version, zeigt die App unten einen Hinweis. Dann einfach hier die neue Datei laden.</span></div></li>
+        <li><div><b>In Claude als Artifact anlegen</b><br><span>Öffne die Claude-App, zieh die Datei in einen neuen Chat und schreib: <code>Veröffentliche diese Datei als mein Artifact „Schulzentrale“ mit denselben Funktionen (Datenbank, Desktop-App, Downloads, Diktat, Google Drive und Kalender).</code></span></div></li>
+        <li><div><b>Als App installieren</b><br><span>Im Menü des Artifacts „Als App installieren“ wählen und die App öffnen. Beim ersten Start fragt sie nach vollem Zugriff. Den braucht sie für die Verbindungen zu Untis, Dalton, Moodle und Teams.</span></div></li>
+        <li><div><b>Einrichten</b><br><span>Fächer eintragen, dann zeigt „Einrichtung &amp; Hilfe“ Schritt für Schritt, was noch fehlt. Deine Passwörter bleiben auf deinem Computer und gehen an niemanden sonst.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="update">
+    <h2>Aktualisieren</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><div><b>Neue Datei laden</b><br><span>Wenn die App „Update verfügbar“ meldet, hier die neue Datei herunterladen.</span></div></li>
+        <li><div><b>Dein bestehendes Artifact aktualisieren</b><br><span>Zieh die Datei in einen Claude-Chat und schreib: <code>Aktualisiere mein Artifact „Schulzentrale“ mit dieser Datei.</code> Wichtig: kein neues Artifact anlegen. Nur so bleiben deine Aufgaben, Fächer und Noten erhalten.</span></div></li>
+        <li><div><b>Zur Sicherheit vorher sichern</b><br><span>In der App unter „Einrichtung &amp; Hilfe“ auf „Backup speichern“. Falls doch etwas fehlt, holst du es mit „Backup laden“ zurück.</span></div></li>
       </ol>
     </div>
   </section>
@@ -80,18 +92,25 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
     <h2>Verbindungen einrichten</h2>
     <div class="card">
       <ol class="steps">
-        <li><div><b>EduDocs: für Ankerplatz, Moodle und Talk</b><br><span>Auf „Heute“ erscheint beim ersten Start das Feld „Schul-Zugänge für den Live-Sync“. Dort trägst du deinen EduDocs-Benutzernamen und dein EduDocs-Passwort ein. Damit meldet sich die App bei Ankerplatz (Dalton), Moodle und Talk an.</span></div></li>
-        <li><div><b>Untis: eigener Zugang</b><br><span>Untis ist nicht mit EduDocs verknüpft. Trag im selben Feld deshalb deinen Untis-Benutzernamen und dein Untis-Passwort ein, also die Daten aus der Untis-App. Dann auf „Speichern &amp; verbinden“ klicken.</span></div></li>
-        <li><div><b>Teams: mit Code bestätigen</b><br><span>Auf „Heute“ auf „Mit Microsoft verbinden“ klicken. Im Browser öffnet sich microsoft.com/devicelogin. Dort den angezeigten Code eingeben und mit deinem Schul-Microsoft-Konto anmelden. Wenn die Schule die volle Freigabe nicht erlaubt, nimm „Ohne Kanal-Beiträge verbinden“. Dann kommen Chats und Aufgaben trotzdem an.</span></div></li>
-        <li><div><b>Zugang ändern oder Fehler</b><br><span>Zeigt die App „gerade nicht erreichbar“, klick auf „Erneut versuchen“ oder auf „Zugang ändern“, wenn sich dein Passwort geändert hat.</span></div></li>
+        <li><div><b>EduDocs: für Ankerplatz, Moodle und Talk</b><br><span>In „Einrichtung &amp; Hilfe“ auf „Eintragen“ klicken und deinen EduDocs-Benutzernamen und dein Passwort eintragen.</span></div></li>
+        <li><div><b>Untis: eigener Zugang</b><br><span>Untis ist nicht mit EduDocs verknüpft. Trag im selben Feld die Daten aus der Untis-App ein und klick auf „Speichern &amp; verbinden“.</span></div></li>
+        <li><div><b>Teams auf dem Mac: über Safari</b><br><span>Teams in Safari öffnen und mit dem Schulkonto anmelden („Angemeldet bleiben“). Dann in Safari unter Einstellungen → Erweitert „Funktionen für Webentwickler anzeigen“ einschalten und im Menü Entwickler „JavaScript von Apple Events erlauben“ anhaken. Wenn macOS fragt, ob die App Safari steuern darf: Erlauben.</span></div></li>
+        <li><div><b>Teams unter Windows: mit Code</b><br><span>Auf „Mit Microsoft verbinden“ klicken, den Code auf microsoft.com/devicelogin eingeben und mit dem Schul-Microsoft-Konto anmelden. Lässt die Schule das nicht zu, „Ohne Kanal-Beiträge verbinden“ wählen.</span></div></li>
       </ol>
-      <p class="note">Deine Passwörter landen nur im Schlüsselbund deines Macs und gehen direkt an die Schulserver. Sie gehen nicht an Vincent, nicht an Claude und nicht in die Datenbank der App.</p>
+      <p class="note">Passwörter liegen auf dem Mac im Schlüsselbund, unter Windows verschlüsselt in deinem Benutzerkonto. Sie gehen direkt an die Schulserver, nicht an Vincent, nicht an Claude und nicht in die Datenbank der App.</p>
     </div>
   </section>
 
   <section>
+    <h2>Termine der Stufe</h2>
+    <div class="card log" id="termine"><span class="d">Lade …</span></div>
+    <p class="note">Diese Termine kommen automatisch in die App, Prüfungstermine nur bei passenden Fächern.</p>
+  </section>
+
+  <section>
     <h2>Was ist neu</h2>
-    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.0</b><span class="d">18. Dezember 2026</span></div><ul><li>Erste Version auf der Download-Seite</li><li>Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt</li></ul></div></div>
+    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.1</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: „Einrichtung &amp; Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt</li><li>Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten</li><li>Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)</li><li>Neu: Nach jedem Update zeigt die App, was neu ist</li><li>Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern</li><li>Neu: Dunkles Design, passend zur Systemeinstellung</li><li>Neu: Erste Windows-Version (Testphase)</li></ul></div>
+<div class="item"><div class="h"><b>Version 1.0</b><span class="d">18. Dezember 2026</span></div><ul><li>Erste Version auf der Download-Seite</li><li>Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt</li></ul></div></div>
   </section>
 
   <footer>Gebaut von Vincent für die Q2. Bitte den Link nur in der Stufe teilen.</footer>
@@ -100,6 +119,9 @@ footer{margin-top:48px;font-size:13px;color:var(--mute)}
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
  document.getElementById('vNum').textContent=j.version;document.getElementById('vDate').textContent=j.dateLabel||j.date;
  const f=j.file||'Schulzentrale-Mitschueler.html';const b=document.getElementById('dlBtn');b.href=f+'?v='+j.build;b.setAttribute('download',f)}).catch(()=>{});
+fetch('termine.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const el=document.getElementById('termine');const L=((j&&j.termine)||[]).filter(x=>x.d>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.d<b.d?-1:1);
+ el.textContent='';if(!L.length){el.textContent='Gerade keine Termine eingetragen.';return}
+ L.forEach(x=>{const it=document.createElement('div');it.className='item';const h=document.createElement('div');h.className='h';const b=document.createElement('b');b.textContent=x.t;const d=document.createElement('span');d.className='d';d.textContent=new Date(x.d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:'numeric'});h.append(b,d);it.append(h);el.append(it)})}).catch(()=>{});
 </script>
 </body>
 </html>

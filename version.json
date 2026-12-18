@@ -1,11 +1,16 @@
 {
-  "build": 1,
-  "version": "1.0",
+  "build": 2,
+  "version": "1.1",
   "date": "2026-12-18",
   "dateLabel": "18. Dezember 2026",
   "notes": [
-    "Erste Version auf der Download-Seite",
-    "Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt"
+    "Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt",
+    "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten",
+    "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)",
+    "Neu: Nach jedem Update zeigt die App, was neu ist",
+    "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern",
+    "Neu: Dunkles Design, passend zur Systemeinstellung",
+    "Neu: Erste Windows-Version (Testphase)"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }

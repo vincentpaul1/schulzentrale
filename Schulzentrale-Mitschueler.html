@@ -1,16 +1,29 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
 <title>Schulzentrale (Mitschüler)</title>
 <meta name="claude:search" content="Schul-App für die Oberstufe: Tagesübersicht mit Stundenplan und Dalton-Empfehlungen, Wochenplan, To-do-Liste mit Dalton-, EVA- und Klausurterminen, Lernzettel nach Fach und Thema, Kurse mit Moodle und Teams-Nachrichten, Schulordner und ein Claude-Assistent, der Aufgaben selbst findet, als Word-Datei bearbeitet und in Daltonstunden einplant. Helles, ruhiges Design mit Seitenleiste am Rechner und Tab-Leiste auf dem Handy. Ähnlich einem Schulplaner oder Student-Dashboard.">
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access","notifications","menu-bar"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#16191d;--mute:#6b7280;--soft:#9aa1ab;--line:#e6e8ec;--hover:#f1f3f6;--blue:#2457c5;--blue-soft:#eef3fc;--ok:#1f7a4d;--ok-soft:#ecf6f0;--warn:#a15c07;--warn-soft:#fdf5e8;--bad:#b42318;--bad-soft:#fdeeed}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light dark;--bg:#f7f8fa;--card:#fff;--ink:#16191d;--mute:#6b7280;--soft:#9aa1ab;--line:#e6e8ec;--hover:#f1f3f6;--blue:#2457c5;--blue-soft:#eef3fc;--ok:#1f7a4d;--ok-soft:#ecf6f0;--warn:#a15c07;--warn-soft:#fdf5e8;--bad:#b42318;--bad-soft:#fdeeed}
+@media (prefers-color-scheme:dark){
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:dark;--bg:#111317;--card:#1a1d22;--ink:#e8eaed;--mute:#a0a7b1;--soft:#6f7782;--line:#2c3038;--hover:#23272e;--blue:#7aa2f7;--blue-soft:#1c2740;--ok:#5cc28d;--ok-soft:#15281f;--warn:#e0a54a;--warn-soft:#2b2214;--bad:#f2867c;--bad-soft:#2e1a19}
+html,body{background:var(--bg)!important;color:var(--ink)}
+.btn.pri,.m.u{background:#3a6fe0;border-color:#3a6fe0;color:#fff}
+.btn.pri:hover{background:#4a7cea}
+#splash{background:linear-gradient(180deg,#14171c 0%,#111a2b 100%)!important}
+.note.x{border-color:#5a2a27!important}.note.w{border-color:#4f3d1c!important}
+.wkg .c.da{background:#161a21!important}
+dialog{box-shadow:0 20px 50px #0008}dialog::backdrop{background:#0009}
+[style*="background:#16191d"]{background:#e8eaed!important}
+input,select,textarea{color-scheme:dark}
+}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -147,7 +160,7 @@ label.f{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:0 
 .ex .d small{display:block;font-size:11px;font-weight:500;color:var(--mute);margin-top:3px}
 </style>
 <section class="view" id="v-heute">
-  <div class="head"><div><h1 id="hTitle">Heute</h1><p id="hSub"></p></div><div class="acts"><button class="btn" type="button" id="profBtn">Profil &amp; Fächer</button><button class="btn" type="button" data-loginsync title="Untis, Ankerplatz, Moodle und Talk direkt neu laden, Teams anstoßen">Synchronisieren</button><button class="btn" type="button" data-new>Neues Dokument</button></div></div>
+  <div class="head"><div><h1 id="hTitle">Heute</h1><p id="hSub"></p></div><div class="acts"><button class="btn" type="button" id="szHelpBtn">Einrichtung &amp; Hilfe</button><button class="btn" type="button" id="profBtn">Profil &amp; Fächer</button><button class="btn" type="button" data-loginsync title="Untis, Ankerplatz, Moodle und Talk direkt neu laden, Teams anstoßen">Synchronisieren</button><button class="btn" type="button" data-new>Neues Dokument</button></div></div>
   <div class="brief" id="brief"></div>
   <div class="grid g2">
     <div class="card"><h2><span id="tlTitle">Tagesablauf</span><span class="muted" id="tlSrc"></span></h2><div class="tl" id="timeline"></div></div>
@@ -415,7 +428,7 @@ dialog::backdrop{background:#0004}
 <script>
 {
 /* ---------- Stammdaten ---------- */
-const OD='~/Library/CloudStorage/OneDrive-Theodor-Heuss-GymnasiumDinslaken';
+let OD='~/Library/CloudStorage/OneDrive-Theodor-Heuss-GymnasiumDinslaken';
 const CAT={
  Bi:{n:'Biologie',s:'Bio',c:'#3b8f6a',k:['BI','Bi'],re:/\bbio/i},
  Ch:{n:'Chemie',s:'Chemie',c:'#7b4fc9',k:['CH','Ch'],re:/chemie/i},
@@ -545,7 +558,7 @@ function renderHeute(){
  // Klausuren
  const E=S.todos.filter(t=>t.kind==='klausur'&&!t.done&&t.due&&t.due>=ymd(now)).sort((a,b)=>a.due<b.due?-1:1);
  const extra=(S.moodle&&S.moodle.deadlines||[]).filter(x=>x.d>=ymd(now)).map(x=>({title:x.t,due:x.d}));
- const abi=abiDates().filter(x=>x.d>=ymd(now)).map(x=>({title:x.t,due:x.d}));
+ const abi=allDates().filter(x=>x.d>=ymd(now)).map(x=>({title:x.t,due:x.d}));
  const gev=GC.events.filter(e=>!e.own&&e.d>=ymd(now)&&e.d<=ymd(addD(now,14))).map(e=>({title:e.title+(e.time?' · '+e.time:''),due:e.d,g:1}));
  const seenEx=new Set();const all=[...E,...abi,...extra,...gev].filter(t=>{const k=t.due+'|'+t.title.toLowerCase();if(seenEx.has(k))return false;seenEx.add(k);return true}).sort((a,b)=>a.due<b.due?-1:1).slice(0,7);
  $('#exams').innerHTML=all.length?all.map(t=>{const n=Math.round((parseD(t.due)-parseD(ymd(now)))/864e5);return`<div class="ex"><div class="d">${n}<small>${n===1?'Tag':'Tage'}</small></div><div><div>${esc(t.title)}${t.g?' <span class="tag b">Google</span>':''}</div><div class="small muted">${esc(fmt(parseD(t.due),{weekday:'short',day:'numeric',month:'long'}))}${t.id&&t.kind==='klausur'&&n>1?` · <a href="#" data-plan="${esc(t.id)}">Lernplan erstellen</a>`:''}</div></div></div>`}).join(''):'<div class="empty">Keine Termine.</div>'}
@@ -672,13 +685,13 @@ document.addEventListener('click',async e=>{const t=e.target;if(t.closest('[data
 function dpEnd(text,n,t){const m=String(n).match(/(?:20)?(\d\d)-(\d\d)\b/);let y1=m?2000+ +m[1]:null;if(!y1){const d=new Date(t*1000);y1=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1}
  let end=null;for(const x of String(text).matchAll(/(?<![\d.])(\d{1,2})\.(\d{1,2})\.(?:(\d{2,4}))?(?![\d])/g)){const dd=+x[1],mm=+x[2];if(dd<1||dd>31||mm<1||mm>12)continue;let y=x[3]?+x[3]:(mm>=8?y1:y1+1);if(y<100)y+=2000;if(y<y1||y>y1+1)continue;const k=y+'-'+pad(mm)+'-'+pad(dd);if(!end||k>end)end=k}
  return end}
-async function dpText(abs){const e=(abs.split('.').pop()||'').toLowerCase();let cmd;
+async function dpText(abs){if(IS_WIN)return winText(abs);const e=(abs.split('.').pop()||'').toLowerCase();let cmd;
  if(e==='pdf')cmd="osascript -l JavaScript -e 'ObjC.import(\"PDFKit\");function run(a){var d=$.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(a[0]));return d?ObjC.unwrap(d.string):\"\"}' "+shq(abs);
  else if(e==='docx'||e==='doc')cmd='textutil -convert txt -stdout '+shq(abs);else return'';
  try{const r=await sh(cmd,{timeout:30000});return String(r.stdout||'')}catch(_){return''}}
 async function dxDp(manual){if(!dxOn()||!db||DX.dpBusy)return;DX.dpBusy=true;if(manual)$('#dpSub').textContent='suche …';
  try{await dxDir();const CS=ENV0.HOME+'/Library/CloudStorage',PRE='OneDrive-Theodor-Heuss-GymnasiumDinslaken';
-  const ls=await sh('ls -1 '+shq(CS),{timeout:15000});
+  const ls=IS_WIN?{stdout:''}:await sh('ls -1 '+shq(CS),{timeout:15000});
   /* Ordner mit Datum in Klammern sind alte Konfliktkopien von OneDrive → überspringen */
   const roots=String(ls.stdout||'').split('\n').filter(d=>d.startsWith(PRE)&&!/\(\d\d\.\d\d\.\d\d \d\d:\d\d\)\s*$/.test(d)&&!/Freigegeben/i.test(d));
   const raw=[],errs={},okRoot=new Set();const rootOf=p=>(String(p).match(/^@OD(-[^/]*)?\//)||['',''])[1]||'';
@@ -686,6 +699,7 @@ async function dxDp(manual){if(!dxOn()||!db||DX.dpBusy)return;DX.dpBusy=true;if(
    try{const r=await sh('find '+shq(base)+" -maxdepth 6 -type f \\( -name 'DP *' -o -iname '*daltonplan*' \\) ! -name '~$*' ! -name '.*' \\( -iname '*.pdf' -o -iname '*.docx' -o -iname '*.doc' -o -iname '*.pptx' \\) -exec stat -f '%m\t%N' {} +",{timeout:30000});
     const out=String(r.stdout||'').trim();if(out)okRoot.add(d.slice(PRE.length));else errs[d.slice(PRE.length)||'/']=String(r.stderr||'leer').slice(0,160);
     String(r.stdout||'').split('\n').filter(Boolean).forEach(l=>{const i=l.indexOf('\t');const full=l.slice(i+1);if(!full.startsWith(CS+'/'))return;const rp=full.slice(CS.length+1);raw.push({n:rp.split('/').pop(),p:'@OD'+rp.slice(PRE.length),t:+l.slice(0,i),abs:full})})}catch(e){errs[d.slice(PRE.length)||'/']=String(e.message||e).slice(0,160)}}
+  if(IS_WIN)await winDpScan(raw,okRoot,errs);
   /* Ordner, die die App gerade nicht lesen kann: bisherige Einträge (z. B. vom Mac-Abgleich) behalten */
   ((S.dp&&S.dp.list)||[]).forEach(o=>{if(!okRoot.has(rootOf(o.p))&&!raw.some(x=>x.p===o.p))raw.push({...o,keep:true})});
   const seenN=new Set();const prev=new Map(((S.dp&&S.dp.list)||[]).map(x=>[x.p,x]));const base=!S.dp||!(S.dp.list||[]).length;const now=Date.now();
@@ -782,16 +796,16 @@ try{Object.assign(DX.hash,JSON.parse(localStorage.getItem('sz_dx_hash')||'{}'))}
 const dxOn=()=>!!(desktop&&desktop.childProcess&&desktop.fs);
 const shq=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
 const ENV0={PATH:'/usr/bin:/bin:/usr/sbin:/sbin',LANG:'en_US.UTF-8'};
-async function dxDir(){if(DX.dir)return DX.dir;const h=await desktop.os.homedir();ENV0.HOME=h;const d=h+'/Library/Application Support/Schulzentrale-M';await desktop.fs.mkdir(d,{recursive:true}).catch(()=>{});DX.dir=d;return d}
-async function sh(cmd,o={}){if(!ENV0.HOME)await dxDir();const r=await desktop.childProcess.exec(cmd,{timeout:o.timeout||45000,env:{...ENV0,...(o.env||{})},input:o.input});return r}
+async function dxDir(){await WINP;if(DX.dir)return DX.dir;if(IS_WIN)return winDir();const h=await desktop.os.homedir();ENV0.HOME=h;const d=h+'/Library/Application Support/Schulzentrale-M';await desktop.fs.mkdir(d,{recursive:true}).catch(()=>{});DX.dir=d;return d}
+async function sh(cmd,o={}){if(!ENV0.HOME)await dxDir();const r=await desktop.childProcess.exec(cmd,IS_WIN?{timeout:o.timeout||45000,input:o.input}:{timeout:o.timeout||45000,env:{...ENV0,...(o.env||{})},input:o.input});return r}
 /* Schlüsselbund: ein Eintrag je Zugang, Inhalt als JSON */
-async function kcGet(k){try{const r=await sh('/usr/bin/security find-generic-password -s '+shq('schulzentrale-m.'+k)+' -a schulzentrale -w',{timeout:10000});if(r.code!==0)return null;return JSON.parse(String(r.stdout).trim())}catch(e){return null}}
-async function kcSet(k,v){const r=await sh('/usr/bin/security add-generic-password -U -s '+shq('schulzentrale-m.'+k)+' -a schulzentrale -l '+shq('Schulzentrale '+k)+' -w "$SZ_V"',{env:{SZ_V:JSON.stringify(v)},timeout:10000});if(r.code!==0)throw new Error('Schlüsselbund: '+(r.stderr||r.code))}
-async function kcDel(k){await sh('/usr/bin/security delete-generic-password -s '+shq('schulzentrale-m.'+k)+' -a schulzentrale',{timeout:10000}).catch(()=>{})}
+async function kcGet(k){if(IS_WIN)return winKcGet(k);try{const r=await sh('/usr/bin/security find-generic-password -s '+shq('schulzentrale-m.'+k)+' -a schulzentrale -w',{timeout:10000});if(r.code!==0)return null;return JSON.parse(String(r.stdout).trim())}catch(e){return null}}
+async function kcSet(k,v){if(IS_WIN)return winKcSet(k,v);const r=await sh('/usr/bin/security add-generic-password -U -s '+shq('schulzentrale-m.'+k)+' -a schulzentrale -l '+shq('Schulzentrale '+k)+' -w "$SZ_V"',{env:{SZ_V:JSON.stringify(v)},timeout:10000});if(r.code!==0)throw new Error('Schlüsselbund: '+(r.stderr||r.code))}
+async function kcDel(k){if(IS_WIN)return winKcDel(k);await sh('/usr/bin/security delete-generic-password -s '+shq('schulzentrale-m.'+k)+' -a schulzentrale',{timeout:10000}).catch(()=>{})}
 async function creds(){if(DX.cred===undefined)DX.cred=await kcGet('edudocs');return DX.cred}
 /* HTTP über curl (kein CORS); Cookies je Sitzung in einer Datei, Geheimnisse nur über Umgebungsvariablen/Standardeingabe */
 let dxN=0;
-async function http(o){const dir=await dxDir();const out=dir+'/r'+(++dxN%4)+'.tmp';const a=['/usr/bin/curl','-sS','--compressed','--max-time',String(o.max||30),'-A',shq(UA),'-o',shq(out),'-w',shq('%{http_code} %{url_effective}')];
+async function http(o){if(IS_WIN)return httpWin(o);const dir=await dxDir();const out=dir+'/r'+(++dxN%4)+'.tmp';const a=['/usr/bin/curl','-sS','--compressed','--max-time',String(o.max||30),'-A',shq(UA),'-o',shq(out),'-w',shq('%{http_code} %{url_effective}')];
  await desktop.fs.writeFile(out,'').catch(()=>{});const env={};if(o.jar!==false){const j=shq(dir+'/'+(o.jar||'web')+'.cookies');a.push('-b',j,'-c',j)}
  if(o.follow!==false)a.push('-L','--max-redirs','15');
  const H={Accept:'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Language':'de-DE,de;q=0.9',...(o.headers||{})};for(const[k,v]of Object.entries(H))a.push('-H',shq(k+': '+v));
@@ -863,7 +877,7 @@ const pNear=(t,M)=>{if(M[t])return M[t];const m=+t.slice(0,2)*60+ +t.slice(3);le
 async function untisToken(){const get=async()=>{const r=await http({url:UN+'/WebUntis/api/token/new',jar:'untis'});const t=r.text.trim();return r.code===200&&/^ey[\w-]+\.[\w-]+\./.test(t)?t:null};
  let t=await get();if(t)return t;
  const c=await kcGet('untis');if(!c||!c.u||!c.p)throw new NeedLogin('Untis-Zugang fehlt (Untis-Benutzername und -Passwort)');
- await sh('/bin/rm -f '+shq((await dxDir())+'/untis.cookies')).catch(()=>{});
+ await rmF(((await dxDir())+'/untis.cookies')).catch(()=>{});
  await http({url:UN+'/WebUntis/?school='+UN_SCHOOL,jar:'untis'});
  let r=await http({url:UN+'/WebUntis/j_spring_security_check',jar:'untis',headers:{...FORM,Accept:'application/json'},body:enc({school:UN_SCHOOL,j_username:c.u,j_password:c.p,token:''})});
  t=await get();if(t)return t;
@@ -1094,8 +1108,8 @@ window.addEventListener('online',()=>setTimeout(()=>dxSync(true),15000));
 async function saveCreds(){const v=id=>(($('#'+id)||{}).value||'').trim();const u=v('dxU'),p=($('#dxP')||{}).value||'',uu=v('dxUU'),up=($('#dxUP')||{}).value||'';const st=$('#dxSt');
  if(!DX.cred&&(!u||!p)){st.textContent='Bitte EduDocs-Benutzername und -Passwort eintragen.';return}
  st.textContent='Speichere im Schlüsselbund …';try{
-  if(u&&p){await kcSet('edudocs',{u,p});await kcDel('edudocs-app');DX.cred={u,p};await sh('/bin/rm -f '+shq((await dxDir())+'/web.cookies')).catch(()=>{})}
-  if(uu&&up){await kcSet('untis',{u:uu,p:up});DX.untisSet=true;await sh('/bin/rm -f '+shq((await dxDir())+'/untis.cookies')).catch(()=>{})}
+  if(u&&p){await kcSet('edudocs',{u,p});await kcDel('edudocs-app');DX.cred={u,p};await rmF(((await dxDir())+'/web.cookies')).catch(()=>{})}
+  if(uu&&up){await kcSet('untis',{u:uu,p:up});DX.untisSet=true;await rmF(((await dxDir())+'/untis.cookies')).catch(()=>{})}
   DX.res={};DX.showSetup=false;st.textContent='Gespeichert – teste die Anmeldung …';await dxSync(true)}catch(e){st.textContent='Fehler: '+e.message}}
 function dxStatusHTML(){const L=S.login||{};const ck=L.checked||{};const rows=Object.keys(SVC).map(k=>{const r=DX.res[k];const t=+ck[k]||0;const bad=r&&!r.ok;return'<span'+(bad?' style="color:var(--bad)"':'')+'>'+esc(SVC[k].name)+': '+(bad?esc(r.err):t?rel(t):'–')+'</span>'});
  return rows.join(' · ')}
@@ -1113,7 +1127,7 @@ function loginHTML(){const L=S.login||{};let h='';
   if(need.length)h+='<div class="note w" style="display:block"><b>'+need.map(([k])=>esc(SVC[k].name)).join(', ')+' gerade nicht erreichbar</b><div class="small" style="margin-top:4px">'+need.map(([k,v])=>esc(SVC[k].name)+': '+esc(v.err)).join(' · ')+'</div><div class="acts" style="margin-top:8px"><button class="btn pri" type="button" data-loginsync>Erneut versuchen</button>'+(need.some(([,v])=>v.need)?'<button class="btn" type="button" id="dxEdit">Zugang ändern</button>':'')+'</div></div>';
   if(DX.busy)h+='<div class="note"><b>Aktualisiere '+(DX.running?esc(SVC[DX.running].name):'Untis, Dalton, Moodle und Talk')+' …</b></div>';
  }else{const need=(Array.isArray(L.need)?L.need:[]).filter(n=>n.login);if(need.length)h+='<div class="note w"><b>Anmeldung nötig</b><span class="muted">Öffne die Schulzentrale auf deinem Mac und prüfe dort den EduDocs-Zugang.</span></div>'}
- h+=tsHTML();
+ h+=IS_WIN?msHTML():tsHTML();
  (Array.isArray(L.notices)?L.notices:[]).slice(0,5).forEach(t=>{h+='<div class="note"><b>Ankerplatz</b><span class="muted">'+esc(t)+'</span></div>'});
  return h}
 document.addEventListener('click',e=>{if(e.target.closest('[data-loginsync]'))loginSync(true);else if(e.target.id==='dxSave')saveCreds();else if(e.target.id==='dxEdit'){DX.showSetup=true;renderHeute()}else if(e.target.id==='dxCancel'){DX.showSetup=false;renderHeute()}});
@@ -1149,7 +1163,7 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='fLw'){S.fLw=e
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fda]');if(b){S.fDa=b.dataset.fda;renderFiles()}else if(e.target.id==='fReset'){S.fLw='';S.fDa='all';renderFiles()}});
 const CSUG=['Bearbeite meine nächste Dalton-Aufgabe','Fasse meine Dalton-Aufgaben zusammen','Ich muss noch meine Mathe-Dalton machen','Plane alle offenen Dalton-Aufgaben dieser Woche ein','Wohin am nächsten Schultag in Dalton?'];
 function renderChat(){const M=S.chat;$('#cMsgs').innerHTML=M.length?M.map(m=>`<div class="m ${m.role==='user'?'u':'a'}">${esc(m.content)}</div>`).join(''):'<div class="empty">Frag nach Stundenplan, Dalton, Aufgaben oder Lernstoff.</div>';$('#cSugs').innerHTML=M.length?'':CSUG.map(s=>`<button type="button" data-cs="${esc(s)}">${esc(s)}</button>`).join('');const b=$('#cMsgs');b.scrollTop=b.scrollHeight}
-function ctx(){const d=schoolDay();return`Du bist der Schul-Assistent von ${meName()||'einem Schüler'} (Q2, Theodor-Heuss-Gymnasium Dinslaken, Dalton-Schule). Antworte auf Deutsch, knapp und konkret. Heute ist ${fmt(today(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${lwInfo(today()).label}. Nächster Schultag: ${fmt(d,{weekday:'long',day:'numeric',month:'numeric'})}. Fächer und Lehrkräfte: ${Object.keys(SUB).map(k=>SUB[k].n+' ('+SUB[k].t+')').join(', ')}. Prüfungstermine: ${abiDates().map(x=>x.t+' am '+x.d).join('; ')||'noch keine eingetragen'}. Nutze die Werkzeuge für echte Daten statt zu raten.
+function ctx(){const d=schoolDay();return`Du bist der Schul-Assistent von ${meName()||'einem Schüler'} (Q2, Theodor-Heuss-Gymnasium Dinslaken, Dalton-Schule). Antworte auf Deutsch, knapp und konkret. Heute ist ${fmt(today(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}, ${lwInfo(today()).label}. Nächster Schultag: ${fmt(d,{weekday:'long',day:'numeric',month:'numeric'})}. Fächer und Lehrkräfte: ${Object.keys(SUB).map(k=>SUB[k].n+' ('+SUB[k].t+')').join(', ')}. Prüfungstermine: ${allDates().map(x=>x.t+' am '+x.d).join('; ')||'noch keine eingetragen'}. Nutze die Werkzeuge für echte Daten statt zu raten.
 Arbeitsweise: Sagt ${meName()||'der Schüler'}, dass er etwas bearbeiten muss (z. B. „ich muss noch die Mathe-Dalton machen“), suche die passende offene Aufgabe selbst mit aufgaben_suchen und plane sie mit dalton_einplanen in die nächste passende Daltonstunde ein – frag nur nach, wenn mehrere Aufgaben gleich gut passen. Fehlt die Aufgabe, lege sie mit aufgabe_anlegen an (Art und Lernwoche selbst bestimmen) und plane sie dann ein. Nennt er einen Tag oder eine Stunde, nutze genau diese. Sagt er, dass er etwas erledigt hat, hake es mit aufgabe_aendern ab. Antworte danach in 1–2 Sätzen mit Tag, Uhrzeit, Raum und Lehrkraft. Will er eine Zusammenfassung seiner Dalton-Aufgaben, hol sie mit dalton_uebersicht und fasse sie nach Fach zusammen: Überfälliges zuerst, je Aufgabe in einem Satz, was zu tun ist (aus Titel und Notiz), Frist und ob/wann sie eingeplant ist; am Ende eine Zeile, was noch nicht eingeplant ist. Fragt er nach einer einzelnen Aufgabe, erkläre sie genauer (Ziel, Schritte, worauf achten).
 Soll Claude eine Aufgabe BEARBEITEN (z. B. „bearbeite die Kunst-Dalton“, „mach die Aufgabe“), dann erledige sie vollständig selbst, ohne Rückfragen: 1) Aufgabe mit aufgaben_suchen finden. 2) Mit dateien_suchen im Fach nach Material suchen – Daltonplan (DP …), Arbeitsblätter und vor allem eigene frühere Ausarbeitungen zum selben Thema (andere Lernwochen, gleiche Stichwörter) – und die passenden mit datei_lesen lesen; bei Bedarf auch lernzettel_suchen. 3) Schreib die komplette Lösung so, wie ${meName()||'der Schüler'} sie abgeben würde: Q2-Niveau, sachlich, eigene Formulierungen, Fachbegriffe, Umfang wie verlangt („mind. 1 Seite“ ≈ 500–650 Wörter), Fließtext mit kurzen Zwischenüberschriften nur wenn passend. Stütze dich auf das gelesene Material; erfinde keine Ergebnisse, die nicht darin stehen – was du aus allgemeinem Wissen ergänzt, muss sachlich stimmen. 4) Speichere sie mit word_datei_erstellen (aufgabe_id mitgeben, thema = kurzes Thema). Den Text NICHT zusätzlich in den Chat schreiben. 5) Antworte in 2–3 Sätzen: welche Datei wo liegt, auf welches Material du dich gestützt hast und was ${meName()||'der Schüler'} noch prüfen sollte. Die Aufgabe nicht abhaken. Sagt die Datei-Funktion, dass sie nur in der Mac-App geht, sag das kurz und biete den Text im Chat an.`}
 function todoSearch(i={}){const q=String(i.suche||'').toLowerCase().split(/\s+/).filter(w=>w.length>2);
@@ -1187,7 +1201,7 @@ async function schoolFiles(fach){const subs=fach?[fach]:SK;const out=new Map();
  for(const k of subs){(S.files[k]||[]).forEach(f=>out.set(f.p,{...f,fach:k}));
   if(desktop&&desktop.fs)for(const dir of [SUB[k].mac,...(SUB[k].also||[])]){try{const ents=await desktop.fs.readdir(dir);for(const e of ents){if(!e.isFile||e.name.startsWith('.')||e.name.startsWith('~$'))continue;let t=0;try{t=(await desktop.fs.stat(dir+'/'+e.name)).mtimeMs/1000}catch(_){}const f=normFile({n:e.name,p:dir+'/'+e.name,t});out.set(f.p,{...f,fach:k})}}catch(_){}}}
  return[...out.values()]}
-async function readSchoolFile(pfad){if(!dxOn())return'Dateien lesen geht nur in der Mac-App der Schulzentrale.';await dxDir();const p=homeP(pfad);
+async function readSchoolFile(pfad){if(!dxOn())return'Dateien lesen geht nur in der Mac-App der Schulzentrale.';await dxDir();const p=homeP(pfad);if(IS_WIN){if(OD.startsWith('~')||!p.startsWith(OD))return'Nur Dateien aus deinem Schul-OneDrive können gelesen werden.';const t=(await winText(p)).replace(/\n{3,}/g,'\n\n').trim();if(!t)return'Kein Text gefunden. Unter Windows lassen sich Word-, PowerPoint- und Textdateien lesen, PDFs nicht.';return t.length>16000?t.slice(0,16000)+'\n[… gekürzt]':t}
  if(!/\/Library\/CloudStorage\/OneDrive-/.test(p))return'Nur Dateien aus deinem Schul-OneDrive können gelesen werden.';
  const e=(p.split('.').pop()||'').toLowerCase();let cmd;
  if(['docx','doc','rtf','odt','txt','md','html'].includes(e))cmd='textutil -convert txt -stdout '+shq(p);
@@ -1334,8 +1348,8 @@ function renderAbi(){const t=$('#gradeTable');if(!t)return;{const c=$('#mpCard')
  const ok=r.b1>=200&&r.b2>=100;
  $('#abiKpi').innerHTML=[['Block I',r.b1+' / 600',r.n?(r.b1<200?'unter 200 – nicht zugelassen':''):'noch keine Noten'],['Block II',r.b2+' / 300',r.est?'teils aus Fachschnitt geschätzt':(r.b2&&r.b2<100?'unter 100':'')],['Gesamt',r.tot+' / 900',''],['Abinote (Hochrechnung)',r.n&&ok?r.note.toFixed(1).replace('.',','):'–',r.pf!==4?r.pf+' von 4 Prüfungsfächern gewählt':'']].map(([a,b,c])=>'<div class="card"><span>'+a+'</span><b>'+esc(b)+'</b><span>'+esc(c)+'</span></div>').join('');
  t.innerHTML='<thead><tr><th>Fach</th>'+HJ.map(h=>'<th>'+h+'</th>').join('')+'<th>LK</th><th>Prüfung</th><th>Prüf.-Pkt.</th><th>Ø</th></tr></thead><tbody>'+ABI_SUBJ.map(s=>'<tr><td>'+sdot(s)+' '+esc(SUB[s].n)+'</td>'+HJ.map(h=>'<td><input type="number" min="0" max="15" inputmode="numeric" data-g="p|'+s+'|'+h+'" value="'+esc(g.p[s+'|'+h]??'')+'" aria-label="'+esc(SUB[s].n)+' '+h+'"></td>').join('')+'<td><input type="checkbox" data-g="lk|'+s+'" '+(g.lk[s]?'checked':'')+' aria-label="Leistungskurs"></td><td><input type="checkbox" data-g="pf|'+s+'" '+(g.pf[s]?'checked':'')+' aria-label="Prüfungsfach"></td><td>'+(g.pf[s]?'<input type="number" min="0" max="15" data-g="ex|'+s+'" value="'+esc(g.ex[s]??'')+'" aria-label="Prüfungspunkte">':'')+'</td><td class="muted">'+(r.avg[s]!==undefined?r.avg[s].toFixed(1).replace('.',','):'')+'</td></tr>').join('')+'</tbody>';
- const now=ymd(today());const L=abiDates().map((x,i)=>({...x,i})).sort((a,b)=>a.d<b.d?-1:1);
- $('#abiDates').innerHTML=L.map(x=>{const n=Math.round((parseD(x.d)-parseD(now))/864e5);return'<div class="ex"><div class="d">'+n+'<small>Tage</small></div><div style="flex:1"><div>'+esc(x.t)+'</div><div class="small muted">'+esc(fmt(parseD(x.d),{weekday:'short',day:'numeric',month:'long',year:'numeric'}))+'</div></div><button class="ib" type="button" data-abidel="'+x.i+'" aria-label="Entfernen">×</button></div>'}).join('')||'<div class="empty">Keine Prüfungstermine.</div>';renderAbiPlus();if(!S.mp||S.mp.stage==='idle')renderMP()}
+ const now=ymd(today());const L=abiDates().map((x,i)=>({...x,i})).concat(allDates().slice(abiDates().length).map(x=>({...x,i:null}))).sort((a,b)=>a.d<b.d?-1:1);
+ $('#abiDates').innerHTML=L.map(x=>{const n=Math.round((parseD(x.d)-parseD(now))/864e5);return'<div class="ex"><div class="d">'+n+'<small>Tage</small></div><div style="flex:1"><div>'+esc(x.t)+'</div><div class="small muted">'+esc(fmt(parseD(x.d),{weekday:'short',day:'numeric',month:'long',year:'numeric'}))+'</div></div>'+(x.i===null?'<span class="badge b" title="Kommt automatisch von der Stufen-Website">Stufe</span>':'<button class="ib" type="button" data-abidel="'+x.i+'" aria-label="Entfernen">×</button>')+'</div>'}).join('')||'<div class="empty">Keine Prüfungstermine.</div>';renderAbiPlus();if(!S.mp||S.mp.stage==='idle')renderMP()}
 let gTimer=null;function saveGrades(g){S.grades=g;renderAbi();clearTimeout(gTimer);gTimer=setTimeout(()=>{gTimer=null;if(db)db.doc('abi/grades').set({...g,updated:Date.now()}).catch(()=>foot('Noten nicht gespeichert'))},600)}
 function saveAbiDates(list){S.abi={list};renderAbi();renderHeute();if(db)db.doc('abi/dates').set({list,updated:Date.now()}).catch(()=>{})}
 
@@ -1408,7 +1422,7 @@ const TOPICS={
 const TOPIC_BY={};Object.keys(TOPICS).forEach(s=>TOPICS[s].forEach(([g,id,n,k])=>TOPIC_BY[id]={s,g,id,n,k:k.split('|')}));
 function refreshAbi(){ABI_SUBJ.length=0;ABI_SUBJ.push(...SK,'Sport');ABI3.length=0;ABI3.push(...SK.filter(k=>SUB[k].abi&&TOPICS[k]).sort((a,b)=>SUB[a].abi-SUB[b].abi));Object.keys(ABI_SHORT).forEach(k=>delete ABI_SHORT[k]);SK.forEach(k=>ABI_SHORT[k]=CAT[k].s)}
 refreshAbi();
-function examOfMap(){const o={};abiDates().forEach(x=>{const k=subjOf(x.t);if(k&&(!o[k]||x.d<o[k]))o[k]=x.d});return o}
+function examOfMap(){const o={};allDates().forEach(x=>{const k=subjOf(x.t);if(k&&(!o[k]||x.d<o[k]))o[k]=x.d});return o}
 const ALT_NOTE='Aufgaben: Standardsicherung NRW › Prüfungsaufgaben (Zugangsdaten über die Fachlehrkraft oder Schulleitung)';
 const ALT_BASE='https://www.standardsicherung.schulministerium.nrw.de/zentralabitur-gost/';
 const ALT_LINKS={Bi:'pruefungsaufgaben/biologie-gost-pruefungsaufgaben',M:'pruefungsaufgaben/mathematik-gost-pruefungsaufgaben',D:'pruefungsaufgaben/deutsch-gost-pruefungsaufgaben',Sw:'pruefungsaufgaben/sozialwissenschaften'};
@@ -1565,7 +1579,7 @@ function gcErr(e){const c=e&&e.code,m=String((e&&e.message)||'');if(c==='not_gra
 const evId=p=>p&&(p.id||p.eventId||(p.event&&p.event.id))||null;
 function calItems(){const now=ymd(today());const items=[];const seen=new Set();const add=i=>{const s=i.summary.toLowerCase()+'|'+(i.day||i.start);if(seen.has(s))return;seen.add(s);items.push(i)};
  S.todos.filter(t=>t.kind==='klausur'&&t.due&&t.due>=now&&!t.done).forEach(t=>add({k:'kl-'+t.id,summary:t.title,day:t.due,desc:t.note||''}));
- abiDates().filter(x=>x.d>=now).forEach(x=>add({k:'abi-'+x.d+'-'+x.t,summary:x.t,day:x.d}));
+ allDates().filter(x=>x.d>=now).forEach(x=>add({k:'abi-'+x.d+'-'+x.t,summary:x.t,day:x.d}));
  (S.moodle&&S.moodle.deadlines||[]).filter(x=>x.d>=now).forEach(x=>add({k:'mo-'+x.d+'-'+x.t,summary:'Frist: '+x.t,day:x.d}));
  S.todos.filter(t=>!t.done&&t.due&&t.due>=now&&(t.kind==='dalton'||t.kind==='eva')).forEach(t=>add({k:'td-'+t.id,summary:sname(t.subj)+': '+t.title,day:t.due}));
  S.todos.filter(t=>!t.done&&t.kind==='abi'&&t.due&&t.due>=now).forEach(t=>{const wd=parseD(t.due).getDay(),mn=+t.min||60,st=(wd===0||wd===6||mn>=180)?'10:00':'16:30';const[h,m]=st.split(':').map(Number);const e=new Date(2000,0,1,h,m+mn);add({k:'td-'+t.id,summary:'Abi '+(ABI_SHORT[t.subj]||sname(t.subj))+': '+t.title,start:t.due+'T'+st+':00',end:t.due+'T'+pad(e.getHours())+':'+pad(e.getMinutes())+':00'})});
@@ -1596,7 +1610,7 @@ let gcTimer=null;function scheduleGcal(ms){if(!mcp||!GC.dbReady)return;clearTime
 async function syncCalendarOld(){const st=$('#gcalStatus');if(!mcp){st.textContent='Google Kalender ist hier nicht erreichbar.';return}
  const map=Object.assign({},(S.gcal&&S.gcal.keys)||{});const items=[];const now=ymd(today());
  S.todos.filter(t=>t.kind==='klausur'&&t.due&&t.due>=now&&!t.done).forEach(t=>items.push({k:'kl-'+t.id,summary:t.title,day:t.due}));
- abiDates().filter(x=>x.d>=now).forEach(x=>items.push({k:'abi-'+x.d+'-'+x.t,summary:x.t,day:x.d}));
+ allDates().filter(x=>x.d>=now).forEach(x=>items.push({k:'abi-'+x.d+'-'+x.t,summary:x.t,day:x.d}));
  (S.moodle&&S.moodle.deadlines||[]).filter(x=>x.d>=now).forEach(x=>items.push({k:'mo-'+x.d+'-'+x.t,summary:'Frist: '+x.t,day:x.d}));
  S.todos.filter(t=>!t.done&&t.due&&t.due>=now&&(t.kind==='dalton'||t.kind==='eva')).forEach(t=>items.push({k:'td-'+t.id,summary:sname(t.subj)+': '+t.title,day:t.due}));
  if(S.plan)(S.plan.items||[]).filter(x=>x.d>=now).forEach(x=>{const tm=TIMES[x.p];if(tm)items.push({k:'dp-'+x.d+'-'+x.p+'-'+x.t,summary:'Dalton '+x.r+' · '+x.t+(x.title?' – '+x.title:''),start:x.d+'T'+tm[0]+':00',end:x.d+'T'+tm[1]+':00',loc:x.r})});
@@ -1703,6 +1717,170 @@ function spClose(){if(spDone)return;spDone=true;clearInterval(spT);const el=$('#
  const el=$('#splash');el.addEventListener('click',spClose);document.addEventListener('keydown',spClose,{once:true});
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(spClose,reduce?2500:4200)})();
 
+
+/* ========== Mitschüler-Erweiterungen: Version, Updates, Einrichtung, Backup, Problem melden, Stufen-Termine, Windows ========== */
+var SZ_BUILD=2,SZ_VER='1.1',SZ_UPD='https://vincentpaul1.github.io/schulzentrale/',SZ_MAIL='Vincent.paule@icloud.com',SZ_NOTES=[{"build": 2, "version": "1.1", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt", "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten", "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)", "Neu: Nach jedem Update zeigt die App, was neu ist", "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern", "Neu: Dunkles Design, passend zur Systemeinstellung", "Neu: Erste Windows-Version (Testphase)"]}, {"build": 1, "version": "1.0", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Erste Version auf der Download-Seite", "Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt"]}];
+var IS_WIN=false,STUFE=[];
+try{STUFE=JSON.parse(localStorage.getItem('sz_stufe')||'[]')}catch(_){STUFE=[]}
+
+/* ---------- Windows ---------- */
+var WINP=(async()=>{try{const C=window.claude;if(!C||!C.use)return;const d=await C.use('desktop');if(!d||!d.os||!d.fs||!d.childProcess)return;
+ IS_WIN=(await d.os.platform())==='win32';if(IS_WIN)await winInit(d)}catch(_){}})();
+async function winInit(d){const home=String(await d.os.homedir()).replace(/\\/g,'/');ENV0.HOME=home;
+ try{const ents=await d.fs.readdir(home);const od=ents.find(e=>e.isDirectory&&/^OneDrive - .*Heuss/i.test(e.name))||ents.find(e=>e.isDirectory&&/^OneDrive - /i.test(e.name));if(od)OD=home+'/'+od.name}catch(_){}
+ DX_RUN.teams=dxTeamsGraph;
+ if(PROF){applyProf(PROF);try{renderAll()}catch(_){}}}
+async function winDir(){if(!ENV0.HOME)ENV0.HOME=String(await desktop.os.homedir()).replace(/\\/g,'/');const d=ENV0.HOME+'/AppData/Roaming/Schulzentrale-M';await desktop.fs.mkdir(d,{recursive:true}).catch(()=>{});DX.dir=d;return d}
+async function rmF(p){await desktop.fs.rm(p,{force:true})}
+function winRun(prog,args,input,ms){return new Promise((res,rej)=>{let out='',err='',done=false;let p;
+ const fin=code=>{if(done)return;done=true;clearTimeout(t);res({code,stdout:out,stderr:err})};
+ try{p=desktop.childProcess.spawn(prog,args)}catch(e){rej(e);return}
+ const t=setTimeout(()=>{if(done)return;done=true;p.kill().catch(()=>{});res({code:null,stdout:out,stderr:err+' (Zeitüberschreitung)'})},ms||45000);
+ p.stdout.on('data',c=>{out+=c});p.stderr.on('data',c=>{err+=c});
+ p.on('error',e=>{if(done)return;done=true;clearTimeout(t);rej(e)});p.on('close',c=>fin(c));p.on('exit',c=>setTimeout(()=>fin(c),300));
+ (input!=null?p.stdin.write(input).then(()=>p.stdin.end()):p.stdin.end()).catch(()=>{})})}
+async function httpWin(o){const dir=await dxDir();const out=dir+'/r'+(++dxN%4)+'.tmp';await desktop.fs.writeFile(out,'').catch(()=>{});
+ const a=['-sS','--compressed','--max-time',String(o.max||30),'-A',UA,'-o',out,'-w','%{http_code} %{url_effective}'];
+ if(o.jar!==false){const j=dir+'/'+(o.jar||'web')+'.cookies';a.push('-b',j,'-c',j)}
+ if(o.follow!==false)a.push('-L','--max-redirs','15');
+ const H={Accept:'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','Accept-Language':'de-DE,de;q=0.9',...(o.headers||{})};for(const[k,v]of Object.entries(H))a.push('-H',k+': '+v);
+ if(o.bearer)a.push('-H','Authorization: Bearer '+o.bearer);if(o.auth)a.push('-u',o.auth);
+ let input=null;if(o.body!=null){a.push('--data-binary','@-');input=o.body}
+ a.push(o.url);
+ const r=await winRun('curl.exe',a,input,(o.max||30)*1000+15000);
+ const m=String(r.stdout||'').trim().match(/^(\d{3}) (\S+)/);if(m&&m[1]==='000')throw new Error('Netzwerk: keine Verbindung zu '+new URL(o.url).host);if(r.code!==0&&!m)throw new Error('Netzwerk: '+String(r.stderr||'curl '+r.code).trim().slice(0,120));
+ let text='';try{text=await desktop.fs.readFile(out,'utf8')}catch(_){}
+ const res={code:m?+m[1]:0,url:m?m[2]:o.url,text};try{dxT((o.body!=null?'POST ':'GET ')+pth(o.url)+' → '+res.code+' '+pth(res.url))}catch(_){}return res}
+/* Passwörter unter Windows: mit DPAPI (an dein Windows-Konto gebunden) verschlüsselt im App-Ordner */
+const PSA=['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-Command'];
+const psq=s=>"'"+String(s).replace(/'/g,"''")+"'";
+const b64e=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i++)x+=String.fromCharCode(b[i]);return btoa(x)};
+const b64d=s=>{const x=atob(s);const b=new Uint8Array(x.length);for(let i=0;i<x.length;i++)b[i]=x.charCodeAt(i);return new TextDecoder().decode(b)};
+async function winKcPath(k){const d=(await dxDir())+'/creds';await desktop.fs.mkdir(d,{recursive:true}).catch(()=>{});return d+'/'+String(k).replace(/[^\w.-]/g,'_')+'.dat'}
+async function winKcGet(k){try{const p=await winKcPath(k);if(!await desktop.fs.exists(p))return null;
+ const r=await winRun('powershell.exe',[...PSA,"$s=(Get-Content -Raw -LiteralPath "+psq(p)+").Trim() | ConvertTo-SecureString; $b=[Runtime.InteropServices.Marshal]::SecureStringToBSTR($s); $t=[Runtime.InteropServices.Marshal]::PtrToStringBSTR($b); [Console]::Out.Write([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($t)))"],null,20000);
+ if(r.code!==0||!String(r.stdout).trim())return null;return JSON.parse(b64d(String(r.stdout).trim()))}catch(_){return null}}
+async function winKcSet(k,v){const p=await winKcPath(k);
+ const r=await winRun('powershell.exe',[...PSA,"$v=[Text.Encoding]::UTF8.GetString([Convert]::FromBase64String([Console]::In.ReadToEnd().Trim())); $s=ConvertTo-SecureString -String $v -AsPlainText -Force | ConvertFrom-SecureString; Set-Content -LiteralPath "+psq(p)+" -Value $s -NoNewline"],b64e(JSON.stringify(v)),20000);
+ if(r.code!==0)throw new Error('Passwortspeicher: '+String(r.stderr||r.code).trim().slice(0,120))}
+async function winKcDel(k){try{await rmF(await winKcPath(k))}catch(_){}}
+async function winDpScan(raw,okRoot,errs){if(!OD||OD.startsWith('~')){errs['/']='Kein Schul-OneDrive-Ordner gefunden';return}
+ const base=OD+'/Qualifikationsphase';let n=0;
+ const walk=async(dir,depth)=>{let ents;try{ents=await desktop.fs.readdir(dir)}catch(e){if(depth===0)errs['/']=String(e.message||e).slice(0,160);return}
+  for(const e of ents){if(e.name.startsWith('.')||e.name.startsWith('~$'))continue;const full=dir+'/'+e.name;
+   if(e.isDirectory&&depth<6)await walk(full,depth+1);
+   else if(e.isFile&&(/^DP /.test(e.name)||/daltonplan/i.test(e.name))&&/\.(pdf|docx|doc|pptx)$/i.test(e.name)){let t=0;try{t=Math.round((await desktop.fs.stat(full)).mtimeMs/1000)}catch(_){}
+    raw.push({n:e.name,p:'@OD'+full.slice(OD.length),t,abs:full});n++}}};
+ await walk(base,0);if(n)okRoot.add('');else if(!errs['/'])errs['/']='leer'}
+const xmlText=x=>String(x).replace(/<\/(w|a):p>/g,'\n').replace(/<w:tab\/>/g,'\t').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+async function winText(abs){const e=(String(abs).split('.').pop()||'').toLowerCase();
+ try{if(['txt','md','csv','html'].includes(e))return await desktop.fs.readFile(abs,'utf8');
+  if((e==='docx'||e==='pptx')&&typeof JSZip!=='undefined'){const z=await JSZip.loadAsync(await desktop.fs.readFile(abs));
+   if(e==='docx'){const f=z.file('word/document.xml');return f?xmlText(await f.async('string')):''}
+   const names=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]);let out='';for(const n of names)out+=xmlText(await z.file(n).async('string'))+'\n';return out}}catch(_){}
+ return''}
+
+/* ---------- Stufen-Termine von der Website ---------- */
+async function szFetchJSON(file){const u=SZ_UPD+file+'?t='+Date.now();
+ if(typeof dxOn==='function'&&dxOn()){try{const r=await http({url:u,jar:false,headers:{Accept:'application/json'}});if(r.code===200)return JSON.parse(r.text);return null}catch(_){}}
+ try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(_){}return null}
+async function loadStufe(){const j=await szFetchJSON('termine.json');if(!j||!Array.isArray(j.termine))return;
+ STUFE=j.termine.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&x.t);try{localStorage.setItem('sz_stufe',JSON.stringify(STUFE))}catch(_){}
+ try{renderAbi();renderHeute()}catch(_){}}
+function stufeDates(){return(STUFE||[]).filter(x=>{if(!x.fach)return true;const s=SUB[x.fach];if(!s)return false;if(x.kurs==='LK'&&!s.lk)return false;if(x.kurs==='GK'&&s.lk)return false;if(x.abi&&!s.abi)return false;return true}).map(x=>({d:x.d,t:String(x.t),stufe:true}))}
+function allDates(){const own=abiDates();const key=x=>{let s=null;try{s=subjOf(x.t)}catch(_){}return x.d+'|'+(s||String(x.t).toLowerCase())};const seen=new Set(own.map(key));return own.concat(stufeDates().filter(x=>!seen.has(key(x))))}
+
+/* ---------- Update-Hinweis ---------- */
+async function szUpdCheck(){const j=await szFetchJSON('version.json');if(!j||!(Number(j.build)>SZ_BUILD))return;
+ let skip=0;try{skip=Number(localStorage.getItem('sz_upd_skip'))||0}catch(_){}if(skip>=Number(j.build))return;szUpdBanner(j)}
+function szUpdBanner(j){if(document.getElementById('szUpd'))return;const b=document.createElement('div');b.id='szUpd';b.setAttribute('role','status');
+ b.innerHTML='<div style="flex:1"><b></b><div class="u2"></div></div><a class="ua" target="_blank" rel="noopener">So aktualisierst du</a><button type="button" class="ux">Später</button>';
+ b.querySelector('b').textContent='Update verfügbar: Version '+(j.version||j.build);const n=(j.notes||[])[0];b.querySelector('.u2').textContent=n?n+((j.notes||[]).length>1?' und mehr':''):'';
+ b.querySelector('.ua').href=SZ_UPD+'#update';b.querySelector('.ux').onclick=()=>{try{localStorage.setItem('sz_upd_skip',String(j.build))}catch(_){}b.remove()};document.body.appendChild(b)}
+
+/* ---------- Dialog „Einrichtung & Hilfe“ ---------- */
+(function(){const st=document.createElement('style');st.textContent=
+'#szUpd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:90;width:min(560px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px #0003;font-size:14px;line-height:1.4}'+
+'#szUpd .u2{opacity:.75;font-size:13px}#szUpd .ua{background:var(--blue);color:#fff;border-radius:8px;padding:7px 12px;font-weight:600;white-space:nowrap;text-decoration:none}#szUpd .ux{background:transparent;border:0;color:inherit;opacity:.7;padding:6px}'+
+'.szs{border-top:1px solid var(--line);padding-top:12px}.szs h3{font-size:15px;margin:0 0 6px}'+
+'.szc{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}.szc:first-child{border-top:0}'+
+'.szc .i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--hover);color:var(--mute);margin-top:1px}.szc .i.ok{background:var(--ok-soft);color:var(--ok)}.szc .i.x{background:var(--bad-soft);color:var(--bad)}'+
+'.szc .s{font-size:13px;color:var(--mute)}.szc .s.x{color:var(--bad)}.szc .how{font-size:13px;color:var(--mute);margin-top:4px}.szc .b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}'+
+'#szRep{min-height:110px;font:12px/1.4 ui-monospace,Menlo,monospace}.szn li{margin:2px 0}';
+document.head.appendChild(st);
+const d=document.createElement('dialog');d.id='szDlg';d.setAttribute('aria-labelledby','szH');d.innerHTML=
+'<form class="dlg" method="dialog"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2 id="szH" style="font-size:18px">Einrichtung &amp; Hilfe</h2><span class="small muted" id="szVer"></span></div>'+
+'<div><div class="small muted" id="szEnv" style="margin-bottom:4px"></div><div id="szChk"></div></div>'+
+'<div class="szs"><h3>Daten sichern</h3><p class="small muted" style="margin:0 0 8px">Speichert Fächer, Aufgaben, Abi-Checkliste, Noten, Termine und Karteikarten in einer Datei. Fotos von Daltonplänen sind nicht enthalten.</p>'+
+'<div class="acts"><button class="btn" type="button" id="szBk">Backup speichern</button><button class="btn" type="button" id="szRs">Backup laden …</button><input type="file" id="szFile" accept=".json,application/json" hidden></div><div class="small muted" id="szBkMsg" style="margin-top:6px"></div></div>'+
+'<div class="szs"><h3>Problem melden</h3><p class="small muted" style="margin:0 0 8px">Beschreib kurz, was nicht klappt. Die Infos unten gehen mit (keine Passwörter).</p>'+
+'<textarea id="szRep"></textarea><div class="acts" style="margin-top:8px"><a class="btn pri" id="szMail" href="#">E-Mail an Vincent</a><button class="btn" type="button" id="szCopy">Text kopieren</button></div></div>'+
+'<div class="szs"><h3>Was ist neu</h3><div id="szNew" class="small"></div></div>'+
+'<div class="acts" style="justify-content:flex-end"><button class="btn" value="cancel">Schließen</button></div></form>';
+document.body.appendChild(d)})();
+function szDone(){try{return JSON.parse(localStorage.getItem('sz_wiz')||'{}')}catch(_){return{}}}
+function szItems(){const r=DX.res||{};const it=[];const L=(n,ok,s,act,how)=>it.push({n,ok,s,act,how});
+ const svc=(k,o)=>{const x=r[k];const t=seen(o,k);if(x&&!x.ok)return['x',x.err];if(t)return['ok','zuletzt '+rel(t)];if(x&&x.ok)return['ok','verbunden'];return['','noch nicht verbunden']};
+ L('Fächer und Lehrkräfte',PROF?'ok':'',PROF?(PROF.subs.length+' Fächer eingetragen'):'noch nicht eingetragen','<button class="btn" type="button" data-szact="prof">'+(PROF?'Ändern':'Fächer wählen')+'</button>','');
+ if(!dxOn()){L('Live-Verbindungen','', 'nur in der installierten App','', 'Öffne im Artifact-Menü „Als App installieren“ und erlaube der App beim ersten Start den vollen Zugriff. Erst dann kann sie sich mit Untis, Dalton, Moodle und Teams verbinden.');return it}
+ const ed=['ankerplatz','moodle','talk'].map(k=>svc(k,{ankerplatz:S.dalton,moodle:S.moodle,talk:S.talk}[k]));const edBad=ed.find(x=>x[0]==='x');const edOk=ed.some(x=>x[0]==='ok');
+ L('EduDocs (Dalton, Moodle, Talk)',DX.cred?(edBad?'x':edOk?'ok':''):'',DX.cred?(edBad?edBad[1]:edOk?'verbunden':'Zugang gespeichert, wird geprüft …'):'Zugang fehlt noch','<button class="btn" type="button" data-szact="cred">'+(DX.cred?'Ändern':'Eintragen')+'</button>','Dein EduDocs-Benutzername und -Passwort. Damit meldet sich die App bei Ankerplatz, Moodle und Talk an.');
+ const u=svc('untis',S.untis);L('WebUntis',u[0],u[1],'<button class="btn" type="button" data-szact="cred">Eintragen</button>','Eigener Zugang wie in der Untis-App (nicht EduDocs).');
+ const t=svc('teams',S.teams);
+ if(IS_WIN)L('Teams',t[0],t[1],'<button class="btn" type="button" data-szact="ms">Mit Microsoft verbinden</button>','Du bekommst einen Code, den du auf microsoft.com/devicelogin eingibst, und meldest dich mit deinem Schul-Microsoft-Konto an.');
+ else L('Teams',t[0],t[1],'<button class="btn" type="button" data-szact="safari">Teams in Safari öffnen</button><button class="btn" type="button" data-szact="teams">Prüfen</button>','1. Teams in Safari öffnen und mit dem Schulkonto anmelden („Angemeldet bleiben“). 2. Safari → Einstellungen → Erweitert → „Funktionen für Webentwickler anzeigen“. 3. Menü Entwickler → „JavaScript von Apple Events erlauben“. 4. Wenn macOS fragt, ob die App Safari steuern darf: Erlauben.');
+ return it}
+function szRender(){const dl$=document.getElementById('szDlg');if(!dl$||!dl$.open)return;$('#szVer').textContent='Version '+SZ_VER;
+ $('#szEnv').textContent=dxOn()?(IS_WIN?'Windows-App':'Mac-App')+' · Verbindungen':'Verbindungen';
+ $('#szChk').innerHTML=szItems().map(x=>'<div class="szc"><span class="i '+x.ok+'">'+(x.ok==='ok'?'✓':x.ok==='x'?'!':'')+'</span><div><b>'+esc(x.n)+'</b><div class="s '+x.ok+'">'+esc(x.s||'')+'</div>'+(x.how&&x.ok!=='ok'?'<div class="how">'+esc(x.how)+'</div>':'')+'</div><div class="b">'+x.act+'</div></div>').join('');
+ const rep=$('#szRep');if(!rep.dataset.touched)rep.value='Was ist passiert?\n\n\n— Infos für Vincent —\n'+szReport();szMailHref()}
+function szMailHref(){$('#szMail').href='mailto:'+encodeURIComponent(SZ_MAIL)+'?subject='+encodeURIComponent('Schulzentrale: Problem (Version '+SZ_VER+')')+'&body='+encodeURIComponent($('#szRep').value.slice(0,1800))}
+function szReport(){const r=DX.res||{};const L=['Version '+SZ_VER+' (Build '+SZ_BUILD+')','System: '+(dxOn()?(IS_WIN?'Windows-App':'Mac-App'):'ohne Desktop-App'),'Fächer: '+(PROF?PROF.subs.length:0)+', EduDocs-Zugang: '+(DX.cred?'ja':'nein')];
+ Object.keys(SVC).forEach(k=>{const x=r[k];L.push(SVC[k].name+': '+(x?(x.ok?'ok':'Fehler – '+x.err):'–'))});return L.join('\n')}
+function szNotesHTML(from){const L=(SZ_NOTES||[]).filter(x=>x.build>from);return(L.length?L:(SZ_NOTES||[]).slice(0,1)).map(x=>'<div style="margin-bottom:8px"><b>Version '+esc(x.version)+'</b> <span class="muted">'+esc(x.dateLabel||x.date)+'</span><ul class="szn" style="margin:4px 0 0;padding-left:18px">'+(x.notes||[]).map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></div>').join('')}
+function szOpen(focusNew,from){const d=$('#szDlg');$('#szNew').innerHTML=szNotesHTML(focusNew?from:-1);if(!d.open)d.showModal();szRender();if(focusNew)$('#szNew').scrollIntoView({block:'start'})}
+const BK_DOCS=['settings/profil','settings/dalton','abi/topics','abi/grades','abi/dates','abi/muendlich','plan/dalton'],BK_COLS=['todos','cards'];
+async function szBackup(){const m=$('#szBkMsg');if(!db){m.textContent='Datenbank nicht verfügbar – bitte in Claude anmelden.';return}m.textContent='Sammle Daten …';
+ const out={app:'Schulzentrale (Mitschüler)',version:SZ_VER,build:SZ_BUILD,date:new Date().toISOString(),docs:{},cols:{}};
+ for(const p of BK_DOCS){try{const s=await db.doc(p).get();if(s.exists)out.docs[p]=s.data()}catch(_){}}
+ for(const c of BK_COLS){try{const s=await db.collection(c).get();out.cols[c]=s.docs.map(x=>({id:x.id,data:x.data()}))}catch(_){}}
+ const name='Schulzentrale Backup '+ymd(today())+'.json';const txt=JSON.stringify(out,null,1);
+ const n=(out.cols.todos||[]).length+' Aufgaben, '+(out.cols.cards||[]).length+' Karteikarten';
+ try{if(dl){await dl.save({filename:name,data:new Blob([txt],{type:'application/json'})});m.textContent='Gespeichert: '+name+' ('+n+').';return}}catch(e){if(!desktop||!desktop.fs){m.textContent='Nicht gespeichert: '+(e.message||e);return}}
+ try{if(desktop&&desktop.fs){const h=ENV0.HOME||String(await desktop.os.homedir()).replace(/\\/g,'/');const p=h+'/Downloads/'+name;await desktop.fs.writeFile(p,txt,'utf8');m.textContent='Gespeichert in Downloads: '+name+' ('+n+').';desktop.shell&&desktop.shell.showItemInFolder(p).catch(()=>{});return}}catch(e){m.textContent='Nicht gespeichert: '+(e.message||e);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();m.textContent='Download gestartet ('+n+').'}
+let szPending=null;
+async function szReadBackup(f){const m=$('#szBkMsg');try{const j=JSON.parse(await f.text());if(!j||!j.docs||!j.cols)throw new Error('Das ist keine Schulzentrale-Sicherung.');szPending=j;
+ m.innerHTML='Sicherung vom '+esc(fmt(new Date(j.date),{day:'numeric',month:'long',year:'numeric'}))+': '+((j.cols.todos||[]).length)+' Aufgaben, '+((j.cols.cards||[]).length)+' Karteikarten, '+Object.keys(j.docs).length+' Bereiche. Vorhandene Einträge mit gleicher Kennung werden überschrieben, nichts wird gelöscht. <button class="btn pri" type="button" id="szRsGo" style="margin-top:6px">Jetzt wiederherstellen</button>'}catch(e){szPending=null;m.textContent='Konnte die Datei nicht lesen: '+(e.message||e)}}
+async function szRestore(){const m=$('#szBkMsg');const j=szPending;if(!j)return;if(!db){m.textContent='Datenbank nicht verfügbar.';return}szPending=null;let n=0,bad=0;const tot=Object.keys(j.docs).filter(p=>BK_DOCS.includes(p)).length+BK_COLS.reduce((s,c)=>s+((j.cols[c]||[]).length),0);
+ const step=()=>{m.textContent='Stelle wieder her … '+n+' / '+tot};
+ for(const p of Object.keys(j.docs)){if(!BK_DOCS.includes(p))continue;try{await db.doc(p).set(j.docs[p]);n++}catch(_){bad++}step()}
+ for(const c of BK_COLS)for(const x of(j.cols[c]||[])){if(!x||!x.id||/[\/]/.test(x.id))continue;try{await db.doc(c+'/'+x.id).set(x.data);n++}catch(_){bad++}step()}
+ m.textContent='Fertig: '+n+' Einträge wiederhergestellt'+(bad?', '+bad+' fehlgeschlagen':'')+'.'}
+document.addEventListener('click',async e=>{const t=e.target;if(!t||!t.closest)return;
+ if(t.closest('#szHelpBtn')){szOpen(false);return}
+ const a=t.closest('[data-szact]');if(a){const k=a.dataset.szact;const d=$('#szDlg');
+  if(k==='prof'){d.close();openProf()}
+  else if(k==='cred'){d.close();DX.showSetup=true;show('heute');renderHeute();window.scrollTo({top:0,behavior:'smooth'})}
+  else if(k==='ms'){d.close();show('heute');msStartLogin(MS_FULL).catch(err=>{MS.msg=String(err.message||err);}).finally(()=>renderHeute())}
+  else if(k==='safari'){sh('/usr/bin/open -a Safari '+shq(TS_URL)).catch(()=>{})}
+  else if(k==='teams'){a.textContent='Prüfe …';dxSync(true,'teams');setTimeout(szRender,12000)}
+  return}
+ if(t.id==='szBk')szBackup();else if(t.id==='szRs')$('#szFile').click();else if(t.id==='szRsGo')szRestore();
+ else if(t.id==='szCopy'){navigator.clipboard.writeText($('#szRep').value).then(()=>{t.textContent='Kopiert'}).catch(()=>{$('#szRep').select()})}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='szFile'&&e.target.files[0]){szReadBackup(e.target.files[0]);e.target.value=''}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='szRep'){e.target.dataset.touched='1';szMailHref()}});
+setInterval(szRender,5000);
+/* Nach einem Update: „Was ist neu“; beim ersten Mal mit Desktop-App: Einrichtung */
+setTimeout(()=>{let seenB=0;try{seenB=+localStorage.getItem('sz_seen_build')||0;localStorage.setItem('sz_seen_build',String(SZ_BUILD))}catch(_){}
+ if(seenB<SZ_BUILD&&(seenB||PROF))szOpen(true,seenB||SZ_BUILD-1)},6500);
+(function wiz(n){setTimeout(()=>{const busy=document.querySelector('dialog[open]');const w=szDone();
+ if(!busy&&PROF&&dxOn()&&!w.shown&&(!DX.cred||!(S.untis&&S.untis.updated))){try{localStorage.setItem('sz_wiz',JSON.stringify({shown:Date.now()}))}catch(_){}szOpen(false);return}
+ if(n<20)wiz(n+1)},10000)})(0);
+setTimeout(szUpdCheck,9000);setInterval(szUpdCheck,6*36e5);
+setTimeout(loadStufe,7000);setInterval(loadStufe,6*36e5);
+window.__szDebug={state:()=>({IS_WIN,OD,dir:DX.dir}),winDpScan,http,kcSet,kcGet,szBackup,allDates};
+
 /* ---------- Start ---------- */
 show((location.hash||'#heute').slice(1));renderAll();
 (async()=>{
@@ -1734,28 +1912,6 @@ show((location.hash||'#heute').slice(1));renderAll();
  db.doc('sync/gcal').onSnapshot(s=>{if(!GC.busy)S.gcal=s.exists?s.data():null;if(!GC.dbReady){GC.dbReady=true;scheduleGcal(1500)}},()=>{});
  setInterval(()=>{renderHeute();renderFoot();updateTray();checkReminders()},60000);
 })();
-
-/* ---------- Update-Check (Download-Seite auf GitHub Pages) ---------- */
-const SZ_BUILD=1,SZ_VER='1.0',SZ_UPD='https://vincentpaul1.github.io/schulzentrale/';
-async function szUpdCheck(){try{
- let j=null;const u=SZ_UPD+'version.json?t='+Date.now();
- if(typeof desktop!=='undefined'&&desktop){const r=await http({url:u,jar:false,headers:{Accept:'application/json'}});if(r&&r.code===200)j=JSON.parse(r.text)}
- else{const r=await fetch(u,{cache:'no-store'});if(r.ok)j=await r.json()}
- if(!j||!(Number(j.build)>SZ_BUILD))return;
- let skip=0;try{skip=Number(localStorage.getItem('sz_upd_skip'))||0}catch(_){}
- if(skip>=Number(j.build))return;szUpdBanner(j)}catch(e){}}
-function szUpdBanner(j){if(document.getElementById('szUpd'))return;
- const b=document.createElement('div');b.id='szUpd';b.setAttribute('role','status');
- b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));z-index:90;max-width:min(560px,calc(100% - 24px));width:100%;background:#16191d;color:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:14px;line-height:1.4';
- const t=document.createElement('div');t.style.flex='1';
- const h=document.createElement('b');h.textContent='Update verfügbar: Version '+(j.version||j.build);t.appendChild(h);
- const n=(j.notes||[])[0];if(n){const s=document.createElement('div');s.style.cssText='opacity:.75;font-size:13px';s.textContent=n+((j.notes||[]).length>1?' und mehr':'');t.appendChild(s)}
- const a=document.createElement('a');a.href=SZ_UPD;a.target='_blank';a.rel='noopener';a.textContent='Herunterladen';a.style.cssText='background:#2457c5;color:#fff;border-radius:8px;padding:7px 12px;font-weight:600;text-decoration:none;white-space:nowrap';
- const x=document.createElement('button');x.type='button';x.textContent='Später';x.style.cssText='background:transparent;border:0;color:#fff;opacity:.7;padding:6px;cursor:pointer';
- x.onclick=()=>{try{localStorage.setItem('sz_upd_skip',String(j.build))}catch(_){}b.remove()};
- b.append(t,a,x);document.body.appendChild(b)}
-setTimeout(szUpdCheck,9000);setInterval(szUpdCheck,6*36e5);
-
 }
 </script>
 </body>

@@ -1,0 +1,8 @@
+{
+  "hinweis": "Termine für die ganze Stufe. fach = Fach-Kürzel (z. B. Bi, D, M), kurs = LK oder GK, abi = true heißt: nur wenn das Fach Abifach ist.",
+  "termine": [
+    {"d": "2027-04-16", "t": "Abiturprüfung Biologie LK", "fach": "Bi", "kurs": "LK", "abi": true},
+    {"d": "2027-04-27", "t": "Abiturprüfung Deutsch GK", "fach": "D", "kurs": "GK", "abi": true},
+    {"d": "2027-05-05", "t": "Abiturprüfung Mathematik LK", "fach": "M", "kurs": "LK", "abi": true}
+  ]
+}
