@@ -1,14 +1,13 @@
 {
-  "build": 6,
-  "version": "1.5",
+  "build": 7,
+  "version": "1.6",
   "date": "2026-12-18",
   "dateLabel": "18. Dezember 2026",
   "notes": [
-    "Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu",
-    "Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)",
-    "Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad",
-    "Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht",
-    "Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“"
+    "Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“",
+    "Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen",
+    "Verbessert: Passwortfelder so breit wie die übrigen Felder",
+    "Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung & Hilfe → Teams → Anleitung)"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
