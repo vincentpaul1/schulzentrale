@@ -1,8 +1,295 @@
 {
-  "hinweis": "Termine für die ganze Stufe. fach = Fach-Kürzel (z. B. Bi, D, M), kurs = LK oder GK, abi = true heißt: nur wenn das Fach Abifach ist.",
-  "termine": [
-    {"d": "2027-04-16", "t": "Abiturprüfung Biologie LK", "fach": "Bi", "kurs": "LK", "abi": true},
-    {"d": "2027-04-27", "t": "Abiturprüfung Deutsch GK", "fach": "D", "kurs": "GK", "abi": true},
-    {"d": "2027-05-05", "t": "Abiturprüfung Mathematik LK", "fach": "M", "kurs": "LK", "abi": true}
-  ]
+ "hinweis": "Termine für die ganze Stufe (Quelle: BASS 12-65 Nr. 2, Zentrale Abiturprüfungen 2027 NRW). fach = Fach-Kürzel der App, kurs = LK oder GK, abi = true heißt: nur wenn das Fach Abifach ist. Nachschreibetermine: 10.–24. Mai 2027.",
+ "termine": [
+  {
+   "d": "2027-03-18",
+   "t": "Erste Konferenz des Zentralen Abiturausschusses"
+  },
+  {
+   "d": "2027-03-19",
+   "t": "Letzter Unterrichtstag Q2"
+  },
+  {
+   "d": "2027-04-05",
+   "t": "Prüfungsvorbereitung (5.–9. April)"
+  },
+  {
+   "d": "2027-04-13",
+   "t": "Abiturprüfung Erdkunde LK",
+   "fach": "Ek",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-13",
+   "t": "Abiturprüfung Ev. Religion LK",
+   "fach": "Er",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-13",
+   "t": "Abiturprüfung Geschichte LK",
+   "fach": "Ge",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-13",
+   "t": "Abiturprüfung Kath. Religion LK",
+   "fach": "Kr",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-13",
+   "t": "Abiturprüfung Kunst LK",
+   "fach": "Ku",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-13",
+   "t": "Abiturprüfung Musik LK",
+   "fach": "Mu",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-13",
+   "t": "Abiturprüfung Philosophie LK",
+   "fach": "Pl",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-13",
+   "t": "Abiturprüfung Pädagogik LK",
+   "fach": "Pa",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-13",
+   "t": "Abiturprüfung SoWi LK",
+   "fach": "Sw",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-15",
+   "t": "Abiturprüfung Spanisch GK (nur als 3. Abifach)",
+   "fach": "S",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-15",
+   "t": "Abiturprüfung Spanisch LK",
+   "fach": "S",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-16",
+   "t": "Abiturprüfung Biologie GK (nur als 3. Abifach)",
+   "fach": "Bi",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-16",
+   "t": "Abiturprüfung Biologie LK",
+   "fach": "Bi",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-16",
+   "t": "Abiturprüfung Informatik GK (nur als 3. Abifach)",
+   "fach": "If",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-16",
+   "t": "Abiturprüfung Informatik LK",
+   "fach": "If",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-19",
+   "t": "Abiturprüfung Erdkunde GK (nur als 3. Abifach)",
+   "fach": "Ek",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-19",
+   "t": "Abiturprüfung Ev. Religion GK (nur als 3. Abifach)",
+   "fach": "Er",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-19",
+   "t": "Abiturprüfung Geschichte GK (nur als 3. Abifach)",
+   "fach": "Ge",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-19",
+   "t": "Abiturprüfung Kath. Religion GK (nur als 3. Abifach)",
+   "fach": "Kr",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-19",
+   "t": "Abiturprüfung Kunst GK (nur als 3. Abifach)",
+   "fach": "Ku",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-19",
+   "t": "Abiturprüfung Musik GK (nur als 3. Abifach)",
+   "fach": "Mu",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-19",
+   "t": "Abiturprüfung Philosophie GK (nur als 3. Abifach)",
+   "fach": "Pl",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-19",
+   "t": "Abiturprüfung Pädagogik GK (nur als 3. Abifach)",
+   "fach": "Pa",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-19",
+   "t": "Abiturprüfung SoWi GK (nur als 3. Abifach)",
+   "fach": "Sw",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-20",
+   "t": "Abiturprüfung Physik GK (nur als 3. Abifach)",
+   "fach": "Ph",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-20",
+   "t": "Abiturprüfung Physik LK",
+   "fach": "Ph",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-21",
+   "t": "Abiturprüfung Chemie GK (nur als 3. Abifach)",
+   "fach": "Ch",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-21",
+   "t": "Abiturprüfung Chemie LK",
+   "fach": "Ch",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-26",
+   "t": "Abiturprüfung Latein GK (nur als 3. Abifach)",
+   "fach": "L",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-26",
+   "t": "Abiturprüfung Latein LK",
+   "fach": "L",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-27",
+   "t": "Abiturprüfung Deutsch GK (nur als 3. Abifach)",
+   "fach": "D",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-27",
+   "t": "Abiturprüfung Deutsch LK",
+   "fach": "D",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-30",
+   "t": "Abiturprüfung Englisch GK (nur als 3. Abifach)",
+   "fach": "E",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-04-30",
+   "t": "Abiturprüfung Englisch LK",
+   "fach": "E",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-05-03",
+   "t": "Abiturprüfung Französisch GK (nur als 3. Abifach)",
+   "fach": "F",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-05-03",
+   "t": "Abiturprüfung Französisch LK",
+   "fach": "F",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-05-05",
+   "t": "Abiturprüfung Mathematik GK (nur als 3. Abifach)",
+   "fach": "M",
+   "kurs": "GK",
+   "abi": true
+  },
+  {
+   "d": "2027-05-05",
+   "t": "Abiturprüfung Mathematik LK",
+   "fach": "M",
+   "kurs": "LK",
+   "abi": true
+  },
+  {
+   "d": "2027-05-10",
+   "t": "Beginn mündliche Prüfungen im 4. Abifach"
+  },
+  {
+   "d": "2027-07-02",
+   "t": "Letzter Tag mündliche Prüfungen (1.–3. Fach)"
+  },
+  {
+   "d": "2027-07-03",
+   "t": "Letzter Tag der Zeugnisausgabe"
+  }
+ ]
 }
