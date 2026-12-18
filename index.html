@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schulzentrale – Download</title>
+<meta name="description" content="Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#16191d;--mute:#6b7280;--line:#e6e8ec;--blue:#2457c5;--blue-soft:#eef3fc;--ok:#1f7a4d;--ok-soft:#ecf6f0}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#fff 0,#f1f5fd 420px,var(--bg) 420px);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:56px 20px 64px}
+.logo{width:56px;height:56px;border-radius:14px;background:var(--blue);display:grid;place-items:center;margin-bottom:22px}
+.logo svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.lead{font-size:18px;color:var(--mute);margin:12px 0 28px;max-width:560px}
+.dl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:12px;font-size:17px;box-shadow:0 6px 20px rgba(36,87,197,.25)}
+.btn:hover{background:#1d4aa8}
+.btn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ver{font-size:14px;color:var(--mute)}
+.ver b{color:var(--ink);font-weight:600}
+.pill{display:inline-block;background:var(--ok-soft);color:var(--ok);font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin-left:6px}
+section{margin-top:44px}
+h2{font-size:20px;margin:0 0 14px;letter-spacing:-.01em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.feats{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.feat b{display:block;margin-bottom:2px}
+.feat span{font-size:14px;color:var(--mute)}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0;padding-top:0}
+ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:600;font-size:14px;display:grid;place-items:center}
+ol.steps span{color:var(--mute);font-size:15px}
+.log .item{padding:14px 0;border-top:1px solid var(--line)}
+.log .item:first-child{border-top:0;padding-top:0}
+.log .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.log .d{font-size:13px;color:var(--mute)}
+.log ul{margin:6px 0 0;padding-left:20px;font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+footer{margin-top:48px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c3 2 7 2 10 0v-4"/></svg></div>
+  <h1>Schulzentrale</h1>
+  <p class="lead">Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.</p>
+  <div class="dl">
+    <a class="btn" id="dlBtn" href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Herunterladen</a>
+    <div class="ver">Version <b id="vNum">1.0</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · für Mac mit der Claude-App</div>
+  </div>
+
+  <section>
+    <h2>Was drin ist</h2>
+    <div class="feats">
+      <div class="feat"><b>Heute</b><span>Stundenplan aus Untis, Vertretungen und welche Daltonstunde sich lohnt</span></div>
+      <div class="feat"><b>Dalton</b><span>Alle aktuellen Daltonpläne, Aufgaben pro Lernwoche, Raumtipps</span></div>
+      <div class="feat"><b>Kurse</b><span>Teams-Nachrichten, EVA-Aufgaben, Moodle und Talk</span></div>
+      <div class="feat"><b>Abitur</b><span>Themen-Checkliste, Lernplan und Trainer für die Mündliche</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>So geht’s</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><div><b>Datei herunterladen</b><br><span>Oben auf „Herunterladen“ tippen.</span></div></li>
+        <li><div><b>In der Claude-App auf dem Mac öffnen</b><br><span>Die App braucht Zugriff auf deinen Mac, damit sie sich mit Untis, Moodle und Teams synchronisieren kann.</span></div></li>
+        <li><div><b>Profil und Fächer einrichten</b><br><span>Beim ersten Start wählst du deine Kurse und meldest dich an. Deine Passwörter bleiben im Schlüsselbund auf deinem Mac und gehen an niemanden sonst.</span></div></li>
+        <li><div><b>Updates</b><br><span>Gibt es eine neue Version, zeigt die App unten einen Hinweis. Dann einfach hier die neue Datei laden.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Was ist neu</h2>
+    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.0</b><span class="d">18. Dezember 2026</span></div><ul><li>Erste Version auf der Download-Seite</li><li>Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt</li></ul></div></div>
+  </section>
+
+  <footer>Gebaut von Vincent für die Q2. Bitte den Link nur in der Stufe teilen.</footer>
+</div>
+<script>
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
+ document.getElementById('vNum').textContent=j.version;document.getElementById('vDate').textContent=j.dateLabel||j.date;
+ const f=j.file||'Schulzentrale-Mitschueler.html';const b=document.getElementById('dlBtn');b.href=f+'?v='+j.build;b.setAttribute('download',f)}).catch(()=>{});
+</script>
+</body>
+</html>
