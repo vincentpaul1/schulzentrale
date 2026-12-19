@@ -2,294 +2,602 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schulzentrale – Download</title>
 <meta name="description" content="Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.">
-<meta name="theme-color" content="#2457c5">
+<meta name="theme-color" content="#0b0b14">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Schulzentrale">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--ink:#16191d;--mute:#6b7280;--line:#e6e8ec;--blue:#2457c5;--blue-soft:#eef3fc;--ok:#1f7a4d;--ok-soft:#ecf6f0}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#fff 0,#f1f5fd 420px,var(--bg) 420px);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:760px;margin:0 auto;padding:56px 20px 64px}
-.logo{width:56px;height:56px;border-radius:14px;background:var(--blue);display:grid;place-items:center;margin-bottom:22px}
-.logo svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-h1{font-size:clamp(32px,6vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0}
-.lead{font-size:18px;color:var(--mute);margin:12px 0 28px;max-width:560px}
-.dl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:12px;font-size:17px;box-shadow:0 6px 20px rgba(36,87,197,.25)}
-.btn:hover{background:#1d4aa8}
-.btn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ver{font-size:14px;color:var(--mute)}
-.ver b{color:var(--ink);font-weight:600}
-.pill{display:inline-block;background:var(--ok-soft);color:var(--ok);font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;margin-left:6px}
-section{margin-top:44px}
-h2{font-size:20px;margin:0 0 14px;letter-spacing:-.01em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.feats{grid-template-columns:1fr}}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.feat b{display:block;margin-bottom:2px}
-.feat span{font-size:14px;color:var(--mute)}
-ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
-ol.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-ol.steps li:first-child{border-top:0;padding-top:0}
-ol.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:600;font-size:14px;display:grid;place-items:center}
-ol.steps span{color:var(--mute);font-size:15px}
-.log .item{padding:14px 0;border-top:1px solid var(--line)}
-.log .item:first-child{border-top:0;padding-top:0}
-.log .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.log .d{font-size:13px;color:var(--mute)}
-.log .sub{font-size:14px;color:var(--mute);margin-top:2px}
-.log ul{margin:6px 0 0;padding-left:20px;font-size:15px}
-.note{font-size:14px;color:var(--mute);margin-top:12px}
-code{font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--blue-soft);color:var(--ink);padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
-.two h3{font-size:15px;margin:0 0 6px}
-.two ul{margin:0;padding-left:18px;font-size:15px}
-.two .no li{color:var(--mute)}
-.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;font-weight:500;color:var(--mute);cursor:pointer}
-.tab[aria-selected=true]{background:var(--blue-soft);border-color:var(--blue-soft);color:var(--blue)}
-.pane[hidden]{display:none}
-.btn2{display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);color:var(--blue);border:0;font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer;margin-top:12px}
-.need{margin:0;padding-left:20px}.need li{padding:3px 0}
-.plan{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--blue-soft);font-size:15px}.plan p{margin:0 0 8px}.plan p:last-child{margin:0}
-.why{margin:14px 0 0;font-size:15px;color:var(--mute)}.why b{color:var(--ink)}
-.small{font-size:15px;margin:0}
-.opt{font-size:12px;font-weight:600;color:var(--mute);background:var(--hover,#f1f3f6);padding:1px 8px;border-radius:99px;margin-left:4px}
-.copy{display:flex;gap:8px;align-items:flex-start;margin:6px 0 4px}.copy code{flex:1;margin-top:0;display:block;padding:8px 10px;line-height:1.45}
-.cpb{flex:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;font-weight:600;color:var(--blue);cursor:pointer}
-details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:500}details.more p{font-size:15px;color:var(--mute);margin:8px 0}details.more p b{color:var(--ink)}
-#log details.more .item:first-child{border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
-a{color:var(--blue)}
-footer{margin-top:48px;font-size:13px;color:var(--mute)}
+:root{--ink:#f5f5f7;--mute:#a1a1a6;--soft:#6e6e73;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.12);--win:#1e1e21;--side:rgba(44,44,48,.72);--card:#2a2a2d;--card2:#323236;--blue:#0a84ff;--blue2:#3b9bff;--ok:#30d158;--warn:#ffd60a;--glass:rgba(30,30,36,.55);--r:12px;
+ --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:#0b0b14;color:var(--ink);font:14px/1.45 var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:var(--blue2);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Hintergrund ---------- */
+.wall{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+ radial-gradient(1100px 700px at 14% 18%,rgba(88,70,214,.55),transparent 62%),
+ radial-gradient(900px 700px at 78% 82%,rgba(176,52,154,.38),transparent 60%),
+ radial-gradient(800px 600px at 90% 10%,rgba(30,90,190,.35),transparent 60%),
+ radial-gradient(700px 500px at 20% 95%,rgba(20,110,140,.30),transparent 60%),#0b0b14}
+.wall svg{position:absolute;left:-5%;top:0;width:110%;height:100%}
+.wall path{fill:none;stroke:#fff;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){.wall .drift{animation:drift 26s ease-in-out infinite alternate}.wall .drift2{animation:drift 34s ease-in-out infinite alternate-reverse}}
+@keyframes drift{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+
+/* ---------- Menüleiste ---------- */
+.menubar{position:fixed;top:0;left:0;right:0;height:28px;z-index:30;display:flex;align-items:center;gap:4px;padding:0 10px;background:rgba(20,20,28,.35);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);font-size:13px;font-weight:500}
+.menubar .lg{width:16px;height:16px;border-radius:4px;margin:0 6px 0 4px}
+.menubar .mi{background:none;border:0;padding:3px 8px;border-radius:5px;cursor:default}
+.menubar .mi:hover,.menubar .mi[aria-expanded=true]{background:rgba(255,255,255,.14)}
+.menubar .app{font-weight:700}
+.menubar .sp{flex:1}
+.menubar .st{padding:3px 8px;color:#e9e9ee;white-space:nowrap}
+.menu{position:fixed;top:30px;z-index:40;min-width:230px;padding:5px;border-radius:10px;background:rgba(40,40,46,.78);backdrop-filter:blur(40px) saturate(1.6);-webkit-backdrop-filter:blur(40px) saturate(1.6);border:1px solid var(--line2);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.menu button{display:flex;width:100%;justify-content:space-between;gap:20px;text-align:left;background:none;border:0;padding:5px 10px;border-radius:6px;font-size:13px;cursor:default}
+.menu button:hover{background:var(--blue)}
+.menu .k{color:var(--mute)}.menu button:hover .k{color:#fff}
+.menu hr{border:0;border-top:1px solid var(--line2);margin:5px 6px}
+
+/* ---------- Mitteilung ---------- */
+.notif{position:fixed;top:38px;right:12px;z-index:25;width:min(360px,calc(100vw - 24px));display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--glass);backdrop-filter:blur(40px) saturate(1.8);-webkit-backdrop-filter:blur(40px) saturate(1.8);border:1px solid var(--line2);box-shadow:0 12px 40px rgba(0,0,0,.35);animation:nin .5s cubic-bezier(.2,.8,.2,1) both .4s}
+@keyframes nin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.notif img{width:38px;height:38px;border-radius:9px}
+.notif b{display:block;font-size:13px}
+.notif p{margin:1px 0 0;font-size:12.5px;color:#d5d5da;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notif .nb{background:rgba(255,255,255,.14);border:0;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.notif .nb:hover{background:rgba(255,255,255,.22)}
+.notif .nx{position:absolute;left:-7px;top:-7px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line2);background:rgba(60,60,66,.9);font-size:11px;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s}
+.notif:hover .nx,.notif .nx:focus{opacity:1}
+
+/* ---------- Schreibtisch-Symbole ---------- */
+.icons{position:fixed;top:150px;right:18px;z-index:5;display:flex;flex-direction:column;gap:18px;align-items:center}
+.ico{display:flex;flex-direction:column;align-items:center;gap:6px;width:92px;background:none;border:0;padding:6px 4px;border-radius:8px;cursor:pointer;color:#fff;text-decoration:none!important}
+.ico:hover .tile,.ico:focus-visible .tile{transform:translateY(-2px)}
+.ico span{font-size:12px;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.6);text-align:center;line-height:1.25}
+.tile{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s}
+.tile svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t-blue{background:linear-gradient(180deg,#4aa3ff,#0a6cf0)}
+.t-gray{background:linear-gradient(180deg,#8e8e93,#58585e)}
+.t-dark{background:linear-gradient(180deg,#3a3a3f,#1c1c1f)}
+.t-red{background:linear-gradient(180deg,#ff6b5e,#e5342a)}
+.t-yel{background:linear-gradient(180deg,#ffe36a,#f5b800)}.t-yel svg{stroke:#2a2200}
+.t-grn{background:linear-gradient(180deg,#5ee27f,#1fa94a)}
+.t-pur{background:linear-gradient(180deg,#b28dff,#7a4ff0)}
+.t-app{background:linear-gradient(180deg,#3f78ea,#2457c5)}
+
+/* ---------- Dock ---------- */
+.dock{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:20;display:flex;gap:8px;align-items:flex-end;padding:8px 10px;border-radius:22px;background:rgba(40,40,48,.38);backdrop-filter:blur(30px) saturate(1.8);-webkit-backdrop-filter:blur(30px) saturate(1.8);border:1px solid var(--line2);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.dock .sep{width:1px;align-self:stretch;margin:4px 2px;background:rgba(255,255,255,.18)}
+.di{position:relative;background:none;border:0;padding:0;cursor:pointer;display:block}
+.di .tile{width:50px;height:50px;border-radius:12px;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.di .tile svg{width:24px;height:24px}
+.di img.tile{object-fit:cover}
+.di:hover .tile{transform:translateY(-6px) scale(1.08)}
+.di .tip{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(40,40,46,.9);border:1px solid var(--line2);padding:3px 9px;border-radius:6px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .12s}
+.di:hover .tip{opacity:1}
+.di.on::after{content:"";position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(255,255,255,.8)}
+
+/* ---------- Fenster ---------- */
+.win{position:fixed;z-index:10;left:calc(50% - 50px);top:calc(50% + 6px);transform:translate(-50%,-50%);width:min(1040px,calc(100vw - 170px));height:min(700px,calc(100vh - 150px));display:grid;grid-template-columns:232px 1fr;border-radius:14px;overflow:hidden;background:var(--win);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 .5px rgba(0,0,0,.6);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.win.closed{opacity:0;transform:translate(-50%,-47%) scale(.96);pointer-events:none}
+.side{background:var(--side);border-right:1px solid rgba(0,0,0,.35);display:flex;flex-direction:column;min-height:0;padding:12px 10px 10px}
+.lights{display:flex;gap:8px;padding:2px 6px 14px}
+.lights i{width:12px;height:12px;border-radius:50%;display:block;cursor:pointer;position:relative}
+.lights .c{background:#ff5f57}.lights .m{background:#febc2e}.lights .z{background:#28c840}
+.lights:hover i::after{position:absolute;inset:0;display:grid;place-items:center;font:700 9px/1 var(--font);color:rgba(0,0,0,.55);font-style:normal}
+.lights:hover .c::after{content:"×"}.lights:hover .m::after{content:"–"}.lights:hover .z::after{content:"+"}
+.search{position:relative;margin:0 2px 12px}
+.search input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:6px 8px 6px 28px;color:var(--ink);font:inherit;font-size:13px;outline:none}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,132,255,.3)}
+.search svg{position:absolute;left:8px;top:7px;width:14px;height:14px;stroke:var(--mute);fill:none;stroke-width:2}
+.nav{overflow:auto;flex:1;scrollbar-width:none}
+.nav h6{margin:12px 8px 4px;font-size:11px;font-weight:600;color:var(--soft);letter-spacing:.02em}
+.nav button{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;padding:5px 8px;border-radius:7px;font-size:13.5px;text-align:left;cursor:pointer}
+.nav button:hover{background:rgba(255,255,255,.06)}
+.nav button[aria-current=page]{background:var(--blue);color:#fff}
+.nav .ni{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none}
+.nav .ni svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.side .ver{font-size:11.5px;color:var(--soft);padding:10px 8px 2px;border-top:1px solid var(--line);margin-top:8px}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{position:relative;height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid rgba(0,0,0,.4);background:rgba(30,30,33,.9)}
+.bar .navb{display:flex;gap:2px}
+.bar .navb button{width:28px;height:26px;border:0;background:none;border-radius:6px;color:var(--mute);cursor:pointer;display:grid;place-items:center}
+.bar .navb button:hover:not(:disabled){background:rgba(255,255,255,.08);color:var(--ink)}
+.bar .navb button:disabled{opacity:.35}
+.bar .navb svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bar h2{margin:0;font-size:14px;font-weight:600;flex:1}
+.bar .done{display:none}
+.content{flex:1;overflow:auto;padding:26px 30px 40px;scroll-behavior:smooth}
+.pane{max-width:720px;margin:0 auto;animation:pin .25s ease both}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pane h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}
+.pane .lead{color:var(--mute);margin:0 0 20px;font-size:14px}
+.tabs{display:none}
+
+/* Gruppen wie in den Systemeinstellungen */
+.grp{background:var(--card);border-radius:var(--r);border:1px solid var(--line);margin:0 0 16px;overflow:hidden}
+.grp>.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.grp>.row:first-child{border-top:0}
+.ri{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none}
+.ri svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row b,details.fq summary b{display:block;font-size:14px;font-weight:600}
+.row small,details.fq summary small{display:block;font-size:12.5px;color:var(--mute);line-height:1.4;margin-top:1px}
+.row .rt{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.gh{font-size:13px;font-weight:600;margin:22px 4px 8px;color:#d1d1d6}
+.gh:first-child{margin-top:0}
+
+/* Übersicht */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px;border-radius:16px;background:linear-gradient(135deg,rgba(10,132,255,.16),rgba(122,79,240,.12)),var(--card);border:1px solid var(--line2);margin-bottom:16px}
+.hero img{width:92px;height:92px;border-radius:22px;box-shadow:0 12px 30px rgba(36,87,197,.45)}
+.hero h1{font-size:30px;margin:0}
+.hero p{margin:4px 0 14px;color:#d0d0d6;font-size:14.5px;max-width:460px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer;background:rgba(255,255,255,.1);color:var(--ink);text-decoration:none!important;transition:background .15s,transform .1s}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(10,132,255,.35)}
+.btn.pri:hover{background:#2a93ff}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn.sm{padding:6px 12px;font-size:13px}
+.vinfo{font-size:12.5px;color:var(--mute);margin-top:10px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(48,209,88,.16);color:var(--ok);margin-left:4px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12.5px;color:#d8d8dd}
+.chip svg{width:14px;height:14px;stroke:var(--blue2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chip a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3)}
+
+/* Einrichtung */
+.seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:rgba(255,255,255,.07);border-radius:9px;padding:2px;margin-bottom:16px;width:100%;max-width:420px}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:#5a5a60;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:13px;color:var(--mute)}
+.prog .pb{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.prog .pb i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;min-height:250px;display:flex;flex-direction:column}
+.step .sn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px}
+.step .sn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.step h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+.step p{margin:0 0 12px;color:#d0d0d6;font-size:14.5px;max-width:560px}
+.step p.m{color:var(--mute);font-size:13px}
+.step .grow{flex:1}
+.step .nav2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer}
+.dots i.on{background:var(--blue);width:20px;border-radius:99px;transition:width .25s}
+.copy{display:flex;gap:8px;align-items:stretch;margin:4px 0 12px}
+.copy code{flex:1;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#18181b;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;color:#e6e6ea;user-select:all}
+.copy button{flex:none;border:0;border-radius:10px;background:rgba(10,132,255,.18);color:var(--blue2);font-weight:600;font-size:13px;padding:0 14px;cursor:pointer}
+.copy button:hover{background:rgba(10,132,255,.28)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.two div{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:13px}
+.two h4{margin:0 0 4px;font-size:12.5px}
+.two ul{margin:0;padding-left:16px;color:#d0d0d6}.two .no ul{color:var(--mute)}
+.ok-badge{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:600;font-size:13px}
+
+/* Aufklapp-Zeilen */
+details.fq{border-top:1px solid var(--line)}
+details.fq:first-child{border-top:0}
+details.fq summary{list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+details.fq summary::-webkit-details-marker{display:none}
+details.fq summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
+details.fq[open] summary::after{transform:rotate(45deg)}
+details.fq summary:hover{background:rgba(255,255,255,.03)}
+details.fq .fb{padding:0 14px 14px 56px;color:#d0d0d6;font-size:13.5px}
+details.fq .fb p{margin:0 0 8px}
+
+/* Termine & Neues */
+.tl .row{grid-template-columns:62px 1fr}
+.dt{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:var(--card2);line-height:1}
+.dt small{margin:0;font-size:10.5px;font-weight:700;color:#ff6b5e;text-transform:uppercase;letter-spacing:.04em}
+.dt b{font-size:20px;margin-top:3px}
+.chg ul{margin:6px 0 0;padding-left:18px;color:#d0d0d6;font-size:13.5px}
+.chg li{margin:3px 0}
+.note{font-size:12.5px;color:var(--mute);margin:-6px 4px 16px}
+.empty{padding:16px;color:var(--mute);font-size:13px}
+
+/* ---------- Handy und schmale Fenster ---------- */
+@media (max-width:760px){
+ body{overflow:auto}
+ .menubar{height:calc(30px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:14px}
+ .menubar .mi:not(.app),.menubar .st.q{display:none}
+ .menubar .mi.app{padding-left:0}
+ .notif{position:relative;top:auto;right:auto;margin:calc(44px + env(safe-area-inset-top)) auto 0;width:calc(100% - 24px);animation:none}
+ .notif .nx{opacity:1}
+ .icons{position:relative;top:auto;right:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 6px;padding:26px 14px 140px}
+ .ico{width:auto}
+ .tile{width:60px;height:60px;border-radius:15px}
+ .dock{bottom:calc(10px + env(safe-area-inset-bottom));padding:10px 14px;gap:14px;border-radius:30px}
+ .dock .sep,.dock .di.x{display:none}
+ .di .tile{width:58px;height:58px;border-radius:15px}
+ .di .tip{display:none}
+ .win{position:fixed;inset:0;left:0;top:0;transform:none;width:auto;height:auto;border-radius:0;border:0;grid-template-columns:1fr;z-index:50}
+ .win.closed{transform:translateY(40px);opacity:0}
+ .side{display:none}
+ .bar{height:auto;padding:calc(10px + env(safe-area-inset-top)) 14px 0;border:0;background:var(--win);flex-wrap:wrap;gap:0}
+ .bar .navb{display:none}
+ .bar h2{font-size:15px;text-align:center;order:1;flex:1}
+ .bar .done{display:block;order:2;border:0;background:none;color:var(--blue2);font-weight:600;font-size:16px;padding:6px 0;cursor:pointer;position:absolute;right:16px;top:calc(6px + env(safe-area-inset-top))}
+ .tabs{display:flex;order:3;width:calc(100% + 28px);margin:10px -14px 0;padding:0 14px 10px;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs button{flex:none;border:0;background:rgba(255,255,255,.08);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:500;color:#d8d8dd;cursor:pointer}
+ .tabs button[aria-current=page]{background:var(--blue);color:#fff}
+ .content{padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+ .hero{grid-template-columns:1fr;text-align:center;justify-items:center;padding:24px 18px}
+ .hero .acts{justify-content:center}
+ .hero p{margin-left:auto;margin-right:auto}
+ .step{padding:20px 18px}
+ .two{grid-template-columns:1fr}
+ details.fq .fb{padding-left:14px}
+ .copy{flex-direction:column}.copy button{padding:9px}
+}
+@media (max-width:1100px) and (min-width:761px){.icons{display:none}.win{left:50%;width:calc(100vw - 40px)}}
+@media (max-height:640px) and (min-width:761px){.win{height:calc(100vh - 110px);top:calc(50% - 10px)}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c3 2 7 2 10 0v-4"/></svg></div>
-  <h1>Schulzentrale</h1>
-  <p class="lead">Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.</p>
-  <div class="dl">
-    <a class="btn" id="dlBtn" href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Herunterladen</a>
-    <div class="ver">Version <b id="vNum">1.9</b><span class="pill">aktuell</span><br><span id="vDate">18. Dezember 2026</span> · läuft in der Claude-App</div>
-  </div>
 
-  <section id="brauchst">
-    <h2>Das brauchst du</h2>
-    <div class="card">
-      <ul class="need">
-        <li><b>Claude Pro</b> (oder höher) und die <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude-App</a> für Mac oder Windows</li>
-        <li><b>Deine Untis-Daten</b> (wie in der Untis-App) und deinen <b>EduDocs-Zugang</b></li>
-        <li><b>Etwa 15 Minuten</b> für die Einrichtung</li>
-        <li><b>Mindestens 18 Jahre</b>: Claude darf laut den Regeln von Anthropic erst ab 18 genutzt werden, <a href="#wichtig">mehr dazu</a></li>
-      </ul>
-      <p class="why"><b>Warum Claude?</b> Die Schulzentrale ist keine App aus dem App Store, sie läuft in Claude. Claude speichert deine Aufgaben und Fächer, verbindet sich mit Untis, Dalton und Moodle und ist der Assistent in der App, der Aufgaben findet und in deine Daltonstunden einplant.</p>
-      <div class="plan">
-        <p><b>Warum Pro?</b> Mit Pro speichert Claude deine Daten in einer Datenbank. Nur so kommen sie vom Computer aufs Handy, und nur so gehen Google Kalender und Google Docs in der App. Die Claude-Anfragen der App zählen dabei auf dein eigenes Konto, nicht auf Vincents.</p>
-        <p><b>Nur kostenloses Konto?</b> Die App läuft trotzdem, als <b>Sparversion</b>: Sie speichert dann nur auf dem einen Gerät. Untis, Dalton und Teams gehen am Computer weiter, aber es gibt keinen Abgleich mit dem Handy und keinen Google Kalender. Der Claude-Assistent hat mit dem kostenlosen Konto nur ein kleines Limit.</p>
-      </div>
-      <p class="note">Kein Mac oder PC? Geht auch, mit weniger Funktionen: <a href="#ohne-rechner">Nur Handy oder iPad</a>.</p>
-    </div>
-  </section>
-
-  <section id="wichtig">
-    <h2>Wichtig zu wissen</h2>
-    <div class="card" style="border-color:#f1d9a8;background:#fffaf0">
-      <ol class="steps">
-        <li><div><b>Erst ab 18</b><br><span>Die Schulzentrale läuft in Claude, und Claude darf laut den <a href="https://www.anthropic.com/legal/consumer-terms" target="_blank" rel="noopener">Nutzungsbedingungen von Anthropic</a> nur nutzen, wer mindestens 18 ist. Wer jünger ist, riskiert, dass Claude das Konto sperrt. Bitte erst einrichten, wenn du 18 bist.</span></div></li>
-        <li><div><b>Kein Angebot der Schule</b><br><span>Die App ist ein privates Projekt von Vincent und kein offizielles Angebot des Theodor-Heuss-Gymnasiums. Die Schule ist nicht verantwortlich, und die App kann Fehler haben: Verlass dich bei Terminen, Vertretungen und Abgaben im Zweifel auf Untis, Teams und deine Lehrer.</span></div></li>
-        <li><div><b>Deine Zugänge</b><br><span>Die App meldet sich mit deinen eigenen Daten bei Untis, EduDocs und Teams an und liest nur, was du selbst auch sehen kannst. Passwörter speichert sie nur auf deinem Gerät (Mac: Schlüsselbund, Windows: geschützter Windows-Speicher), nie in Claude und nie bei Vincent. Ob die Schule das in ihrer IT-Nutzungsordnung erlaubt, prüfst du am besten selbst.</span></div></li>
-        <li><div><b>KI fair nutzen</b><br><span>Lernzettel sortieren, Lernpläne machen, mündliche Prüfung üben: dafür ist die App gedacht. Was Claude schreibt, darfst du in Klausuren, Facharbeiten und bewerteten Abgaben nicht als eigene Leistung abgeben, das wäre eine Täuschung.</span></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="datenschutz">
-    <h2>Datenschutz</h2>
-    <div class="card">
-      <ul class="need">
-        <li><b>Was bei dir bleibt:</b> Stundenplan, Aufgaben, Fächer, Notizen und Lernzettel liegen in deinem eigenen Claude-Konto bzw. auf deinem Gerät. Vincent kann sie nicht sehen.</li>
-        <li><b>Was an Claude geht:</b> Wenn die App Claude nutzt, etwa um Aufgaben zu finden, Lernzettel einzusortieren oder Handschrift abzutippen, gehen diese Inhalte an Anthropic, den Anbieter von Claude. Es gelten die <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Datenschutzbestimmungen von Anthropic</a> und deine Einstellungen in Claude.</li>
-        <li><b>Was bei Vincent ankommt:</b> Nur, was du selbst schickst: Fehlerberichte und den <a href="fragebogen.html">Fragebogen</a>, beides per E-Mail und freiwillig.</li>
-        <li><b>Diese Website:</b> Liegt bei GitHub Pages. Besuche und Downloads zählt <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> anonym, ohne Cookies und ohne Namen. Vincent sieht nur Zahlen, zum Beispiel wie oft die Seite aufgerufen wurde, nicht wer sie aufgerufen hat.</li>
-      </ul>
-      <p class="note">Fragen oder Daten löschen lassen: <a href="mailto:Vincent.paule@icloud.com">Vincent.paule@icloud.com</a></p>
-    </div>
-  </section>
-
-  <section>
-    <div class="card" style="display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:var(--blue-soft);border-color:#d6e2f8">
-      <div><b>Du testest die App?</b><br><span style="font-size:15px;color:var(--mute)">Sag mir in 3 Minuten, was gut läuft und was nicht.</span></div>
-      <a class="btn" href="fragebogen.html" style="font-size:15px;padding:11px 18px">Zum Fragebogen</a>
-    </div>
-  </section>
-
-  <section>
-    <h2>Was drin ist</h2>
-    <div class="feats">
-      <div class="feat"><b>Heute</b><span>Stundenplan aus Untis, Vertretungen und welche Daltonstunde sich lohnt</span></div>
-      <div class="feat"><b>Dalton</b><span>Alle aktuellen Daltonpläne, Aufgaben pro Lernwoche, Raumtipps</span></div>
-      <div class="feat"><b>Kurse</b><span>Teams-Nachrichten, EVA-Aufgaben, Moodle und Talk</span></div>
-      <div class="feat"><b>Abitur</b><span>Themen-Checkliste, Lernplan und Trainer für die Mündliche</span></div>
-    </div>
-  </section>
-
-  <section id="einrichten">
-    <h2>Einrichten in 7 Schritten</h2>
-    <div class="card">
-      <ol class="steps">
-        <li><div><b>Claude installieren</b><br><span>Die <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude-App</a> für Mac oder Windows laden und dich anmelden. Für den vollen Umfang mit Claude Pro, siehe „Das brauchst du“.</span></div></li>
-        <li><div><b>Schulzentrale herunterladen</b><br><span>Oben auf „Herunterladen“ klicken. Die Datei landet in deinem Download-Ordner.</span></div></li>
-        <li><div><b>In Claude anlegen</b><br><span>In der Claude-App einen neuen Chat öffnen, die Datei hineinziehen und diesen Satz dazuschreiben:</span>
-          <div class="copy"><code id="cpA">Veröffentliche diese Datei als mein Artifact „Schulzentrale“ mit denselben Funktionen (Datenbank, Desktop-App, Downloads, Diktat, Google Drive und Kalender).</code><button class="cpb" type="button" data-copy="cpA">Kopieren</button></div></div></li>
-        <li><div><b>Als App installieren</b><br><span>Im Menü des Artifacts „Als App installieren“ wählen und öffnen. Beim ersten Start fragt sie nach vollem Zugriff: Erlauben. Nur so darf sie sich selbst bei Untis, Dalton und Moodle anmelden.</span></div></li>
-        <li><div><b>Fächer wählen</b><br><span>Die App fragt beim Start nach deinen Fächern und Lehrkräften. Danach zeigt „Einrichtung &amp; Hilfe“ mit Häkchen, was schon läuft.</span></div></li>
-        <li><div><b>Untis und EduDocs verbinden</b><br><span>In „Einrichtung &amp; Hilfe“ deinen EduDocs-Zugang eintragen (für Ankerplatz, Moodle und Talk) und darunter deine Untis-Daten. Untis ist ein eigener Zugang, nicht EduDocs.</span></div></li>
-        <li><div><b>Teams verbinden</b> <span class="opt">optional, geht auch später</span><br><span>Nur nötig, wenn du Teams-Nachrichten und EVA-Aufgaben in der App sehen willst.</span>
-          <details class="more"><summary>Anleitung für Mac und Windows</summary>
-            <p><b>Mac:</b> Teams in Safari öffnen und mit dem Schulkonto anmelden („Angemeldet bleiben“). Dann in Safari unter Einstellungen → Erweitert „Funktionen für Webentwickler anzeigen“ einschalten und im Menü Entwickler „JavaScript von Apple Events erlauben“ anhaken. Fragt macOS, ob die App Safari steuern darf: Erlauben.</p>
-            <p><b>Warum das?</b> Die App liest so deine Teams-Nachrichten aus dem Safari-Fenster, in dem du schon angemeldet bist. Sie bekommt dabei kein Passwort und ändert nichts an Safari. Die Schritte sehen technisch aus, sind aber harmlos und jederzeit wieder abschaltbar. In der App gibt es dazu eine Bild-für-Bild-Anleitung unter Einrichtung &amp; Hilfe → Teams → Anleitung.</p>
-            <p><b>Windows:</b> Auf „Mit Microsoft verbinden“ klicken, den Code auf microsoft.com/devicelogin eingeben und mit dem Schul-Microsoft-Konto anmelden. Lässt die Schule das nicht zu, „Ohne Kanal-Beiträge verbinden“ wählen.</p>
-          </details></div></li>
-      </ol>
-      <p class="note">Passwörter liegen auf dem Mac im Schlüsselbund, unter Windows verschlüsselt in deinem Benutzerkonto. Sie gehen direkt an die Schulserver, nicht an Vincent, nicht an Claude und nicht in die Datenbank der App.</p>
-    </div>
-  </section>
-
-  <section id="handy">
-    <h2>Danach aufs Handy und iPad</h2>
-    <div class="card">
-      <ol class="steps">
-        <li><div><b>Claude-App aufs Handy</b><br><span>Die Claude-App aus dem App Store oder von Google Play laden und mit <b>demselben Konto</b> anmelden wie am Rechner.</span></div></li>
-        <li><div><b>Schulzentrale öffnen</b><br><span>In der Claude-App den Chat öffnen, in dem du die Schulzentrale angelegt hast, und auf das Artifact tippen. Alles ist dasselbe wie am Rechner.</span></div></li>
-      </ol>
-      <p class="note">Das Handy ist so aktuell, wie die App am Rechner zuletzt lief. Am besten lässt du sie am Mac oder PC geöffnet oder in der Menüleiste.</p>
-    </div>
-  </section>
-
-  <section id="ohne-rechner">
-    <h2>Nur Handy oder iPad, kein Computer?</h2>
-    <div class="card">
-      <p style="margin:0">Das geht auch. Die App merkt selbst, dass kein Computer dabei ist, und schaltet in den <b>Einfach-Modus</b>: Sie blendet aus, was ohne Computer nicht geht, und du trägst deinen Stundenplan einmal selbst ein.</p>
-      <ol class="steps" style="margin-top:14px">
-        <li><div><b>Datei laden</b><br><span>Oben auf „Herunterladen“ tippen. Die Datei landet in der App „Dateien“ (iPhone/iPad) bzw. unter „Downloads“ (Android).</span></div></li>
-        <li><div><b>In der Claude-App anlegen</b><br><span>Neuen Chat öffnen, die Datei über das Plus anhängen und den Satz aus Schritt 3 oben dazuschreiben.</span></div></li>
-        <li><div><b>Stundenplan eintragen</b><br><span>In der App unter Stundenplan → „Selbst eintragen“ deine festen Stunden einmal eintragen, auch getrennt nach A- und B-Woche.</span></div></li>
-      </ol>
-      <div class="two">
-        <div><h3>Geht</h3><ul><li>Stundenplan (selbst eingetragen)</li><li>Aufgaben und To-dos</li><li>Abi-Checkliste und Lernplan</li><li>Termine der Stufe</li><li>Lernzettel aus Google Docs, Fotos und Uploads</li><li>Daltonpläne per Foto</li><li>Claude-Assistent</li></ul></div>
-        <div class="no"><h3>Geht nur mit Computer</h3><ul><li>Vertretungen aus Untis</li><li>Dalton-Prognose und Raumtipps</li><li>Teams- und Talk-Nachrichten, Moodle</li><li>Schulordner (OneDrive)</li></ul></div>
-      </div>
-      <p class="note">Mit einem kostenlosen Claude-Konto bleiben die Daten nur auf diesem einen Gerät. Mit Claude Pro sind sie auf Handy und iPad gleichzeitig da.</p>
-      <p class="note">Richtest du die App später doch auf einem Computer ein (auch einem Familien-Computer mit deinem eigenen Claude-Konto), schaltet sie von selbst auf den vollen Umfang. Umstellen kannst du den Modus jederzeit unter Einrichtung &amp; Hilfe → „Modus auf diesem Gerät“.</p>
-    </div>
-  </section>
-
-  <section id="update">
-    <h2>Aktualisieren</h2>
-    <div class="card">
-      <p style="margin:0 0 14px">Die App meldet sich mit „Update verfügbar“, wenn es eine neue Version gibt.</p>
-      <ol class="steps">
-        <li><div><b>Vorher sichern</b><br><span>In der App unter „Einrichtung &amp; Hilfe“ auf „Backup speichern“.</span></div></li>
-        <li><div><b>Neue Datei laden</b><br><span>Hier oben auf „Herunterladen“.</span></div></li>
-        <li><div><b>Dein Artifact aktualisieren</b><br><span>Die Datei in einen Claude-Chat ziehen und dazuschreiben:</span>
-          <div class="copy"><code id="cpB">Aktualisiere mein Artifact „Schulzentrale“ mit dieser Datei.</code><button class="cpb" type="button" data-copy="cpB">Kopieren</button></div>
-          <span>Wichtig: kein neues Artifact anlegen, sonst sind deine Aufgaben und Fächer weg. Falls doch etwas fehlt, holst du es mit „Backup laden“ zurück.</span></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="homescreen">
-    <h2>Diese Seite auf den Home-Bildschirm</h2>
-    <div class="card">
-      <p style="margin:0 0 14px">So hast du Updates und Termine der Stufe mit einem Tipp parat.</p>
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" data-os="ios" aria-selected="true">iPhone und iPad</button>
-        <button class="tab" role="tab" data-os="android" aria-selected="false">Android</button>
-      </div>
-      <div class="pane" data-pane="ios">
-        <p class="small">In Safari auf das Teilen-Symbol tippen (Quadrat mit Pfeil nach oben), dann „Zum Home-Bildschirm“ und „Hinzufügen“.</p>
-      </div>
-      <div class="pane" data-pane="android" hidden>
-        <p class="small">In Chrome oben rechts auf die drei Punkte tippen, dann „App installieren“ oder „Zum Startbildschirm hinzufügen“.</p>
-        <button class="btn2" id="instBtn" type="button" hidden>Jetzt installieren</button>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Termine der Stufe</h2>
-    <div class="card log" id="termine"><span class="d">Lade …</span></div>
-    <p class="note">Diese Termine kommen automatisch in die App, Prüfungstermine nur bei deinen Abifächern. GK-Prüfungen gelten nur für das 3. Abifach (schriftlich), beim mündlichen 4. Fach zeigt die App keinen schriftlichen Termin. Nachschreibetermine: 10. bis 24. Mai 2027.</p>
-  </section>
-
-  <section>
-    <h2>Was ist neu</h2>
-    <div class="card log" id="log"><div class="item"><div class="h"><b>Version 1.9</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Läuft jetzt auch mit kostenlosem Claude-Konto – dann speichert die App nur auf diesem Gerät (ohne Abgleich mit dem Handy und ohne Google)</li></ul></div><div class="item"><div class="h"><b>Version 1.8</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil &amp; Fächer“ das Fach als „4. Fach“ wählen</li><li>Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch</li></ul></div><div class="item"><div class="h"><b>Version 1.7</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht</li><li>Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche</li><li>Neu: Modus pro Gerät umschaltbar unter „Einrichtung &amp; Hilfe“: Automatisch, Einfach oder Voll</li></ul></div>
-      <details class="more"><summary>Ältere Versionen</summary>
-<div class="item"><div class="h"><b>Version 1.6</b><span class="d">18. Dezember 2026</span></div><ul><li>Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“</li><li>Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen</li><li>Verbessert: Passwortfelder so breit wie die übrigen Felder</li><li>Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung &amp; Hilfe → Teams → Anleitung)</li></ul></div>
-<div class="item"><div class="h"><b>Version 1.5</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu</li><li>Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)</li><li>Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad</li><li>Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht</li><li>Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“</li></ul></div>
-<div class="item"><div class="h"><b>Version 1.4</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)</li><li>Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert</li><li>Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK</li><li>Behoben: Spanisch-Lernzettel werden wieder angezeigt</li></ul></div>
-<div class="item"><div class="h"><b>Version 1.3</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)</li><li>Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“</li><li>Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton</li></ul></div>
-<div class="item"><div class="h"><b>Version 1.2</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung &amp; Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung</li><li>Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)</li><li>Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine</li><li>Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender</li><li>Behoben: Links öffnen unter Windows wieder</li></ul></div>
-<div class="item"><div class="h"><b>Version 1.1</b><span class="d">18. Dezember 2026</span></div><ul><li>Neu: „Einrichtung &amp; Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt</li><li>Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten</li><li>Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)</li><li>Neu: Nach jedem Update zeigt die App, was neu ist</li><li>Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern</li><li>Neu: Dunkles Design, passend zur Systemeinstellung</li><li>Neu: Erste Windows-Version (Testphase)</li></ul></div>
-<div class="item"><div class="h"><b>Version 1.0</b><span class="d">18. Dezember 2026</span></div><ul><li>Erste Version auf der Download-Seite</li><li>Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt</li></ul></div>
-      </details>
-    </div>
-  </section>
-
-  <footer>Gebaut von Vincent für die Q2. Privates Projekt, kein Angebot der Schule. Bitte den Link nur in der Stufe teilen. · <a href="#wichtig">Wichtig zu wissen</a> · <a href="#datenschutz">Datenschutz</a> · <a href="fragebogen.html">Fragebogen</a></footer>
+<div class="wall" aria-hidden="true">
+ <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs><filter id="gl" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <g class="drift">
+   <path d="M-50 330 C 250 200, 520 430, 820 330 S 1380 200, 1700 300" stroke-width="10" opacity=".08" filter="url(#gl)"/>
+   <path d="M-50 330 C 250 200, 520 430, 820 330 S 1380 200, 1700 300" stroke-width="1.4" opacity=".55"/>
+   <path d="M-50 420 C 300 300, 560 520, 860 420 S 1400 300, 1700 400" stroke-width="1" opacity=".3"/>
+   <path d="M-50 500 C 320 380, 600 600, 900 500 S 1420 380, 1700 480" stroke-width="12" opacity=".07" filter="url(#gl)"/>
+   <path d="M-50 500 C 320 380, 600 600, 900 500 S 1420 380, 1700 480" stroke-width="1.6" opacity=".6"/>
+  </g>
+  <g class="drift2">
+   <path d="M-50 640 C 280 540, 640 760, 960 650 S 1450 540, 1700 640" stroke-width="1" opacity=".28"/>
+   <path d="M-50 720 C 300 620, 660 840, 980 730 S 1460 620, 1700 720" stroke-width="10" opacity=".06" filter="url(#gl)"/>
+   <path d="M-50 720 C 300 620, 660 840, 980 730 S 1460 620, 1700 720" stroke-width="1.3" opacity=".45"/>
+   <path d="M-50 820 C 340 740, 680 930, 1000 830 S 1480 720, 1700 820" stroke-width="1" opacity=".2"/>
+  </g>
+ </svg>
 </div>
+
+<header class="menubar" role="menubar">
+ <img class="lg" src="icons/icon.svg" alt="">
+ <button class="mi app" data-menu="app" aria-haspopup="true" aria-expanded="false">Schulzentrale</button>
+ <button class="mi" data-menu="ablage" aria-haspopup="true" aria-expanded="false">Ablage</button>
+ <button class="mi" data-menu="einrichten" aria-haspopup="true" aria-expanded="false">Einrichten</button>
+ <button class="mi" data-menu="hilfe" aria-haspopup="true" aria-expanded="false">Hilfe</button>
+ <span class="sp"></span>
+ <span class="st q">Q2 · THG Dinslaken</span>
+ <span class="st" id="clock"></span>
+</header>
+<div class="menu" id="menu" role="menu" hidden></div>
+
+<div class="notif" id="notif" role="status">
+ <button class="nx" type="button" aria-label="Mitteilung schließen" id="notifX">×</button>
+ <img src="icons/icon.svg" alt="">
+ <div><b id="nTitle">Schulzentrale ist bereit</b><p id="nText">Die Schul-App für die Q2: Stundenplan, Dalton, Aufgaben und Abitur an einem Ort.</p></div>
+ <button class="nb" type="button" data-go="einrichten">Einrichten</button>
+</div>
+
+<nav class="icons" aria-label="Schreibtisch">
+ <a class="ico" data-dl href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><span class="tile t-blue"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></span><span>Schulzentrale laden</span></a>
+ <button class="ico" type="button" data-go="einrichten"><span class="tile t-gray"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span>Einrichten</span></button>
+ <button class="ico" type="button" data-go="termine"><span class="tile t-red"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span>Termine</span></button>
+ <a class="ico" href="fragebogen.html"><span class="tile t-yel"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Feedback</span></a>
+</nav>
+
+<nav class="dock" aria-label="Dock">
+ <button class="di on" type="button" data-go="start" id="dockApp"><img class="tile" src="icons/icon.svg" alt="Schulzentrale"><span class="tip">Schulzentrale</span></button>
+ <span class="sep"></span>
+ <a class="di" data-dl href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html" aria-label="Herunterladen"><span class="tile t-blue"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></span><span class="tip">Herunterladen</span></a>
+ <button class="di" type="button" data-go="einrichten" aria-label="Einrichten"><span class="tile t-gray"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg></span><span class="tip">Einrichten</span></button>
+ <button class="di x" type="button" data-go="termine" aria-label="Termine"><span class="tile t-red"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span class="tip">Termine der Stufe</span></button>
+ <button class="di x" type="button" data-go="neu" aria-label="Was ist neu"><span class="tile t-pur"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg></span><span class="tip">Was ist neu</span></button>
+ <button class="di" type="button" data-go="wichtig" aria-label="Gut zu wissen"><span class="tile t-dark"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span class="tip">Gut zu wissen &amp; Datenschutz</span></button>
+</nav>
+
+<section class="win closed" id="win" role="dialog" aria-modal="false" aria-labelledby="barTitle">
+ <aside class="side">
+  <div class="lights"><i class="c" title="Schließen" data-close></i><i class="m" title="Minimieren" data-close></i><i class="z" title="Vergrößern" id="zoomBtn"></i></div>
+  <label class="search"><span class="sr">Suchen</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Suchen" autocomplete="off"></label>
+  <div class="nav" id="nav"></div>
+  <div class="ver" id="sideVer">Version 2.0</div>
+ </aside>
+ <div class="main">
+  <div class="bar">
+   <div class="navb"><button type="button" id="back" aria-label="Zurück" disabled><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="fwd" aria-label="Vor" disabled><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>
+   <h2 id="barTitle">Übersicht</h2>
+   <button class="done" type="button" data-close>Fertig</button>
+   <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="content" id="content"></div>
+ </div>
+</section>
+
+<!-- ===== Inhalte der Fenster-Seiten ===== -->
+<template id="p-start">
+ <div class="hero">
+  <img src="icons/icon.svg" alt="">
+  <div>
+   <h1>Schulzentrale</h1>
+   <p>Die Schul-App für die Q2 am THG Dinslaken: Stundenplan, Dalton, Aufgaben, Lernen und Abitur an einem Ort.</p>
+   <div class="acts">
+    <a class="btn pri" data-dl href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg>Herunterladen</a>
+    <button class="btn" type="button" data-go="einrichten">So richtest du sie ein</button>
+   </div>
+   <div class="vinfo">Version <b data-vnum>2.0</b><span class="pill">AKTUELL</span> · <span data-vdate></span> · läuft in der Claude-App</div>
+  </div>
+ </div>
+ <div class="chips">
+  <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ca. 5 Minuten</span>
+  <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>am besten mit Claude Pro</span>
+  <span class="chip"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg>Mac, Windows, iPhone, iPad, Android</span>
+  <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><a href="#wichtig" data-go="wichtig">ab 18 Jahren</a></span>
+ </div>
+ <div class="gh">Was drin ist</div>
+ <div class="grp" id="featsShort"></div>
+ <div class="gh">Neu in Version <span data-vnum>2.0</span></div>
+ <div class="grp"><div class="row" style="grid-template-columns:auto 1fr"><span class="ri t-pur"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg></span><div id="newShort"></div></div></div>
+</template>
+
+<template id="p-funktionen">
+ <h1>Funktionen</h1>
+ <p class="lead">Alles, was die Schulzentrale für dich zusammenholt.</p>
+ <div class="grp" id="featsLong"></div>
+ <p class="note">Ohne Computer (nur Handy oder iPad) läuft die App im Einfach-Modus. Was dann geht, steht unter <a href="#einrichten" data-go="einrichten" data-path="handy">Einrichten → Nur Handy</a>.</p>
+</template>
+
+<template id="p-einrichten">
+ <h1>Einrichten</h1>
+ <p class="lead">Wähl aus, womit du die App nutzt. Du gehst Schritt für Schritt durch, den Rest erklärt die App selbst.</p>
+ <div class="seg" role="group" aria-label="Gerät">
+  <button type="button" data-path="pc" aria-pressed="true">Mit Mac oder Windows-PC</button>
+  <button type="button" data-path="handy" aria-pressed="false">Nur Handy oder iPad</button>
+ </div>
+ <div class="prog"><span id="stepNo">Schritt 1 von 5</span><span class="pb"><i id="stepBar" style="width:20%"></i></span></div>
+ <div class="step" id="step" aria-live="polite"></div>
+</template>
+
+<template id="p-update">
+ <h1>Aktualisieren</h1>
+ <p class="lead">Gibt es eine neue Version, meldet sich die App mit „Update verfügbar“. Deine Fächer und Aufgaben bleiben dabei erhalten.</p>
+ <div class="grp">
+  <div class="row"><span class="ri t-grn"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><div><b>1. Vorher sichern</b><small>In der App unter „Einrichtung &amp; Hilfe“ → „Daten sichern“ auf „Backup speichern“.</small></div><span></span></div>
+  <div class="row"><span class="ri t-blue"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></span><div><b>2. Neue Datei laden</b><small>Die neueste Version herunterladen.</small></div><a class="btn sm pri" data-dl href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html">Laden</a></div>
+  <div class="row" style="grid-template-columns:auto 1fr"><span class="ri t-pur"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>3. In Claude aktualisieren</b><small>Die Datei in einen Claude-Chat ziehen und diesen Satz dazuschreiben:</small>
+   <div class="copy" style="margin-top:8px"><code id="cpB">Aktualisiere mein Artifact „Schulzentrale“ mit dieser Datei.</code><button type="button" data-copy="cpB">Kopieren</button></div>
+   <small>Wichtig: kein neues Artifact anlegen, sonst sind deine Aufgaben und Fächer weg. Falls doch etwas fehlt, holst du es mit „Backup laden“ zurück.</small></div></div>
+ </div>
+</template>
+
+<template id="p-homescreen">
+ <h1>Auf den Home-Bildschirm</h1>
+ <p class="lead">Dann hast du Updates und Termine der Stufe mit einem Tipp parat.</p>
+ <div class="seg" role="group" aria-label="System"><button type="button" data-os="ios" aria-pressed="true">iPhone und iPad</button><button type="button" data-os="android" aria-pressed="false">Android</button></div>
+ <div class="grp" data-ospane="ios">
+  <div class="row"><span class="ri t-blue"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span><div><b>1. Teilen</b><small>In Safari auf das Teilen-Symbol tippen (Quadrat mit Pfeil nach oben).</small></div><span></span></div>
+  <div class="row"><span class="ri t-gray"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><div><b>2. „Zum Home-Bildschirm“</b><small>Etwas nach unten scrollen, antippen und dann „Hinzufügen“.</small></div><span></span></div>
+ </div>
+ <div class="grp" data-ospane="android" hidden>
+  <div class="row"><span class="ri t-gray"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></span><div><b>1. Menü öffnen</b><small>In Chrome oben rechts auf die drei Punkte tippen.</small></div><span></span></div>
+  <div class="row"><span class="ri t-grn"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 21h14"/></svg></span><div><b>2. „App installieren“</b><small>Oder „Zum Startbildschirm hinzufügen“.</small></div><button class="btn sm pri" type="button" id="instBtn" hidden>Jetzt installieren</button></div>
+ </div>
+</template>
+
+<template id="p-termine">
+ <h1>Termine der Stufe</h1>
+ <p class="lead">Diese Termine kommen automatisch in die App, Prüfungstermine nur bei deinen Abifächern.</p>
+ <div class="grp tl" id="termine"><div class="empty">Lade …</div></div>
+ <p class="note">GK-Prüfungen gelten nur für das 3. Abifach (schriftlich), beim mündlichen 4. Fach zeigt die App keinen schriftlichen Termin. Nachschreibetermine: 10. bis 24. Mai 2027.</p>
+</template>
+
+<template id="p-neu">
+ <h1>Was ist neu</h1>
+ <p class="lead">Alle Versionen der Schulzentrale.</p>
+ <div class="grp chg" id="log"></div>
+</template>
+
+<template id="p-wichtig">
+ <h1>Gut zu wissen</h1>
+ <p class="lead">Bevor du loslegst: Regeln, Kosten und was mit deinen Daten passiert.</p>
+ <div class="gh">Wichtig</div>
+ <div class="grp">
+  <details class="fq" open><summary><span class="ri t-red"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><b>Erst ab 18</b></summary><div class="fb"><p>Die Schulzentrale läuft in Claude, und Claude darf laut den <a href="https://www.anthropic.com/legal/consumer-terms" target="_blank" rel="noopener">Nutzungsbedingungen von Anthropic</a> nur nutzen, wer mindestens 18 ist. Wer jünger ist, riskiert, dass Claude das Konto sperrt. Bitte erst einrichten, wenn du 18 bist.</p></div></details>
+  <details class="fq"><summary><span class="ri t-gray"><svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c3 2 7 2 10 0v-4"/></svg></span><b>Kein Angebot der Schule</b></summary><div class="fb"><p>Die App ist ein privates Projekt von Vincent und kein offizielles Angebot des Theodor-Heuss-Gymnasiums. Die Schule ist nicht verantwortlich, und die App kann Fehler haben: Verlass dich bei Terminen, Vertretungen und Abgaben im Zweifel auf Untis, Teams und deine Lehrer.</p></div></details>
+  <details class="fq"><summary><span class="ri t-blue"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>Deine Zugänge</b></summary><div class="fb"><p>Die App meldet sich mit deinen eigenen Daten bei Untis, EduDocs und Teams an und liest nur, was du selbst auch sehen kannst. Passwörter speichert sie nur auf deinem Gerät (Mac: Schlüsselbund, Windows: geschützter Windows-Speicher), nie in Claude und nie bei Vincent. Ob die Schule das in ihrer IT-Nutzungsordnung erlaubt, prüfst du am besten selbst.</p></div></details>
+  <details class="fq"><summary><span class="ri t-pur"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg></span><b>KI fair nutzen</b></summary><div class="fb"><p>Lernzettel sortieren, Lernpläne machen, mündliche Prüfung üben: dafür ist die App gedacht. Was Claude schreibt, darfst du in Klausuren, Facharbeiten und bewerteten Abgaben nicht als eigene Leistung abgeben, das wäre eine Täuschung.</p></div></details>
+ </div>
+ <div class="gh">Claude und Kosten</div>
+ <div class="grp">
+  <details class="fq"><summary><span class="ri t-app"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><b>Warum Claude?</b></summary><div class="fb"><p>Die Schulzentrale ist keine App aus dem App Store, sie läuft in Claude. Claude speichert deine Aufgaben und Fächer, verbindet sich mit Untis, Dalton und Moodle und ist der Assistent in der App, der Aufgaben findet und in deine Daltonstunden einplant.</p></div></details>
+  <details class="fq"><summary><span class="ri t-yel"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></span><b>Warum Claude Pro?</b></summary><div class="fb"><p>Mit Pro speichert Claude deine Daten in einer Datenbank. Nur so kommen sie vom Computer aufs Handy, und nur so gehen Google Kalender und Google Docs in der App. Die Claude-Anfragen der App zählen dabei auf dein eigenes Konto, nicht auf Vincents.</p></div></details>
+  <details class="fq"><summary><span class="ri t-gray"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg></span><b>Nur kostenloses Konto?</b></summary><div class="fb"><p>Die App läuft trotzdem, als Sparversion: Sie speichert dann nur auf dem einen Gerät. Untis, Dalton und Teams gehen am Computer weiter, aber es gibt keinen Abgleich mit dem Handy und keinen Google Kalender. Der Claude-Assistent hat mit dem kostenlosen Konto nur ein kleines Limit.</p></div></details>
+ </div>
+ <div class="gh" id="datenschutz">Datenschutz</div>
+ <div class="grp">
+  <details class="fq"><summary><span class="ri t-grn"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/></svg></span><b>Was bei dir bleibt</b></summary><div class="fb"><p>Stundenplan, Aufgaben, Fächer, Notizen und Lernzettel liegen in deinem eigenen Claude-Konto bzw. auf deinem Gerät. Vincent kann sie nicht sehen.</p></div></details>
+  <details class="fq"><summary><span class="ri t-app"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><b>Was an Claude geht</b></summary><div class="fb"><p>Wenn die App Claude nutzt, etwa um Aufgaben zu finden, Lernzettel einzusortieren oder Handschrift abzutippen, gehen diese Inhalte an Anthropic, den Anbieter von Claude. Es gelten die <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Datenschutzbestimmungen von Anthropic</a> und deine Einstellungen in Claude.</p></div></details>
+  <details class="fq"><summary><span class="ri t-yel"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg></span><b>Was bei Vincent ankommt</b></summary><div class="fb"><p>Nur, was du selbst schickst: Fehlerberichte und den <a href="fragebogen.html">Fragebogen</a>, beides per E-Mail und freiwillig.</p></div></details>
+  <details class="fq"><summary><span class="ri t-dark"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><b>Diese Website</b></summary><div class="fb"><p>Liegt bei GitHub Pages. Besuche und Downloads zählt <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter</a> anonym, ohne Cookies und ohne Namen. Vincent sieht nur Zahlen, zum Beispiel wie oft die Seite aufgerufen wurde, nicht wer sie aufgerufen hat.</p></div></details>
+ </div>
+ <p class="note">Fragen oder Daten löschen lassen: <a href="mailto:Vincent.paule@icloud.com">Vincent.paule@icloud.com</a> · Gebaut von Vincent für die Q2. Bitte den Link nur in der Stufe teilen.</p>
+</template>
+
+<template id="p-feedback">
+ <h1>Feedback</h1>
+ <p class="lead">Du testest die App? Sag in 3 Minuten, was gut läuft und was nicht.</p>
+ <div class="grp">
+  <div class="row"><span class="ri t-yel"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Fragebogen für Tester</b><small>Ein paar Klicks, optional mit Kommentar.</small></div><a class="btn sm pri" href="fragebogen.html">Öffnen</a></div>
+  <div class="row"><span class="ri t-red"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span><div><b>Etwas klappt nicht?</b><small>In der App unter „Einrichtung &amp; Hilfe“ → „Problem melden“. Die wichtigen Infos gehen automatisch mit, ohne Passwörter.</small></div><span></span></div>
+ </div>
+</template>
+
 <script>
-fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;
- document.getElementById('vNum').textContent=j.version;document.getElementById('vDate').textContent=j.dateLabel||j.date;
- const f=j.file||'Schulzentrale-Mitschueler.html';const b=document.getElementById('dlBtn');b.href=f+'?v='+j.build;b.setAttribute('download',f)}).catch(()=>{});
-fetch('termine.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const el=document.getElementById('termine');el.textContent='';
- const td=new Date().toISOString().slice(0,10);const all=((j&&j.termine)||[]).filter(x=>x.d>=td);
- if(!all.length){el.textContent='Gerade keine Termine eingetragen.';return}
- const fmtD=d=>new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long'});
- const row=(title,date,sub)=>{const it=document.createElement('div');it.className='item';const h=document.createElement('div');h.className='h';const b=document.createElement('b');b.textContent=title;const d=document.createElement('span');d.className='d';d.textContent=date;h.append(b,d);it.append(h);if(sub){const p=document.createElement('div');p.className='sub';p.textContent=sub;it.append(p)}el.append(it)};
- const name=t=>t.replace(/^Abiturprüfung /,'').replace(/ (LK|GK).*$/,'');
- const by={};all.forEach(x=>{const k=x.fach?x.d+'|exam':x.d+'|'+x.t;(by[k]=by[k]||[]).push(x)});
- Object.keys(by).sort().forEach(k=>{const L=by[k];const d=L[0].d;
-  if(!L[0].fach){row(L[0].t,fmtD(d));return}
-  const lk=[...new Set(L.filter(x=>x.kurs==='LK').map(x=>name(x.t)))],gk=[...new Set(L.filter(x=>x.kurs==='GK').map(x=>name(x.t)))];
-  const both=lk.filter(n=>gk.includes(n)),onlyLK=lk.filter(n=>!gk.includes(n)),onlyGK=gk.filter(n=>!lk.includes(n));
-  const parts=[];if(both.length)parts.push(both.join(', ')+' (LK und GK)');if(onlyLK.length)parts.push(onlyLK.join(', ')+' (LK)');if(onlyGK.length)parts.push(onlyGK.join(', ')+' (GK)');
-  row('Abiturprüfung: '+parts.join(' · '),fmtD(d))})}).catch(()=>{});
+/* ---------- Daten ---------- */
+var NOTES=[{"build": 10, "version": "1.9", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Läuft jetzt auch mit kostenlosem Claude-Konto – dann speichert die App nur auf diesem Gerät (ohne Abgleich mit dem Handy und ohne Google)"]}, {"build": 9, "version": "1.8", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil & Fächer“ das Fach als „4. Fach“ wählen", "Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch"]}, {"build": 8, "version": "1.7", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht", "Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche", "Neu: Modus pro Gerät umschaltbar unter „Einrichtung & Hilfe“: Automatisch, Einfach oder Voll"]}, {"build": 7, "version": "1.6", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“", "Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen", "Verbessert: Passwortfelder so breit wie die übrigen Felder", "Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung & Hilfe → Teams → Anleitung)"]}, {"build": 6, "version": "1.5", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu", "Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)", "Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad", "Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht", "Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“"]}, {"build": 5, "version": "1.4", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)", "Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert", "Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK", "Behoben: Spanisch-Lernzettel werden wieder angezeigt"]}, {"build": 4, "version": "1.3", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)", "Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“", "Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton"]}, {"build": 3, "version": "1.2", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung & Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung", "Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)", "Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine", "Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender", "Behoben: Links öffnen unter Windows wieder"]}, {"build": 2, "version": "1.1", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt", "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten", "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)", "Neu: Nach jedem Update zeigt die App, was neu ist", "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern", "Neu: Dunkles Design, passend zur Systemeinstellung", "Neu: Erste Windows-Version (Testphase)"]}, {"build": 1, "version": "1.0", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Erste Version auf der Download-Seite", "Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt"]}];
+var FEATS=[
+ ['t-blue','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>','Heute','Stundenplan aus Untis, Vertretungen und welche Daltonstunde sich lohnt'],
+ ['t-grn','<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>','Aufgaben','Dalton, EVA, Hausaufgaben und Klausuren, auch per Foto'],
+ ['t-yel','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/>','Dalton','Alle aktuellen Daltonpläne, Aufgaben pro Lernwoche, Raumtipps'],
+ ['t-pur','<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>','Kurse','Teams-Nachrichten, EVA-Aufgaben, Moodle und Talk'],
+ ['t-red','<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>','Lernen','Lernzettel aus Google Docs, Goodnotes, OneDrive und Fotos, nach Fach sortiert'],
+ ['t-app','<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c3 2 7 2 10 0v-4"/>','Abitur','Themen-Checkliste, Lernplan, Altklausuren und Trainer für die Mündliche'],
+ ['t-dark','<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>','Claude in der App','Findet Aufgaben, plant sie in deine Daltonstunden und fasst Dalton zusammen']];
+var PROMPT_A='Veröffentliche diese Datei als mein Artifact „Schulzentrale“ mit denselben Funktionen (Datenbank, Desktop-App, Downloads, Diktat, Google Drive und Kalender).';
+var I={dl:'<path d="M12 4v12M6 11l6 6 6-6M5 21h14"/>',claude:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',plus:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',app:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>',star:'<path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',check:'<path d="M5 12l5 5 9-10"/>'};
+var DL='<a class="btn pri" data-dl href="Schulzentrale-Mitschueler.html" download="Schulzentrale-Mitschueler.html"><svg viewBox="0 0 24 24">'+I.dl+'</svg>Schulzentrale herunterladen</a>';
+var CP=function(id){return'<div class="copy"><code id="'+id+'">'+PROMPT_A+'</code><button type="button" data-copy="'+id+'">Kopieren</button></div>'};
+var STEPS={
+ pc:[
+  {c:'t-app',i:I.claude,t:'Claude-App installieren',b:'<p>Lade die Claude-App für Mac oder Windows und melde dich an. Am besten mit Claude Pro, dann ist alles auch auf dem Handy da. Mit dem kostenlosen Konto läuft eine Sparversion.</p><div class="acts"><a class="btn pri" href="https://claude.ai/download" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">'+I.dl+'</svg>Claude laden</a><a class="btn" href="#wichtig" data-go="wichtig">Warum Claude?</a></div>'},
+  {c:'t-blue',i:I.dl,t:'Schulzentrale herunterladen',b:'<p>Die Datei landet in deinem Download-Ordner.</p><div class="acts">'+DL+'</div><p class="m" style="margin-top:12px">Version <b data-vnum>2.0</b> · <span data-vdate></span></p>'},
+  {c:'t-pur',i:I.plus,t:'In Claude anlegen',b:'<p>Öffne in der Claude-App einen neuen Chat, zieh die Datei hinein und schreib diesen Satz dazu:</p>'+CP('cpA')+'<p class="m">Claude legt daraus deine eigene Schulzentrale an. Das dauert etwa eine Minute.</p>'},
+  {c:'t-dark',i:I.app,t:'Als App installieren',b:'<p>Öffne im Menü der Schulzentrale „Als App installieren“ und starte sie. Fragt sie nach vollem Zugriff: Erlauben. Nur so kann sie sich selbst bei Untis, Dalton und Moodle anmelden.</p><p class="m">Die App liegt danach im Dock bzw. im Startmenü, wie jede andere App.</p>'},
+  {c:'t-grn',i:I.star,t:'Den Rest erklärt die App',b:'<p>Beim ersten Start fragt die App nach deinen Fächern und Lehrkräften. Danach verbindest du EduDocs und Untis, Teams geht auch später. Unter „Einrichtung &amp; Hilfe“ siehst du jederzeit mit Häkchen, was schon läuft.</p><div class="grp" style="margin:4px 0 0"><div class="row" style="grid-template-columns:auto 1fr"><span class="ri t-blue"><svg viewBox="0 0 24 24">'+I.phone+'</svg></span><div><b>Danach aufs Handy und iPad</b><small>Claude-App installieren, mit demselben Konto anmelden und im Chat auf die Schulzentrale tippen. Alles ist dasselbe wie am Rechner.</small></div></div></div>'}],
+ handy:[
+  {c:'t-app',i:I.claude,t:'Claude-App installieren',b:'<p>Lade die Claude-App aus dem App Store oder von Google Play und melde dich an. Am besten mit Claude Pro, mit dem kostenlosen Konto läuft eine Sparversion.</p><div class="acts"><a class="btn pri" href="https://claude.ai/download" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">'+I.dl+'</svg>Claude laden</a></div>'},
+  {c:'t-blue',i:I.dl,t:'Schulzentrale herunterladen',b:'<p>Die Datei landet in der App „Dateien“ (iPhone und iPad) bzw. unter „Downloads“ (Android).</p><div class="acts">'+DL+'</div>'},
+  {c:'t-pur',i:I.plus,t:'In Claude anlegen',b:'<p>Öffne in der Claude-App einen neuen Chat, häng die Datei über das Plus an und schreib diesen Satz dazu:</p>'+CP('cpH')},
+  {c:'t-grn',i:I.star,t:'Den Rest erklärt die App',b:'<p>Tipp auf die Schulzentrale. Die App fragt nach deinen Fächern, danach trägst du unter Stundenplan → „Selbst eintragen“ einmal deine festen Stunden ein. Ohne Computer läuft die App im Einfach-Modus.</p><div class="two"><div><h4>Geht</h4><ul><li>Stundenplan (selbst eingetragen)</li><li>Aufgaben und To-dos</li><li>Abi-Checkliste und Lernplan</li><li>Termine der Stufe</li><li>Lernzettel und Daltonpläne per Foto</li><li>Claude-Assistent</li></ul></div><div class="no"><h4>Nur mit Computer</h4><ul><li>Vertretungen aus Untis</li><li>Dalton-Prognose und Raumtipps</li><li>Teams, Talk und Moodle</li><li>Schulordner (OneDrive)</li></ul></div></div>'}]};
+var PAGES=[
+ {id:'start',t:'Übersicht',g:'Schulzentrale',c:'t-app',i:'<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c3 2 7 2 10 0v-4"/>',k:'start download herunterladen version'},
+ {id:'funktionen',t:'Funktionen',g:'Schulzentrale',c:'t-blue',i:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',k:'funktionen heute dalton kurse abitur lernen aufgaben teams moodle untis'},
+ {id:'einrichten',t:'Einrichten',g:'Loslegen',c:'t-gray',i:'<path d="M4 6h16M4 12h16M4 18h10"/>',k:'einrichten installieren anleitung schritte handy ipad mac windows claude artifact'},
+ {id:'update',t:'Aktualisieren',g:'Loslegen',c:'t-grn',i:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',k:'update aktualisieren backup neue version'},
+ {id:'homescreen',t:'Home-Bildschirm',g:'Loslegen',c:'t-dark',i:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',k:'home bildschirm iphone android installieren'},
+ {id:'termine',t:'Termine der Stufe',g:'Infos',c:'t-red',i:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',k:'termine abitur prüfung abi stufe kalender'},
+ {id:'neu',t:'Was ist neu',g:'Infos',c:'t-pur',i:I.star,k:'neu version änderungen changelog'},
+ {id:'wichtig',t:'Gut zu wissen',g:'Infos',c:'t-yel',i:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',k:'wichtig datenschutz 18 alter kosten pro kostenlos regeln ki fair schule zugänge passwort'},
+ {id:'feedback',t:'Feedback',g:'Infos',c:'t-red',i:I.claude,k:'feedback fragebogen problem fehler melden'}];
+var ALIAS={handy:['einrichten','handy'],'ohne-rechner':['einrichten','handy'],brauchst:['einrichten'],datenschutz:['wichtig'],log:['neu'],was:['neu']};
+
+/* ---------- Fenster und Navigation ---------- */
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var win=$('#win'),content=$('#content'),cur=null,hist=[],hi=-1,path=(/iphone|ipad|android/i.test(navigator.userAgent)?'handy':'pc'),step=0,ver={v:'2.0',d:''};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function buildNav(f){f=(f||'').toLowerCase().trim();var g='',h='',t='';PAGES.forEach(function(p){if(f&&(p.t+' '+p.k).toLowerCase().indexOf(f)<0)return;
+ if(p.g!==g){g=p.g;h+='<h6>'+g+'</h6>'}var ic='<span class="ni '+p.c+'"><svg viewBox="0 0 24 24">'+p.i+'</svg></span>';
+ h+='<button type="button" data-go="'+p.id+'"'+(cur===p.id?' aria-current="page"':'')+'>'+ic+esc(p.t)+'</button>';
+ t+='<button type="button" data-go="'+p.id+'"'+(cur===p.id?' aria-current="page"':'')+'>'+esc(p.t)+'</button>'});
+ $('#nav').innerHTML=h||'<p class="empty" style="padding:8px">Nichts gefunden.</p>';$('#tabs').innerHTML=t;
+ var a=$('#tabs [aria-current]');if(a&&a.scrollIntoView)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(_){}}
+function openWin(){win.classList.remove('closed');win.setAttribute('aria-hidden','false');$('#dockApp').classList.add('on');if(matchMedia('(max-width:760px)').matches)document.body.style.overflow='hidden'}
+function closeWin(){win.classList.add('closed');win.setAttribute('aria-hidden','true');document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}
+function go(id,opt){opt=opt||{};if(ALIAS[id]){if(ALIAS[id][1])path=ALIAS[id][1];id=ALIAS[id][0]}
+ var p=PAGES.find(function(x){return x.id===id});if(!p)p=PAGES[0];id=p.id;
+ if(opt.path){path=opt.path}
+ if(cur!==id||opt.force){cur=id;var tp=$('#p-'+id);content.innerHTML='<div class="pane">'+tp.innerHTML+'</div>';content.scrollTop=0;$('#barTitle').textContent=p.t;fill(id)}
+ if(!opt.nohist){hist=hist.slice(0,hi+1);if(hist[hi]!==id){hist.push(id);hi=hist.length-1}}
+ $('#back').disabled=hi<=0;$('#fwd').disabled=hi>=hist.length-1;buildNav($('#q').value);openWin();
+ if(!opt.nohash)try{history.replaceState(null,'','#'+(id==='start'?'':id))}catch(_){}
+ try{window.goatcounter&&window.goatcounter.count&&opt.count&&window.goatcounter.count({path:'seite-'+id,title:p.t,event:true})}catch(_){}}
+
+/* ---------- Seiten füllen ---------- */
+function rowF(f,short){return'<div class="row" style="grid-template-columns:auto 1fr"><span class="ri '+f[0]+'"><svg viewBox="0 0 24 24">'+f[1]+'</svg></span><div><b>'+f[2]+'</b><small>'+f[3]+'</small></div></div>'}
+function fill(id){
+ if(id==='start'){$('#featsShort').innerHTML=FEATS.slice(0,4).map(function(f){return rowF(f)}).join('')+'<div class="row" style="grid-template-columns:1fr auto"><small style="margin:0">und Lernen, Abitur-Trainer und Claude als Assistent</small><button class="btn sm" type="button" data-go="funktionen">Alle Funktionen</button></div>';
+  var n=NOTES[0];$('#newShort').innerHTML=n?('<b>Version '+esc(n.version)+'</b><small>'+n.notes.map(esc).join('<br>')+'</small>'):''}
+ if(id==='funktionen')$('#featsLong').innerHTML=FEATS.map(function(f){return rowF(f)}).join('');
+ if(id==='einrichten')renderStep();
+ if(id==='termine')loadTermine();
+ if(id==='neu')$('#log').innerHTML=NOTES.map(function(n,i){return'<details class="fq"'+(i<2?' open':'')+'><summary><span class="ri '+(i?'t-gray':'t-pur')+'"><svg viewBox="0 0 24 24">'+I.star+'</svg></span><div><b>Version '+esc(n.version)+(i?'':' <span class="pill">AKTUELL</span>')+'</b><small>'+esc(n.dateLabel||n.date)+'</small></div></summary><div class="fb"><ul style="margin:0;padding-left:18px">'+n.notes.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul></div></details>'}).join('')||'<div class="empty">Noch keine Einträge.</div>';
+ if(id==='homescreen'){var os=/android/i.test(navigator.userAgent)?'android':'ios';pickOS(os);if(instEv)$('#instBtn').hidden=false}
+ applyVer()}
+function renderStep(){var L=STEPS[path],n=L.length;if(step>=n)step=n-1;if(step<0)step=0;var s=L[step];
+ $$('.seg [data-path]',content).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.path===path))});
+ $('#stepNo').textContent='Schritt '+(step+1)+' von '+n;$('#stepBar').style.width=((step+1)/n*100)+'%';
+ $('#step').innerHTML='<span class="sn '+s.c+'"><svg viewBox="0 0 24 24">'+s.i+'</svg></span><h3>'+s.t+'</h3><div class="grow">'+s.b+'</div>'+
+  '<div class="nav2"><button class="btn" type="button" data-step="-1"'+(step?'':' style="visibility:hidden"')+'>Zurück</button><span class="dots">'+L.map(function(_,i){return'<i data-dot="'+i+'" class="'+(i===step?'on':'')+'" title="Schritt '+(i+1)+'"></i>'}).join('')+'</span>'+
+  (step<n-1?'<button class="btn pri" type="button" data-step="1">Weiter</button>':'<button class="btn pri" type="button" data-go="start"><svg viewBox="0 0 24 24">'+I.check+'</svg>Fertig</button>')+'</div>';applyVer()}
+function applyVer(){$$('[data-vnum]').forEach(function(e){e.textContent=ver.v});$$('[data-vdate]').forEach(function(e){e.textContent=ver.d});$('#sideVer').textContent='Version '+ver.v+(ver.d?' · '+ver.d:'');
+ $$('[data-dl]').forEach(function(a){a.href=ver.file+'?v='+ver.b;a.setAttribute('download',ver.file)})}
+function pickOS(os){$$('[data-os]',content).forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.os===os))});$$('[data-ospane]',content).forEach(function(p){p.hidden=p.dataset.ospane!==os})}
+
+var termineCache=null;
+function loadTermine(){var el=$('#termine');if(!el)return;var draw=function(j){el=$('#termine');if(!el)return;
+ var td=new Date().toISOString().slice(0,10);var all=((j&&j.termine)||[]).filter(function(x){return x.d>=td});
+ if(!all.length){el.innerHTML='<div class="empty">Gerade keine Termine eingetragen.</div>';return}
+ var name=function(t){return t.replace(/^Abiturprüfung /,'').replace(/ (LK|GK).*$/,'')};var by={};
+ all.forEach(function(x){var k=x.fach?x.d+'|exam':x.d+'|'+x.t;(by[k]=by[k]||[]).push(x)});
+ el.innerHTML=Object.keys(by).sort().map(function(k){var L=by[k],d=new Date(L[0].d+'T12:00'),title,sub='';
+  if(!L[0].fach){title=L[0].t}else{var uniq=function(a){return a.filter(function(v,i){return a.indexOf(v)===i})};
+   var lk=uniq(L.filter(function(x){return x.kurs==='LK'}).map(function(x){return name(x.t)})),gk=uniq(L.filter(function(x){return x.kurs==='GK'}).map(function(x){return name(x.t)}));
+   var both=lk.filter(function(n){return gk.indexOf(n)>=0}),oL=lk.filter(function(n){return gk.indexOf(n)<0}),oG=gk.filter(function(n){return lk.indexOf(n)<0});
+   var parts=[];if(both.length)parts.push(both.join(', ')+' (LK und GK)');if(oL.length)parts.push(oL.join(', ')+' (LK)');if(oG.length)parts.push(oG.join(', ')+' (GK)');title='Abiturprüfung';sub=parts.join(' · ')}
+  return'<div class="row"><span class="dt"><small>'+d.toLocaleDateString('de-DE',{month:'short'}).replace('.','')+'</small><b>'+d.getDate()+'</b></span><div><b>'+esc(title)+'</b><small>'+esc(d.toLocaleDateString('de-DE',{weekday:'long'}))+(sub?' · '+esc(sub):'')+'</small></div></div>'}).join('')};
+ if(termineCache)return draw(termineCache);
+ fetch('termine.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){termineCache=j;draw(j)}).catch(function(){el.innerHTML='<div class="empty">Termine konnten nicht geladen werden.</div>'})}
+
+/* ---------- Klicks ---------- */
+document.addEventListener('click',function(e){var t=e.target;
+ var m=t.closest('[data-menu]');if(m){toggleMenu(m);return}
+ if(!t.closest('#menu'))closeMenu();
+ var g=t.closest('[data-go]');if(g){e.preventDefault();var pth=g.dataset.path;if(g.dataset.go==='einrichten'&&!pth&&cur!=='einrichten')step=0;go(g.dataset.go,{path:pth,count:true});if(pth&&cur==='einrichten'){step=0;renderStep()}return}
+ var ps=t.closest('.seg [data-path]');if(ps){path=ps.dataset.path;step=0;renderStep();return}
+ var os=t.closest('[data-os]');if(os){pickOS(os.dataset.os);return}
+ var st=t.closest('[data-step]');if(st){step+=+st.dataset.step;renderStep();$('#step').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ var dt=t.closest('[data-dot]');if(dt){step=+dt.dataset.dot;renderStep();return}
+ if(t.closest('[data-close]')){closeWin();return}
+ if(t.closest('#zoomBtn')){win.style.width=win.style.width?'':'calc(100vw - 40px)';win.style.height=win.style.height?'':'calc(100vh - 60px)';return}
+ if(t.closest('#notifX')){$('#notif').hidden=true;try{localStorage.setItem('szs_notif',ver.b)}catch(_){}return}
+ var c=t.closest('[data-copy]');if(c){copy(c);return}
+ var mb=t.closest('[data-mact]');if(mb){closeMenu();var a=mb.dataset.mact;if(a==='dl'){var l=$('.icons [data-dl]')||$('[data-dl]');l.click()}else if(a==='close')closeWin();else go(a,{count:true})}});
+$('#back').onclick=function(){if(hi>0){hi--;go(hist[hi],{nohist:true})}};
+$('#fwd').onclick=function(){if(hi<hist.length-1){hi++;go(hist[hi],{nohist:true})}};
+$('#q').addEventListener('input',function(){buildNav(this.value)});
+$('#q').addEventListener('keydown',function(e){if(e.key==='Enter'){var b=$('#nav [data-go]');if(b)b.click()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu()}
+ if(cur==='einrichten'&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName)){var n=STEPS[path].length;if(e.key==='ArrowRight'&&step<n-1){step++;renderStep()}if(e.key==='ArrowLeft'&&step>0){step--;renderStep()}}});
+function copy(b){var el=document.getElementById(b.dataset.copy);var tx=el.textContent;var done=function(){var o=b.textContent;b.textContent='Kopiert ✓';setTimeout(function(){b.textContent=o},1500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(tx).then(done,function(){sel(el);done()});else{sel(el);done()}}
+function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(_){}}
+
+/* Menüs der Menüleiste */
+var MENUS={app:[['start','Über die Schulzentrale'],['neu','Was ist neu'],0,['dl','Herunterladen','⌘D'],0,['close','Fenster schließen','⌘W']],
+ ablage:[['dl','Schulzentrale herunterladen'],['update','Aktualisieren'],0,['homescreen','Zum Home-Bildschirm']],
+ einrichten:[['einrichten','Einrichtung starten'],['funktionen','Funktionen'],['termine','Termine der Stufe']],
+ hilfe:[['wichtig','Gut zu wissen'],['wichtig','Datenschutz'],['feedback','Feedback und Problem melden']]};
+var menuFor=null;
+function toggleMenu(b){if(menuFor===b){closeMenu();return}closeMenu();menuFor=b;b.setAttribute('aria-expanded','true');var m=$('#menu');
+ m.innerHTML=MENUS[b.dataset.menu].map(function(x){return x?'<button type="button" role="menuitem" data-mact="'+x[0]+'"><span>'+x[1]+'</span><span class="k">'+(x[2]||'')+'</span></button>':'<hr>'}).join('');
+ var r=b.getBoundingClientRect();m.style.left=Math.max(6,r.left)+'px';m.hidden=false}
+function closeMenu(){if(menuFor)menuFor.setAttribute('aria-expanded','false');menuFor=null;$('#menu').hidden=true}
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='w'&&!win.classList.contains('closed')){e.preventDefault();closeWin()}});
+
+/* Uhr */
+function tick(){var n=new Date();$('#clock').textContent=n.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').replace(',','')+'  '+n.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}
+tick();setInterval(tick,15000);
+
+/* Version */
+ver={v:(NOTES[0]&&NOTES[0].version)||'2.0',d:(NOTES[0]&&NOTES[0].dateLabel)||'',b:(NOTES[0]&&NOTES[0].build)||0,file:'Schulzentrale-Mitschueler.html'};
+function setNotif(){var n=NOTES[0],seen='';try{seen=localStorage.getItem('szs_notif')||''}catch(_){}
+ if(String(seen)===String(ver.b)){$('#notif').hidden=true;return}
+ $('#nTitle').textContent='Version '+ver.v+' ist da';$('#nText').textContent=(n&&n.notes&&n.notes[0])||'Die Schul-App für die Q2.'}
+setNotif();applyVer();
+setTimeout(function(){if(!matchMedia('(max-width:760px)').matches&&!win.classList.contains('closed')){var n=$('#notif');n.style.transition='opacity .4s,transform .4s';n.style.opacity='0';n.style.transform='translateX(30px)';setTimeout(function(){n.hidden=true;n.style.opacity='';n.style.transform=''},400)}},14000);
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;ver={v:j.version,d:j.dateLabel||j.date,b:j.build,file:j.file||ver.file};
+ if(NOTES[0]&&+j.build>+NOTES[0].build&&j.notes)NOTES.unshift({build:j.build,version:j.version,dateLabel:j.dateLabel,notes:j.notes});setNotif();applyVer();if(cur==='start'||cur==='neu')fill(cur)}).catch(function(){});
+
+/* Start: Fenster offen auf großen Bildschirmen, auf dem Handy der Home-Bildschirm */
+(function(){var h=(location.hash||'').slice(1);var big=!matchMedia('(max-width:760px)').matches;
+ if(h)go(h,{});else if(big)go('start',{});else{buildNav('');closeWin()}})();
+addEventListener('hashchange',function(){var h=(location.hash||'').slice(1);if(h&&h!==cur)go(h,{nohash:true})});
 </script>
 <script data-goatcounter="https://vincentpaul1.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 /* Downloads als eigenes Ereignis zählen (ohne persönliche Daten, ohne Cookies) */
-document.getElementById('dlBtn').addEventListener('click',()=>{const v=(document.getElementById('vNum')||{}).textContent||'';
- try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'download-'+v.trim(),title:'Download Version '+v.trim(),event:true})}catch(_){}});
-</script>
-<script>
-if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
-(function(){const tabs=[...document.querySelectorAll('.tab')],panes=[...document.querySelectorAll('.pane')];
- const pick=os=>{tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.os===os));panes.forEach(p=>p.hidden=p.dataset.pane!==os)};
- tabs.forEach(t=>t.addEventListener('click',()=>pick(t.dataset.os)));
- if(/android/i.test(navigator.userAgent))pick('android');
- let ev=null;const b=document.getElementById('instBtn');
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
- b.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;b.hidden=true});
- const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- if(standalone){const h=document.getElementById('homescreen');if(h)h.hidden=true}
-})();
-</script>
-<script>
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;
- try{await navigator.clipboard.writeText(t)}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')}catch(_){}}
- const o=b.textContent;b.textContent='Kopiert';setTimeout(()=>b.textContent=o,1500)});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-dl]');if(!a)return;var v=String(ver.v||'').trim();
+ try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'download-'+v,title:'Download Version '+v,event:true})}catch(_){}});
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+var instEv=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;var b=$('#instBtn');if(b)b.hidden=false});
+document.addEventListener('click',async function(e){if(!e.target.closest('#instBtn')||!instEv)return;instEv.prompt();try{await instEv.userChoice}catch(_){}instEv=null;e.target.closest('#instBtn').hidden=true});
 </script>
 </body>
 </html>

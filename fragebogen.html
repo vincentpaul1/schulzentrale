@@ -4,51 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Schulzentrale – Fragebogen für Tester</title>
+<meta name="theme-color" content="#0b0b14">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--ink:#16191d;--mute:#6b7280;--line:#e6e8ec;--blue:#2457c5;--blue-soft:#eef3fc;--ok:#1f7a4d;--ok-soft:#ecf6f0;--warn:#b42318}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#fff 0,#f1f5fd 320px,var(--bg) 320px);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:720px;margin:0 auto;padding:44px 20px 64px}
-a{color:var(--blue)}
-.back{font-size:14px;text-decoration:none}
-h1{font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.02em;margin:14px 0 0}
-.lead{color:var(--mute);margin:10px 0 26px;max-width:560px}
-.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
-.q h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline}
-.q h2 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:13px;display:grid;place-items:center;transform:translateY(-1px)}
-.q .hint{font-size:14px;color:var(--mute);margin:0 0 12px 36px}
+:root{--ink:#f5f5f7;--mute:#a1a1a6;--soft:#6e6e73;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--card:#2a2a2d;--card2:#3a3a3e;--blue:#0a84ff;--blue2:#3b9bff;--ok:#30d158;--warn:#ff6b5e;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;background:#0b0b14}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(1100px 700px at 14% 10%,rgba(88,70,214,.5),transparent 62%),
+ radial-gradient(900px 700px at 85% 90%,rgba(176,52,154,.35),transparent 60%),
+ radial-gradient(800px 600px at 90% 5%,rgba(30,90,190,.32),transparent 60%)}
+a{color:var(--blue2);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;height:calc(30px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:rgba(20,20,28,.45);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);font-size:13px;font-weight:600}
+.top img{width:16px;height:16px;border-radius:4px}
+.wrap{max-width:760px;margin:28px auto 48px;background:#1e1e21;border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 18px;background:rgba(44,44,48,.9);border-bottom:1px solid rgba(0,0,0,.4)}
+.lights{display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:50%;display:block}.lights .c{background:#ff5f57}.lights .m{background:#febc2e}.lights .z{background:#28c840}
+.back{font-size:13px;font-weight:500;margin-left:auto}
+.inner{padding:26px 28px 30px}
+h1{font-size:clamp(26px,5vw,32px);line-height:1.15;letter-spacing:-.02em;margin:0}
+.lead{color:var(--mute);margin:8px 0 22px;max-width:580px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.q h2{font-size:16px;margin:0 0 4px;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline}
+.q h2 .n{flex:none;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px;display:grid;place-items:center;transform:translateY(-1px)}
+.q .hint{font-size:13.5px;color:var(--mute);margin:0 0 12px 36px}
 .body{margin-left:36px}
-@media(max-width:520px){.q .hint,.body{margin-left:0}}
-.sub{font-size:14px;font-weight:600;margin:12px 0 6px}
+.sub{font-size:13px;font-weight:600;color:#d1d1d6;margin:14px 0 6px}
 .sub:first-child{margin-top:0}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:15px;background:#fff;user-select:none}
+.opts label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:14px;background:rgba(255,255,255,.05);user-select:none;min-height:40px}
 .opts input{accent-color:var(--blue);margin:0}
-.opts label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
-.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.opts label:has(input:checked){border-color:var(--blue);background:rgba(10,132,255,.2)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:rgba(255,255,255,.07);border-radius:10px;padding:3px}
 .scale.s6{grid-template-columns:repeat(6,1fr)}
-.scale label{display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 0;cursor:pointer;font-weight:600;background:#fff}
+.scale label{display:grid;place-items:center;border-radius:8px;padding:9px 0;cursor:pointer;font-weight:600;color:var(--mute);min-height:40px}
+.scale label:hover{color:var(--ink)}
 .scale input{position:absolute;opacity:0;pointer-events:none}
-.scale label:has(input:checked){border-color:var(--blue);background:var(--blue);color:#fff}
-.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
-textarea,input[type=text]{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.scale label:has(input:checked){background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(10,132,255,.4)}
+.scale label:has(input:focus-visible){outline:2px solid var(--blue2);outline-offset:1px}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin-top:5px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#18181b;color:var(--ink)}
 textarea{min-height:84px;resize:vertical}
-textarea:focus,input[type=text]:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+textarea::placeholder,input::placeholder{color:var(--soft)}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,132,255,.3)}
 .hide{display:none}
-.send{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{border:0;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:13px 22px;border-radius:12px;cursor:pointer;box-shadow:0 6px 20px rgba(36,87,197,.25)}
-.btn:hover{background:#1d4aa8}
-.btn2{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;cursor:pointer}
+.send{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:11px 22px;border-radius:99px;cursor:pointer;box-shadow:0 6px 18px rgba(10,132,255,.35)}
+.btn:hover{background:#2a93ff}
+.btn2{border:0;background:rgba(255,255,255,.1);color:var(--ink);font:inherit;font-weight:600;padding:11px 20px;border-radius:99px;cursor:pointer}
+.btn2:hover{background:rgba(255,255,255,.16)}
 .msg{font-size:14px;margin-top:12px}
 .msg.err{color:var(--warn)}
 .msg.ok{color:var(--ok)}
 .req{color:var(--warn);font-weight:600}
-footer{margin-top:40px;font-size:13px;color:var(--mute)}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+@media(max-width:600px){.wrap{margin:0;border-radius:0;border:0;box-shadow:none}.bar{display:none}.inner{padding:20px 16px calc(30px + env(safe-area-inset-bottom))}.q{padding:16px}.q .hint,.body{margin-left:0}.top .back{margin-left:auto}}
+@media(min-width:601px){.top .back{display:none}}
 </style>
 </head>
 <body>
+<div class="top"><img src="icons/icon.svg" alt=""><span>Schulzentrale</span><a class="back" href="./">‹ Zurück</a></div>
 <div class="wrap">
-<a class="back" href="./">← Zurück zur Schulzentrale</a>
+<div class="bar"><span class="lights"><i class="c"></i><i class="m"></i><i class="z"></i></span><a class="back" href="./">‹ Zurück zur Schulzentrale</a></div>
+<div class="inner">
 <h1>Fragebogen für Tester</h1>
 <p class="lead">Danke, dass du die Schulzentrale testest. Das Ausfüllen dauert etwa 3 Minuten. Am Ende öffnet sich eine fertige E-Mail an Vincent, die du nur noch abschicken musst. Fragen mit <span class="req">*</span> sind Pflicht.</p>
 
@@ -168,6 +187,7 @@ footer{margin-top:40px;font-size:13px;color:var(--mute)}
 </form>
 
 <footer>Die Antworten gehen nur an Vincent. Kopieren ist für den Fall gedacht, dass sich keine E-Mail öffnet: dann einfach per WhatsApp oder Teams an Vincent schicken.</footer>
+</div>
 </div>
 
 <script>
