@@ -1818,7 +1818,7 @@ function spClose(){if(spDone)return;spDone=true;clearInterval(spT);const el=$('#
 
 
 /* ========== Mitschüler-Erweiterungen: Version, Updates, Einrichtung, Backup, Problem melden, Stufen-Termine, Windows ========== */
-var SZ_BUILD=11,SZ_VER='2.0',SZ_UPD='https://vincentpaul1.github.io/schulzentrale/',SZ_MAIL='Vincent.paule@icloud.com',SZ_NOTES=[{"build": 11, "version": "2.0", "date": "2026-12-19", "dateLabel": "19. Dezember 2026", "notes": ["Neu: Komplett neues Design im Apple-Stil – mit schwebender Glas-Seitenleiste auf dem Mac, Glas-Leiste unten auf dem Handy, Fachfarben im Stundenplan und einem ruhigen dunklen Modus wie im Apple-Kalender", "Neu: Beim ersten Start führt ein Assistent Schritt für Schritt durch Fächer, Lehrkräfte, Abifächer und die Verbindung mit der Schule", "Neu: „Einrichtung & Hilfe“ ist aufgeräumt – oben siehst du, wie viel schon eingerichtet ist und was als Nächstes kommt", "Neu: Die Download-Seite ist neu gestaltet, mit einer Anleitung zum Durchklicken", "Neu: Altklausuren führen für jedes deiner Abifächer direkt zur richtigen Seite mit den Prüfungsaufgaben", "Behoben: Das Abhaken bearbeiteter Altklausuren wird jetzt zuverlässig gespeichert", "Aufgeräumt: „Foto → Aufgabe“ gibt es nur noch unter Aufgaben, „Kalender abgleichen“ nur noch unter Heute"]}, {"build": 10, "version": "1.9", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Läuft jetzt auch mit kostenlosem Claude-Konto – dann speichert die App nur auf diesem Gerät (ohne Abgleich mit dem Handy und ohne Google)"]}, {"build": 9, "version": "1.8", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil & Fächer“ das Fach als „4. Fach“ wählen", "Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch"]}, {"build": 8, "version": "1.7", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht", "Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche", "Neu: Modus pro Gerät umschaltbar unter „Einrichtung & Hilfe“: Automatisch, Einfach oder Voll"]}, {"build": 7, "version": "1.6", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“", "Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen", "Verbessert: Passwortfelder so breit wie die übrigen Felder", "Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung & Hilfe → Teams → Anleitung)"]}, {"build": 6, "version": "1.5", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu", "Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)", "Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad", "Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht", "Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“"]}, {"build": 5, "version": "1.4", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)", "Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert", "Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK", "Behoben: Spanisch-Lernzettel werden wieder angezeigt"]}, {"build": 4, "version": "1.3", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)", "Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“", "Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton"]}, {"build": 3, "version": "1.2", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung & Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung", "Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)", "Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine", "Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender", "Behoben: Links öffnen unter Windows wieder"]}, {"build": 2, "version": "1.1", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt", "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten", "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)", "Neu: Nach jedem Update zeigt die App, was neu ist", "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern", "Neu: Dunkles Design, passend zur Systemeinstellung", "Neu: Erste Windows-Version (Testphase)"]}, {"build": 1, "version": "1.0", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Erste Version auf der Download-Seite", "Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt"]}];
+var SZ_BUILD=12,SZ_VER='2.1',SZ_UPD='https://vincentpaul1.github.io/schulzentrale/',SZ_MAIL='Vincent.paule@icloud.com',SZ_NOTES=[{"build": 12, "version": "2.1", "date": "2026-12-19", "dateLabel": "19. Dezember 2026", "notes": ["Neu: Größeres Dock unten auf dem Handy mit Glas-Linse, die zum gewählten Bereich gleitet – zum Wechseln tippen oder über das Dock ziehen", "Neu: „Mehr“ öffnet ein Glasfeld mit Stundenplan, Kurse, Dateien und Abitur", "Neu: Mehr Liquid Glass in der ganzen App – Knöpfe, Umschalter, Eingabefelder und Fenster", "Behoben: Das Dock auf dem Handy reagiert jetzt zuverlässig und schneidet keine Knöpfe mehr ab"]}, {"build": 11, "version": "2.0", "date": "2026-12-19", "dateLabel": "19. Dezember 2026", "notes": ["Neu: Komplett neues Design im Apple-Stil – mit schwebender Glas-Seitenleiste auf dem Mac, Glas-Leiste unten auf dem Handy, Fachfarben im Stundenplan und einem ruhigen dunklen Modus wie im Apple-Kalender", "Neu: Beim ersten Start führt ein Assistent Schritt für Schritt durch Fächer, Lehrkräfte, Abifächer und die Verbindung mit der Schule", "Neu: „Einrichtung & Hilfe“ ist aufgeräumt – oben siehst du, wie viel schon eingerichtet ist und was als Nächstes kommt", "Neu: Die Download-Seite ist neu gestaltet, mit einer Anleitung zum Durchklicken", "Neu: Altklausuren führen für jedes deiner Abifächer direkt zur richtigen Seite mit den Prüfungsaufgaben", "Behoben: Das Abhaken bearbeiteter Altklausuren wird jetzt zuverlässig gespeichert", "Aufgeräumt: „Foto → Aufgabe“ gibt es nur noch unter Aufgaben, „Kalender abgleichen“ nur noch unter Heute"]}, {"build": 10, "version": "1.9", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Läuft jetzt auch mit kostenlosem Claude-Konto – dann speichert die App nur auf diesem Gerät (ohne Abgleich mit dem Handy und ohne Google)"]}, {"build": 9, "version": "1.8", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil & Fächer“ das Fach als „4. Fach“ wählen", "Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch"]}, {"build": 8, "version": "1.7", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht", "Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche", "Neu: Modus pro Gerät umschaltbar unter „Einrichtung & Hilfe“: Automatisch, Einfach oder Voll"]}, {"build": 7, "version": "1.6", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“", "Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen", "Verbessert: Passwortfelder so breit wie die übrigen Felder", "Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung & Hilfe → Teams → Anleitung)"]}, {"build": 6, "version": "1.5", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu", "Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)", "Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad", "Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht", "Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“"]}, {"build": 5, "version": "1.4", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)", "Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert", "Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK", "Behoben: Spanisch-Lernzettel werden wieder angezeigt"]}, {"build": 4, "version": "1.3", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)", "Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“", "Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton"]}, {"build": 3, "version": "1.2", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung & Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung", "Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)", "Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine", "Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender", "Behoben: Links öffnen unter Windows wieder"]}, {"build": 2, "version": "1.1", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt", "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten", "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)", "Neu: Nach jedem Update zeigt die App, was neu ist", "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern", "Neu: Dunkles Design, passend zur Systemeinstellung", "Neu: Erste Windows-Version (Testphase)"]}, {"build": 1, "version": "1.0", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Erste Version auf der Download-Seite", "Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt"]}];
 var IS_WIN=false,STUFE=[];
 try{STUFE=JSON.parse(localStorage.getItem('sz_stufe')||'[]')}catch(_){STUFE=[]}
 
@@ -2848,5 +2848,174 @@ if(window.__szDebug)Object.assign(window.__szDebug,{welcome:()=>szwOpen(),welcom
 
 }
 </script>
+
+<!-- ===== Liquid Glass: Dock (Handy/iPad), Glas-Material, Rand-Unschärfe ===== -->
+<style id="lgStyle">
+html:root{
+ --lg-tint:rgba(255,255,255,.42);
+ --lg-tint-strong:rgba(255,255,255,.6);
+ --lg-blur:blur(14px) saturate(200%) brightness(1.04);
+ --lg-rim:inset 0 0 0 .5px rgba(255,255,255,.75),inset 1.5px 1.5px 0 -1px rgba(255,255,255,.95),inset -1px -1px 0 -.5px rgba(255,255,255,.55),inset 0 -6px 14px -8px rgba(255,255,255,.5);
+ --lg-drop:0 10px 30px rgba(0,0,0,.13),0 2px 6px rgba(0,0,0,.06);
+ --lg-lens:rgba(118,118,128,.13);
+ --lg-edge:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.15) 38%,rgba(255,255,255,0) 55%,rgba(255,255,255,.55));
+}
+@media (prefers-color-scheme:dark){html:root{
+ --lg-tint:rgba(44,44,46,.5);
+ --lg-tint-strong:rgba(58,58,60,.62);
+ --lg-blur:blur(14px) saturate(180%) brightness(.92);
+ --lg-rim:inset 0 0 0 .5px rgba(255,255,255,.14),inset 1.5px 1.5px 0 -1px rgba(255,255,255,.35),inset -1px -1px 0 -.5px rgba(255,255,255,.12);
+ --lg-drop:0 10px 30px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.25);
+ --lg-lens:rgba(255,255,255,.12);
+ --lg-edge:linear-gradient(135deg,rgba(255,255,255,.45),rgba(255,255,255,.06) 38%,rgba(255,255,255,0) 55%,rgba(255,255,255,.22));
+}}
+/* Grundmaterial: Glas mit Lichtkante */
+.lg-glass{position:relative;background:var(--lg-tint);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-rim),var(--lg-drop);isolation:isolate}
+.lg-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--lg-edge);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
+
+/* ---------- Dock ---------- */
+#lgBar{display:none}
+@media (max-width:860px){
+ html body nav.side,html body #szClaudeFab,html body #szSheet,html body #moreBtn{display:none!important}
+ html body main{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}
+ #lgBar{display:flex;position:fixed;z-index:40;left:0;right:0;margin:0 auto;bottom:calc(10px + env(safe-area-inset-bottom));max-width:640px;padding:0 12px;gap:8px;align-items:center;pointer-events:none;transition:transform .45s cubic-bezier(.3,1.25,.5,1),opacity .25s}
+ #lgBar>*{pointer-events:auto}
+ body.lg-typing #lgBar{transform:translateY(140%);opacity:0}
+ #lgDock{flex:1;min-width:0;height:70px;border-radius:35px;display:flex;align-items:stretch;padding:4px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ #lgDock button{all:unset;position:relative;z-index:3;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:31px;color:var(--ink);font:600 10.5px/1.1 -apple-system,'SF Pro Text',system-ui,sans-serif;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+ #lgDock button span.l{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+ #lgDock button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+ #lgDock button.on{color:var(--accent)}
+ #lgDock button.on svg{stroke-width:2.1}
+ #lgDock button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+ #lgDock button .b{position:absolute;top:7px;left:calc(50% + 7px);min-width:17px;height:17px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/17px -apple-system,system-ui,sans-serif;text-align:center}
+ #lgDock button .b:empty{display:none}
+ /* Linse: gleitet zum aktiven Bereich, wird beim Ziehen zur Lupe */
+ #lgLens{position:absolute;z-index:1;top:4px;bottom:4px;left:0;width:60px;border-radius:31px;background:var(--lg-lens);transform:translateX(0);transition:transform .5s cubic-bezier(.3,1.3,.45,1),width .4s cubic-bezier(.3,1.3,.45,1),top .3s,bottom .3s,background .25s,box-shadow .25s;pointer-events:none}
+ #lgLens.hide{opacity:0}
+ #lgDock.press #lgLens,#lgDock.drag #lgLens{top:-9px;bottom:-9px;background:rgba(255,255,255,.18);backdrop-filter:blur(2px) saturate(220%) brightness(1.12) contrast(1.05);-webkit-backdrop-filter:blur(2px) saturate(220%) brightness(1.12) contrast(1.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 3px 3px 6px -3px rgba(255,255,255,1),inset -3px -3px 8px -3px rgba(255,255,255,.7),0 10px 26px rgba(0,0,0,.18);z-index:4}
+ #lgDock.drag #lgLens{transition:width .3s,top .25s,bottom .25s,background .25s}
+ #lgLens::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2.5px;opacity:0;transition:opacity .25s;background:conic-gradient(from 200deg,rgba(255,80,170,.75),rgba(255,210,80,.7),rgba(80,255,180,.65),rgba(70,160,255,.8),rgba(190,90,255,.7),rgba(255,80,170,.75));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:blur(1.5px)}
+ #lgDock.press #lgLens::after,#lgDock.drag #lgLens::after{opacity:.9}
+ #lgDock button.under svg{transform:scale(1.22)}
+ #lgDock button.under{color:var(--accent)}
+ /* Claude-Knopf */
+ #lgClaude{width:70px;height:70px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+ #lgClaude:active{transform:scale(1.12)}
+ #lgClaude svg{width:28px;height:28px}
+ #lgClaude.on{background:var(--lg-tint-strong)}
+ #lgClaude.on::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--lg-lens)}
+ /* Mehr-Blatt */
+ #lgSheet{position:fixed;z-index:41;left:14px;right:14px;max-width:612px;margin:0 auto;bottom:calc(94px + env(safe-area-inset-bottom));border-radius:30px;padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;transform-origin:85% 100%;transition:transform .4s cubic-bezier(.3,1.35,.5,1),opacity .2s}
+ #lgSheet[hidden]{display:grid!important;opacity:0;transform:scale(.6) translateY(30px);pointer-events:none;visibility:hidden;transition:transform .25s,opacity .18s,visibility 0s .25s}
+ #lgSheet a{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;border-radius:22px;color:var(--ink);font-weight:600;font-size:13px;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+ #lgSheet a:active{transform:scale(.94);background:var(--lg-lens)}
+ #lgSheet a.on{background:var(--lg-lens);color:var(--accent)}
+ #lgSheet a svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+ #lgSheet a .b{position:absolute;top:10px;right:calc(50% - 26px);min-width:17px;height:17px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/17px -apple-system,system-ui,sans-serif;text-align:center}
+ #lgSheet a .b:empty{display:none}
+ #lgScrim{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.08)}
+ #lgScrim[hidden]{display:none}
+ /* Unschärfe am oberen und unteren Rand, wie in iOS */
+ #lgTopEdge,#lgBotEdge{position:fixed;left:0;right:0;z-index:35;pointer-events:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+ #lgTopEdge{top:0;height:calc(env(safe-area-inset-top) + 26px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);background:linear-gradient(var(--bg),transparent)}
+ #lgBotEdge{bottom:0;height:calc(env(safe-area-inset-bottom) + 70px);-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
+}
+@media (prefers-color-scheme:dark) and (max-width:860px){
+ #lgDock.press #lgLens,#lgDock.drag #lgLens{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 3px 3px 6px -3px rgba(255,255,255,.6),0 10px 26px rgba(0,0,0,.4)}
+ #lgScrim{background:rgba(0,0,0,.25)}
+}
+
+/* ---------- Glas in der ganzen App (Steuerelemente, nicht Inhalte) ---------- */
+html body .btn{background:var(--lg-tint);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-rim),0 1px 3px rgba(0,0,0,.08);transition:transform .3s cubic-bezier(.3,1.5,.5,1),background .2s}
+html body .btn:hover{background:var(--lg-tint-strong)}
+html body .btn:active{transform:scale(.95)}
+html body .btn.pri{background:color-mix(in srgb,var(--accent) 88%,transparent);color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35),inset 1.5px 1.5px 0 -1px rgba(255,255,255,.7),inset 0 -6px 12px -6px rgba(0,0,0,.18),0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent)}
+html body .btn.pri:hover{background:var(--accent)}
+html body .seg{background:var(--lg-tint);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-rim),0 1px 3px rgba(0,0,0,.06);padding:3px}
+html body .seg button{transition:background .3s,box-shadow .3s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+html body .seg button:active{transform:scale(.94)}
+html body .seg button[aria-pressed=true]{background:var(--lg-tint-strong);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),inset 1.5px 1.5px 0 -1px #fff,0 2px 8px rgba(0,0,0,.12)}
+@media (prefers-color-scheme:dark){html body .seg button[aria-pressed=true]{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22),inset 1.5px 1.5px 0 -1px rgba(255,255,255,.35)}}
+html body dialog{background:var(--lg-tint-strong);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);box-shadow:var(--lg-rim),0 30px 70px rgba(0,0,0,.28);border-radius:28px}
+@media (prefers-color-scheme:dark){html body dialog{background:rgba(44,44,46,.78)}}
+html body input[type=text],html body input[type=search],html body input[type=date],html body select,html body textarea{background:var(--lg-tint);box-shadow:var(--lg-rim);backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur)}
+/* Mac: Seitenleiste mit Glaslinse statt weißer Pille */
+@media (min-width:861px){
+ html body nav.side{background:var(--lg-tint);backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);box-shadow:var(--lg-rim),var(--lg-drop);border-color:transparent}
+ html body nav a.tab{transition:background .25s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+ html body nav a.tab:active{transform:scale(.97)}
+ html body nav a.tab[aria-current=page]{background:var(--lg-lens);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.6),inset 1.5px 1.5px 0 -1px rgba(255,255,255,.9)}
+}
+@media (prefers-reduced-motion:reduce){#lgLens,#lgSheet,#lgBar,#lgDock button,#lgDock button svg{transition:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html:root{--lg-tint:var(--card);--lg-tint-strong:var(--card)}}
+</style>
+<script>
+(function(){
+ const nav=document.querySelector('nav.side');if(!nav||document.getElementById('lgBar'))return;
+ const MAIN=['heute','aufgaben','dalton','lernzettel'];
+ const tabs=[...nav.querySelectorAll('a.tab[data-v]')];
+ const info=v=>{const a=tabs.find(t=>t.dataset.v===v);if(!a)return null;const svg=a.querySelector('svg');const label=[...a.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim();return{v,svg:svg?svg.outerHTML:'',label,cnt:a.querySelector('.cnt')}};
+ const main=MAIN.map(info).filter(Boolean);
+ const over=tabs.map(t=>t.dataset.v).filter(v=>!MAIN.includes(v)&&v!=='claude').map(info).filter(Boolean);
+ const hasClaude=tabs.some(t=>t.dataset.v==='claude');
+ const MORE_SVG='<svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg>';
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+ const bar=document.createElement('div');bar.id='lgBar';
+ bar.innerHTML='<nav id="lgDock" class="lg-glass" aria-label="Bereiche"><div id="lgLens" aria-hidden="true"></div>'+
+  main.map(i=>'<button type="button" data-v="'+i.v+'" aria-label="'+esc(i.label)+'">'+i.svg+'<span class="l">'+esc(i.label)+'</span><span class="b" data-for="'+i.v+'"></span></button>').join('')+
+  (over.length?'<button type="button" data-v="__more" aria-label="Mehr" aria-haspopup="menu" aria-expanded="false">'+MORE_SVG+'<span class="l">Mehr</span><span class="b" data-for="__more"></span></button>':'')+
+  '</nav>'+(hasClaude?'<a id="lgClaude" class="lg-glass" href="#claude" aria-label="Claude fragen"><svg viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></a>':'');
+ const sheet=document.createElement('div');sheet.id='lgSheet';sheet.className='lg-glass';sheet.hidden=true;sheet.setAttribute('role','menu');
+ sheet.style.gridTemplateColumns='repeat('+Math.min(4,over.length||1)+',minmax(0,1fr))';sheet.innerHTML=over.map(i=>'<a href="#'+i.v+'" role="menuitem" data-v="'+i.v+'">'+i.svg+'<span>'+esc(i.label)+'</span><span class="b" data-for="'+i.v+'"></span></a>').join('');
+ const scrim=document.createElement('div');scrim.id='lgScrim';scrim.hidden=true;
+ const top=document.createElement('div');top.id='lgTopEdge';const bot=document.createElement('div');bot.id='lgBotEdge';
+ document.body.append(top,bot,scrim,sheet,bar);
+
+ const dock=bar.querySelector('#lgDock'),lens=bar.querySelector('#lgLens'),btns=[...dock.querySelectorAll('button')],moreBtn=dock.querySelector('[data-v="__more"]'),cl=bar.querySelector('#lgClaude');
+ const cur=()=>{let v=(location.hash||'#heute').slice(1);if(v==='moodle'||v==='teams')v='kurse';return tabs.some(t=>t.dataset.v===v)?v:'heute'};
+ const btnFor=v=>btns.find(b=>b.dataset.v===v)||(over.some(o=>o.v===v)?moreBtn:null);
+ let lensX=0;
+ const place=(b,instant)=>{if(!b){lens.classList.add('hide');return}lens.classList.remove('hide');if(instant){lens.style.transition='none'}lensX=b.offsetLeft;lens.style.width=b.offsetWidth+'px';lens.style.transform='translateX('+lensX+'px)';if(instant){lens.offsetWidth;lens.style.transition=''}};
+ const sync=instant=>{const v=cur();const target=btnFor(v);btns.forEach(b=>b.classList.toggle('on',b===target));btns.forEach(b=>{if(b===target)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});place(target,instant);
+  sheet.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(cl)cl.classList.toggle('on',v==='claude')};
+ const open=()=>{sheet.hidden=false;scrim.hidden=false;moreBtn&&moreBtn.setAttribute('aria-expanded','true');const f=sheet.querySelector('a');if(f&&matchMedia('(hover:hover)').matches)f.focus({preventScroll:true})};
+ const close=()=>{if(sheet.hidden)return;sheet.hidden=true;scrim.hidden=true;moreBtn&&moreBtn.setAttribute('aria-expanded','false')};
+ const go=v=>{if(v==='__more'){sheet.hidden?open():close();return}close();if(cur()===v&&location.hash){window.scrollTo({top:0,behavior:'smooth'});return}location.hash='#'+v};
+
+ /* Tippen und Ziehen über das Dock (wie iOS 26) */
+ let P=null;
+ const at=x=>{const r=dock.getBoundingClientRect();const lx=x-r.left;let best=null,d=1e9;btns.forEach(b=>{const c=b.offsetLeft+b.offsetWidth/2,dd=Math.abs(c-lx);if(dd<d){d=dd;best=b}});return best};
+ const mark=b=>btns.forEach(x=>x.classList.toggle('under',x===b));
+ dock.addEventListener('pointerdown',e=>{if(e.button>0)return;const b=at(e.clientX);if(!b)return;P={id:e.pointerId,x0:e.clientX,b,drag:false};try{dock.setPointerCapture(e.pointerId)}catch(_){}dock.classList.add('press');place(b);mark(b)});
+ dock.addEventListener('pointermove',e=>{if(!P||e.pointerId!==P.id)return;const dx=e.clientX-P.x0;if(!P.drag&&Math.abs(dx)>8){P.drag=true;dock.classList.add('drag')}if(!P.drag)return;const r=dock.getBoundingClientRect(),w=lens.offsetWidth;let x=e.clientX-r.left-w/2;x=Math.max(2,Math.min(r.width-w-2,x));lens.style.transform='translateX('+x+'px)';const b=at(e.clientX);if(b!==P.b){P.b=b;lens.style.width=b.offsetWidth+'px';mark(b)}});
+ const end=(e,cancel)=>{if(!P||e.pointerId!==P.id)return;const b=P.b;P=null;dock.classList.remove('press','drag');mark(null);try{dock.releasePointerCapture(e.pointerId)}catch(_){}if(cancel){sync();return}const v=b.dataset.v;if(v==='__more'){sync();go(v);if(!sheet.hidden)place(moreBtn);return}go(v);sync()};
+ dock.addEventListener('pointerup',e=>end(e,false));
+ dock.addEventListener('pointercancel',e=>end(e,true));
+ dock.addEventListener('lostpointercapture',e=>{if(P&&e.pointerId===P.id)end(e,true)});
+ dock.addEventListener('contextmenu',e=>e.preventDefault());
+ /* Tastatur (Enter/Leertaste) – Klicks ohne Zeiger */
+ dock.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||e.detail!==0)return;go(b.dataset.v);sync()});
+
+ sheet.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(close,0)});
+ scrim.addEventListener('click',close);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ window.addEventListener('hashchange',()=>{close();sync()});
+ window.addEventListener('resize',()=>sync(true));
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>sync(true));
+ requestAnimationFrame(()=>sync(true));
+
+ /* Zähler aus der Seitenleiste übernehmen */
+ const counts=()=>{let moreSum=0;tabs.forEach(t=>{const c=t.querySelector('.cnt');const n=c?c.textContent.trim():'';document.querySelectorAll('#lgBar .b[data-for="'+t.dataset.v+'"],#lgSheet .b[data-for="'+t.dataset.v+'"]').forEach(x=>{x.textContent=n});if(over.some(o=>o.v===t.dataset.v))moreSum+=parseInt(n)||0});const m=dock.querySelector('.b[data-for="__more"]');if(m)m.textContent=moreSum?String(moreSum):''};
+ new MutationObserver(counts).observe(nav,{subtree:true,childList:true,characterData:true});counts();
+
+ /* Dock bei offener Tastatur ausblenden */
+ const typing=t=>t&&t.matches&&t.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),textarea,select,[contenteditable=true]');
+ document.addEventListener('focusin',e=>{if(typing(e.target))document.body.classList.add('lg-typing')});
+ document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing(document.activeElement))document.body.classList.remove('lg-typing')},50));
+})();
+</script>
+
 </body>
 </html>

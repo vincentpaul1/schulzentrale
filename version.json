@@ -1,16 +1,13 @@
 {
-  "build": 11,
-  "version": "2.0",
+  "build": 12,
+  "version": "2.1",
   "date": "2026-12-19",
   "dateLabel": "19. Dezember 2026",
   "notes": [
-    "Neu: Komplett neues Design im Apple-Stil – mit schwebender Glas-Seitenleiste auf dem Mac, Glas-Leiste unten auf dem Handy, Fachfarben im Stundenplan und einem ruhigen dunklen Modus wie im Apple-Kalender",
-    "Neu: Beim ersten Start führt ein Assistent Schritt für Schritt durch Fächer, Lehrkräfte, Abifächer und die Verbindung mit der Schule",
-    "Neu: „Einrichtung & Hilfe“ ist aufgeräumt – oben siehst du, wie viel schon eingerichtet ist und was als Nächstes kommt",
-    "Neu: Die Download-Seite ist neu gestaltet, mit einer Anleitung zum Durchklicken",
-    "Neu: Altklausuren führen für jedes deiner Abifächer direkt zur richtigen Seite mit den Prüfungsaufgaben",
-    "Behoben: Das Abhaken bearbeiteter Altklausuren wird jetzt zuverlässig gespeichert",
-    "Aufgeräumt: „Foto → Aufgabe“ gibt es nur noch unter Aufgaben, „Kalender abgleichen“ nur noch unter Heute"
+    "Neu: Größeres Dock unten auf dem Handy mit Glas-Linse, die zum gewählten Bereich gleitet – zum Wechseln tippen oder über das Dock ziehen",
+    "Neu: „Mehr“ öffnet ein Glasfeld mit Stundenplan, Kurse, Dateien und Abitur",
+    "Neu: Mehr Liquid Glass in der ganzen App – Knöpfe, Umschalter, Eingabefelder und Fenster",
+    "Behoben: Das Dock auf dem Handy reagiert jetzt zuverlässig und schneidet keine Knöpfe mehr ab"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
