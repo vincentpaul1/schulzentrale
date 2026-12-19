@@ -1,13 +1,16 @@
 {
-  "build": 12,
-  "version": "2.1",
+  "build": 13,
+  "version": "2.1.1",
   "date": "2026-12-19",
   "dateLabel": "19. Dezember 2026",
   "notes": [
-    "Neu: Größeres Dock unten auf dem Handy mit Glas-Linse, die zum gewählten Bereich gleitet – zum Wechseln tippen oder über das Dock ziehen",
-    "Neu: „Mehr“ öffnet ein Glasfeld mit Stundenplan, Kurse, Dateien und Abitur",
-    "Neu: Mehr Liquid Glass in der ganzen App – Knöpfe, Umschalter, Eingabefelder und Fenster",
-    "Behoben: Das Dock auf dem Handy reagiert jetzt zuverlässig und schneidet keine Knöpfe mehr ab"
+    "Sicherheitsupdate – bitte installieren",
+    "Behoben: Eine Test-Schnittstelle, über die gespeicherte Passwörter auslesbar waren, ist entfernt",
+    "Behoben: Die Pfadprüfung beim Lesen von Schuldateien ließ sich mit „../“ umgehen",
+    "Sicherer: pdf.js aktualisiert (Sicherheitslücke CVE-2024-4367) und nur noch mit Prüfsumme geladen; JSZip ist jetzt fest eingebaut",
+    "Sicherer: Passwörter und Tokens stehen nicht mehr in den Startargumenten von curl",
+    "Geändert: Claude schreibt keine fertigen Abgaben mehr, sondern erklärt die Aufgabe, schlägt eine Gliederung vor und gibt Feedback",
+    "Geändert: Keine Schrift mehr von Google Fonts"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
