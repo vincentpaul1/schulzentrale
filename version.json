@@ -1,16 +1,10 @@
 {
-  "build": 14,
-  "version": "2.2",
+  "build": 15,
+  "version": "2.3",
   "date": "2026-12-21",
   "dateLabel": "21. Dezember 2026",
   "notes": [
-    "Neu: Dalton-Prognose auch ohne Computer – unter „Einrichtung & Hilfe“ den Stufen-Code von Vincent eintragen",
-    "Neu: Unter „Einrichtung & Hilfe“ → „Bereiche in der App“ kannst du Dalton, Lernen, Kurse, Dateien, Abitur und Claude ausblenden",
-    "Stundenplan selbst eintragen: „von“ zeigt jetzt, wann die Stunde anfängt, „bis“ wann sie endet – für die 3. Stunde einfach zweimal „3.“ wählen",
-    "Neu: Einzel- oder Doppelstunde mit einem Tipp; „bis“ stellt sich automatisch passend zu „von“ ein",
-    "Neu: Tutorstunde lässt sich wie Dalton in den Stundenplan eintragen",
-    "Fächer stehen überall alphabetisch, deine eigenen Fächer zuerst",
-    "Kurs und Abifach in einer Auswahl: LK ist automatisch 1. oder 2. Abifach"
+    "Neu: Abitur → Abi-Materialien: Vorgaben 2027, Operatoren, Beispielaufgaben, Altklausuren und IQB-Übungsaufgaben für jedes deiner Abifächer"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
