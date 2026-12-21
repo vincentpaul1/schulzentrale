@@ -1,16 +1,16 @@
 {
-  "build": 13,
-  "version": "2.1.1",
-  "date": "2026-12-19",
-  "dateLabel": "19. Dezember 2026",
+  "build": 14,
+  "version": "2.2",
+  "date": "2026-12-21",
+  "dateLabel": "21. Dezember 2026",
   "notes": [
-    "Sicherheitsupdate – bitte installieren",
-    "Behoben: Eine Test-Schnittstelle, über die gespeicherte Passwörter auslesbar waren, ist entfernt",
-    "Behoben: Die Pfadprüfung beim Lesen von Schuldateien ließ sich mit „../“ umgehen",
-    "Sicherer: pdf.js aktualisiert (Sicherheitslücke CVE-2024-4367) und nur noch mit Prüfsumme geladen; JSZip ist jetzt fest eingebaut",
-    "Sicherer: Passwörter und Tokens stehen nicht mehr in den Startargumenten von curl",
-    "Geändert: Claude schreibt keine fertigen Abgaben mehr, sondern erklärt die Aufgabe, schlägt eine Gliederung vor und gibt Feedback",
-    "Geändert: Keine Schrift mehr von Google Fonts"
+    "Neu: Dalton-Prognose auch ohne Computer – unter „Einrichtung & Hilfe“ den Stufen-Code von Vincent eintragen",
+    "Neu: Unter „Einrichtung & Hilfe“ → „Bereiche in der App“ kannst du Dalton, Lernen, Kurse, Dateien, Abitur und Claude ausblenden",
+    "Stundenplan selbst eintragen: „von“ zeigt jetzt, wann die Stunde anfängt, „bis“ wann sie endet – für die 3. Stunde einfach zweimal „3.“ wählen",
+    "Neu: Einzel- oder Doppelstunde mit einem Tipp; „bis“ stellt sich automatisch passend zu „von“ ein",
+    "Neu: Tutorstunde lässt sich wie Dalton in den Stundenplan eintragen",
+    "Fächer stehen überall alphabetisch, deine eigenen Fächer zuerst",
+    "Kurs und Abifach in einer Auswahl: LK ist automatisch 1. oder 2. Abifach"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
