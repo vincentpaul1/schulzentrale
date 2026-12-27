@@ -124,6 +124,7 @@ label.f{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:0 
   <a class="tab" href="#lernzettel" data-v="lernzettel"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>Lernen</a>
   <a class="tab" href="#kurse" data-v="kurse"><svg viewBox="0 0 24 24"><path d="M4 5h12v9H8l-4 4z"/><path d="M16 9h4v9l-3-3h-5"/></svg>Kurse<span class="cnt" id="cntTeams"></span></a>
   <a class="tab" href="#dateien" data-v="dateien"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Dateien</a>
+  <a class="tab" href="#projekte" data-v="projekte"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></svg>Projekte</a>
   <a class="tab" href="#abitur" data-v="abitur"><svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c3 2 7 2 10 0v-4"/></svg>Abitur</a>
   <a class="tab" href="#claude" data-v="claude"><svg viewBox="0 0 24 24"><path d="M12 4v4M12 16v4M4 12h4M16 12h4M6.5 6.5l2.5 2.5M15 15l2.5 2.5M17.5 6.5 15 9M9 15l-2.5 2.5"/></svg>Claude</a>
   <div class="foot" id="syncFoot">Lade Daten …</div>
@@ -354,6 +355,102 @@ label.f{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:0 
     </div>
   </div>
 </section>
+
+<!-- PROJEKTE -->
+<style>
+#v-projekte input[type=date],#v-projekte input[type=url],#v-projekte input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;width:100%;color:inherit}
+#v-projekte textarea{min-height:84px}
+#v-projekte textarea.pjBig{min-height:220px;font-family:inherit;line-height:1.5}
+.pjList{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.pjItem{display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit}
+.pjItem:hover{border-color:var(--blue)}
+.pjItem h3{font-size:16px;font-weight:600;margin:0;overflow-wrap:anywhere}
+.pjMeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--mute)}
+.pjBar{display:flex;gap:3px}.pjBar i{flex:1;height:6px;border-radius:3px;background:var(--hover)}.pjBar i.on{background:var(--blue)}
+.pjSteps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding-bottom:2px}.pjSteps::-webkit-scrollbar{display:none}
+.pjSteps button{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500;color:var(--mute);min-height:38px}
+.pjSteps button b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--hover);color:var(--mute);font-size:13px}
+.pjSteps button.ok b{background:var(--ok-soft);color:var(--ok)}
+.pjSteps button[aria-current=step]{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+.pjSteps button[aria-current=step] b{background:var(--blue);color:#fff}
+.pjGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.pjCol{display:grid;gap:16px;align-content:start;min-width:0}
+.pjF{display:grid;gap:10px}
+.pjR2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pjR3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.pjActs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pjHint{font-size:13px;color:var(--mute);line-height:1.5}
+.pjHint b{color:var(--ink);font-weight:600}
+.pjBox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--hover);font-size:14px;line-height:1.55}
+.pjBox.ai{background:var(--blue-soft);border-color:transparent;white-space:pre-wrap}
+.pjChips{display:flex;flex-wrap:wrap;gap:6px}
+.pjChip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 6px 4px 12px;font-size:13px;max-width:100%}
+.pjChip span{overflow-wrap:anywhere}
+.pjChip button{border:0;background:transparent;color:var(--mute);width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1}
+.pjChip button:hover{background:var(--hover);color:var(--ink)}
+.pjChip.add{padding:4px 12px;color:var(--blue);cursor:pointer}
+.pjSug{display:grid;gap:8px}
+.pjSug>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.pjSug p{margin:0;font-size:13px;color:var(--mute);grid-column:1}
+.pjSug b{font-weight:600;font-size:14px}
+.pjSug .btn{grid-row:1/span 2;grid-column:2}
+.pjRow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.pjRow:first-child{border-top:0}
+.pjRow input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+.pjRow.done span{color:var(--mute);text-decoration:line-through}
+.pjRow small{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pjX{border:0;background:transparent;color:var(--soft);width:30px;height:30px;border-radius:8px;font-size:16px}
+.pjX:hover{background:var(--hover);color:var(--bad)}
+.pjSrc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.pjSrc+.pjSrc{margin-top:10px}
+.pjSrc .cit{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.pjSrc.open{border-color:var(--blue)}
+.pjLamp{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.pjLamp::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pjLamp.g{color:var(--ok);background:var(--ok-soft)}.pjLamp.y{color:#a16207;background:var(--warn-soft)}.pjLamp.r{color:var(--bad);background:var(--bad-soft)}.pjLamp.n{color:var(--mute);background:var(--hover)}
+.pjQ{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+.pjQ:first-child{border-top:0}
+.pjQ .seg button{padding:4px 10px;min-height:30px;font-size:13px}
+.pjEx{border-left:3px solid var(--blue);padding:8px 0 8px 12px;display:grid;gap:8px}
+.pjEx+.pjEx{margin-top:8px}
+.pjCopy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;background:var(--hover);border-radius:8px;padding:8px 10px}
+.pjCopy code{font-family:inherit;overflow-wrap:anywhere}
+.pjBib{font-size:14px;line-height:1.55;display:grid;gap:6px}
+.pjBib div{padding-left:1.5em;text-indent:-1.5em;overflow-wrap:anywhere}
+.pjSlides{display:grid;gap:10px}
+.pjSlide{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px}
+.pjThumb{aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden;color:#1f2937;font-size:7px;line-height:1.3;padding:6px 6px 6px 10px}
+.pjThumb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pjc,#3069dc)}
+.pjThumb b{display:block;font-size:8px;margin-bottom:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pjThumb span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#4b5563}
+.pjThumb img{position:absolute;right:5px;bottom:5px;width:38%;height:55%;object-fit:cover;border-radius:2px}
+.pjThumb.title{display:flex;flex-direction:column;justify-content:center}
+.pjThumb.title b{font-size:10px;white-space:normal}
+.pjSlide .pjF{gap:8px}
+.pjSlide .no{font-size:12px;color:var(--mute);margin-top:6px;text-align:center}
+.pjMap{width:100%;height:auto;display:block;background:var(--hover);border-radius:10px}
+.pjMapWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.pjMapWrap .pjMap{min-width:720px}
+.pjMap text{font:500 16px system-ui,-apple-system,sans-serif;fill:var(--ink)}
+.pjMap .c text{font-weight:600;fill:#fff;font-size:17px}
+.pjOut{font-size:14px;line-height:1.6}
+.pjOut .h{font-weight:600;margin-top:6px}
+.pjOut .s{padding-left:22px;color:var(--mute)}
+.pjChat{display:grid;gap:8px;max-height:380px;overflow:auto;margin-bottom:10px}
+.pjChat .m{max-width:92%}
+.pjLog{font-size:13px;display:grid;gap:4px;max-height:240px;overflow:auto}
+.pjLog div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px}
+.pjLog small{color:var(--mute);font-variant-numeric:tabular-nums}
+.pjTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pjTop h1{margin:0}
+.pjBack{border:0;background:transparent;color:var(--blue);font-weight:500;font-size:14px;padding:6px 0;display:inline-flex;align-items:center;gap:4px}
+.pjMsg{font-size:13px;color:var(--mute);min-height:18px}
+.pjMsg.err{color:var(--bad)}
+.pjDl{display:grid;gap:8px}
+.pjDl a{font-size:14px}
+@media(max-width:900px){.pjGrid{grid-template-columns:1fr}}
+@media(max-width:560px){.pjR2,.pjR3{grid-template-columns:1fr}.pjSlide{grid-template-columns:1fr}.pjThumb{max-width:220px}}
+</style>
+<section class="view" id="v-projekte"><div id="pjRoot"></div></section>
 
 <!-- CLAUDE -->
 <style>
@@ -1297,6 +1394,449 @@ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest||!t.clo
 (function(){const k=document.getElementById('abiKpi');if(!k||document.getElementById('amCard'))return;const c=document.createElement('div');c.className='card';c.id='amCard';c.style.marginBottom='16px';
  c.innerHTML='<h2><span>Abi-Materialien <span class="muted">Vorgaben, Operatoren, Beispiel- und Übungsaufgaben</span></span></h2><div id="amBox"></div>';k.after(c);renderAbiMat()})();
 renderAbi=(o=>function(){const r=o.apply(this,arguments);try{renderAbiMat()}catch(_){}return r})(renderAbi);
+/* ---------- Projekte: Recherche, wissenschaftliches Arbeiten, Präsentation ---------- */
+const PJ_FULL=false;
+const PJ_ME=()=>{try{if(typeof meName==='function'&&meName())return meName()}catch(_){}return ''};
+const PJ={list:[],open:null,phase:'thema',msg:{},busy:{},pend:new Set(),t:{},src:null,del:null,photo:null,dls:[],idea:''};
+const PJ_TYPES={referat:'Referat / Präsentation',gruppe:'Gruppenarbeit',ausarbeitung:'Schriftliche Ausarbeitung',portfolio:'Portfolio',sonst:'Sonstiges'};
+const PJ_PH=[['thema','Thema & Leitfrage'],['recherche','Recherche'],['quellen','Quellen & Exzerpte'],['gliederung','Gliederung'],['praesentation','Präsentation'],['abschluss','Abschluss']];
+const PJ_SRC={buch:'Buch',web:'Internetseite',artikel:'Zeitschrift / Zeitung',video:'Film / Video',sonst:'Sonstiges'};
+const PJ_STEPS=[['Thema eingrenzen und Leitfrage festlegen',.1,'thema'],['Quellen suchen und prüfen',.32,'recherche'],['Quellen auswerten, Exzerpte schreiben',.52,'quellen'],['Gliederung erstellen',.66,'gliederung'],['Folien und Moderationskarten erstellen',.84,'praesentation'],['Probevortrag halten',-2,'praesentation'],['Vortrag / Abgabe',1,'abschluss']];
+const PJ_WHERE={_:[['Google Scholar','https://scholar.google.de','wissenschaftliche Artikel und Bücher, oft mit PDF'],['BASE','https://www.base-search.net','frei zugängliche wissenschaftliche Texte'],['Katalog der Deutschen Nationalbibliothek','https://portal.dnb.de','jedes in Deutschland erschienene Buch finden'],['Deutsche Digitale Bibliothek','https://www.deutsche-digitale-bibliothek.de','Archive, Bibliotheken und Museen'],['Onleihe','https://www.onleihe.de','E-Books und Zeitschriften über den Ausweis deiner Stadtbibliothek'],['bpb','https://www.bpb.de','Politik, Gesellschaft und Geschichte, gut belegt'],['Destatis','https://www.destatis.de','amtliche Zahlen und Statistiken'],['planet schule','https://www.planet-schule.de','Lernfilme von SWR und WDR']],
+ Bi:[['Spektrum.de','https://www.spektrum.de','Wissenschaftsmagazin mit Lexikon'],['PubMed','https://pubmed.ncbi.nlm.nih.gov','biomedizinische Fachartikel (englisch)']],
+ Ch:[['Spektrum.de','https://www.spektrum.de','Wissenschaftsmagazin mit Lexikon'],['chemie.de','https://www.chemie.de','Fachportal mit Lexikon']],
+ Ph:[['LEIFIphysik','https://www.leifiphysik.de','Physik für die Oberstufe'],['Welt der Physik','https://www.weltderphysik.de','Forschung verständlich erklärt']],
+ Ge:[['LeMO','https://www.dhm.de/lemo','Deutsche Geschichte mit Quellen und Zeitzeugen'],['Bundesarchiv','https://www.bundesarchiv.de','Originaldokumente']],
+ Sw:[['Deutscher Bundestag','https://www.bundestag.de','Gesetze, Debatten, Wissenschaftlicher Dienst'],['IT.NRW','https://www.it.nrw','Statistiken für Nordrhein-Westfalen']],
+ Ek:[['Umweltbundesamt','https://www.umweltbundesamt.de','Daten zu Klima und Umwelt']],
+ D:[['zeno.org','https://www.zeno.org','Literatur im Volltext'],['Projekt Gutenberg','https://www.projekt-gutenberg.org','klassische Texte'],['Deutsches Textarchiv','https://www.deutschestextarchiv.de','historische Texte']],
+ E:[['BBC News','https://www.bbc.co.uk/news','Nachrichten'],['The Guardian','https://www.theguardian.com','Zeitung']],
+ F:[['Le Monde','https://www.lemonde.fr','Zeitung'],['TV5MONDE','https://www.tv5monde.com','Nachrichten und Filme']],
+ S:[['El País','https://elpais.com','Zeitung'],['RTVE','https://www.rtve.es','Nachrichten und Filme']],
+ L:[['Perseus Digital Library','https://www.perseus.tufts.edu','lateinische Texte mit Wörterbuch'],['The Latin Library','https://www.thelatinlibrary.com','Texte im Original']],
+ Pl:[['Stanford Encyclopedia of Philosophy','https://plato.stanford.edu','Fachlexikon (englisch)']],
+ Pa:[['Deutsches Schulportal','https://deutsches-schulportal.de','Bildung und Schule']],
+ Er:[['Bibelwissenschaft.de','https://www.bibelwissenschaft.de','Bibeltexte und Lexikon']],Kr:[['Bibelwissenschaft.de','https://www.bibelwissenschaft.de','Bibeltexte und Lexikon']],
+ If:[['heise online','https://www.heise.de','IT-Nachrichten'],['BSI','https://www.bsi.bund.de','IT-Sicherheit']],
+ Ku:[['Google Arts & Culture','https://artsandculture.google.com','Kunstwerke in hoher Auflösung'],['Bildindex','https://www.bildindex.de','Kunst und Architektur']],
+ Mu:[['IMSLP','https://imslp.org','Noten gemeinfreier Werke']],
+ M:[['MathWorld','https://mathworld.wolfram.com','Mathe-Lexikon (englisch)']],
+ Sport:[['BISp-Surf','https://www.bisp-surf.de','Literatur zur Sportwissenschaft']]};
+const PJ_COACH={thema:['Ist meine Leitfrage zu breit?','Wie formuliere ich gute Hypothesen?'],recherche:['Wie finde ich wissenschaftliche Quellen?','Woran erkenne ich eine gute Quelle?'],quellen:['Wann zitiere ich wörtlich, wann sinngemäß?','Wie schreibe ich ein gutes Exzerpt?'],gliederung:['Wie baue ich die Einleitung auf?','Ist meine Gliederung logisch?'],praesentation:['Wie viel Text gehört auf eine Folie?','Wie fange ich den Vortrag spannend an?'],abschluss:['Wie schreibe ich eine gute Reflexion?']};
+
+/* Speichern: eigene Sammlung „projects“, ohne Konto nur auf diesem Gerät */
+function pjLocal(){try{return JSON.parse(localStorage.getItem('sz_projects')||'[]')}catch(_){return[]}}
+function pjCur(){return PJ.list.find(x=>x.id===PJ.open)||null}
+async function pjSave(p){p.updated=Date.now();PJ.pend.delete(p.id);const i=PJ.list.findIndex(x=>x.id===p.id);if(i<0)PJ.list.push(p);else PJ.list[i]=p;
+ if(typeof db!=='undefined'&&db){try{await db.doc('projects/'+p.id).set(JSON.parse(JSON.stringify(p)))}catch(e){pjFlash('Speichern fehlgeschlagen',true)}}
+ else{try{localStorage.setItem('sz_projects',JSON.stringify(PJ.list))}catch(e){pjFlash('Speicher auf diesem Gerät ist voll',true)}}}
+function pjTouch(p){PJ.pend.add(p.id);clearTimeout(PJ.t[p.id]);PJ.t[p.id]=setTimeout(()=>pjSave(p),700)}
+async function pjDelete(p){for(const s of(p.plan||[])){const t=(S.todos||[]).find(x=>x.id===s.id);if(t&&!t.done&&typeof delTodo==='function')await delTodo(t.id)}
+ PJ.list=PJ.list.filter(x=>x.id!==p.id);if(typeof db!=='undefined'&&db){try{await db.doc('projects/'+p.id).delete()}catch(_){}}else localStorage.setItem('sz_projects',JSON.stringify(PJ.list));PJ.open=null;pjRender()}
+PJ.list=pjLocal();
+(function sub(n){if(typeof db!=='undefined'&&db){const loc=pjLocal();
+  db.collection('projects').onSnapshot(s=>{const keep=PJ.list.filter(p=>PJ.pend.has(p.id));PJ.list=s.docs.map(d=>({...d.data(),id:d.id})).map(p=>keep.find(k=>k.id===p.id)||p);keep.forEach(k=>{if(!PJ.list.some(p=>p.id===k.id))PJ.list.push(k)});pjSoon()},()=>{});
+  if(loc.length){Promise.all(loc.map(p=>db.doc('projects/'+p.id).set(p).catch(()=>{}))).then(()=>localStorage.removeItem('sz_projects'))}return}
+ if(n<60)setTimeout(()=>sub(n+1),500)})(0);
+
+/* Helfer */
+const pjE=v=>typeof esc==='function'?esc(v):String(v??'');
+const pjNow=()=>new Date();
+const pjD=s=>{const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const pjYmd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pjDe=s=>{const d=pjD(s);return d?String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear():''};
+const pjDays=s=>{const d=pjD(s);if(!d)return null;const t=pjNow();return Math.round((d-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)};
+const pjSn=k=>typeof sname==='function'?sname(k):k;
+const pjCol=k=>(typeof SUB!=='undefined'&&SUB[k]&&SUB[k].c)||'#3069dc';
+const pjSubs=()=>{const L=(typeof SK!=='undefined'?SK:Object.keys(SUB)).filter(k=>SUB[k]);return L.slice().sort((a,b)=>pjSn(a).localeCompare(pjSn(b),'de'))};
+function pjFlash(m,err){const el=document.getElementById('pjFlash');if(el){el.textContent=m;el.className='pjMsg'+(err?' err':'')}else if(typeof foot==='function')foot(m)}
+function pjLog(p,a){p.log=(p.log||[]);p.log.push({t:Date.now(),a});if(p.log.length>200)p.log=p.log.slice(-200)}
+function pjSet(id,m,err){PJ.msg[id]={m,err:!!err};const el=document.querySelector('[data-pjmsg="'+id+'"]');if(el){el.textContent=m;el.className='pjMsg'+(err?' err':'')}}
+const pjMsgEl=id=>{const x=PJ.msg[id];return'<div class="pjMsg'+(x&&x.err?' err':'')+'" data-pjmsg="'+id+'">'+pjE(x?x.m:'')+'</div>'};
+function pjNew(o){return{id:typeof uid==='function'?uid():Date.now().toString(36),title:o.title,subj:o.subj,type:o.type||'referat',due:o.due||'',topic:o.topic||'',members:'',question:'',hyp:'',crit:[],plan:[],terms:null,termsOwn:'',src:[],style:'de',ideas:[],map:null,outline:'',theses:'',slides:[],refl:{},chat:[],log:[],archived:false,created:Date.now(),updated:Date.now()}}
+function pjDone(p){return{thema:!!String(p.question||'').trim(),recherche:(p.src||[]).length>0,quellen:(p.src||[]).some(s=>(s.ex||[]).length),gliederung:String(p.outline||'').trim().split('\n').filter(l=>/^#/.test(l)).length>=2,praesentation:(p.slides||[]).length>=2,abschluss:!!String((p.refl||{}).good||'').trim()}}
+
+/* Zitieren */
+function pjAu(s){return String(s.au||'').split(';').map(x=>x.trim()).filter(Boolean).map(a=>{const i=a.indexOf(',');return i<0?{n:a,v:''}:{n:a.slice(0,i).trim(),v:a.slice(i+1).trim()}})}
+function pjIni(v){return v.split(/[\s-]+/).filter(Boolean).map(w=>w[0].toUpperCase()+'.').join(' ')}
+function pjNames(s,st){const A=pjAu(s);if(!A.length)return st==='apa'?(s.pub||''):(s.pub||'o. V.');
+ if(st==='apa'){const f=a=>a.n+(a.v?', '+pjIni(a.v):'');if(A.length===1)return f(A[0]);if(A.length<=20)return A.slice(0,-1).map(f).join(', ')+', & '+f(A[A.length-1]);return A.slice(0,19).map(f).join(', ')+', … '+f(A[A.length-1])}
+ const f=a=>a.n+(a.v?', '+a.v:'');return A.length>3?f(A[0])+' u. a.':A.map(f).join('/')}
+function pjShort(s,st){const A=pjAu(s);const n=A.length?(A.length===1?A[0].n:A.length===2?A[0].n+(st==='apa'?' & ':'/')+A[1].n:A[0].n+(st==='apa'?' et al.':' u. a.')):(s.pub||(st==='apa'?String(s.ti||'').split(/\s+/).slice(0,3).join(' '):'o. V.'));return n}
+function pjYr(s){return String(s.yr||'').trim()||'o. J.'}
+function pjCite(s,st){const ti=String(s.ti||'').trim()||'[Titel fehlt]',k=s.kind||'buch',acc=s.acc?pjDe(s.acc):'';
+ if(st==='apa'){const A=pjNames(s,'apa');const head=(A?A+' ':'')+'('+pjYr(s)+'). ';
+  if(k==='artikel')return head+ti+'. '+(s.jo||'')+(s.heft?', '+s.heft:'')+(s.pg?', '+s.pg:'')+'.';
+  if(k==='web'||k==='video')return head+ti+'. '+(s.pub&&pjAu(s).length?s.pub+'. ':'')+(s.url||'')+(acc?' (Abruf: '+acc+')':'');
+  return head+ti+(s.ed?' ('+s.ed+'. Aufl.)':'')+'. '+(s.pub||'')+'.'}
+ const A=pjNames(s,'de');
+ if(k==='artikel')return A+': '+ti+'. In: '+(s.jo||'')+(s.heft?' '+s.heft:'')+' ('+pjYr(s)+')'+(s.pg?', S. '+s.pg:'')+'.';
+ if(k==='web')return A+': '+ti+'. '+(s.pub&&pjAu(s).length?s.pub+', ':'')+(s.yr?s.yr+'. ':'')+'URL: '+(s.url||'')+(acc?' (Abruf: '+acc+')':'')+'.';
+ if(k==='video')return A+': '+ti+'. '+(s.pub&&pjAu(s).length?s.pub+', ':'')+pjYr(s)+(s.url?'. URL: '+s.url+(acc?' (Abruf: '+acc+')':''):'')+'.';
+ return A+': '+ti+'. '+(s.ed?s.ed+'. Aufl. ':'')+(s.ort?s.ort+': ':'')+(s.pub&&pjAu(s).length?s.pub+' ':'')+pjYr(s)+'.'}
+function pjInText(s,st,pg,ind){const n=pjShort(s,st);if(st==='apa')return'('+n+', '+pjYr(s)+(pg?', S. '+pg:'')+')';const kt=String(s.ti||'').split(/[:.]/)[0].split(/\s+/).slice(0,4).join(' ');return(ind?'Vgl. ':'')+n+': '+kt+(pg?', S. '+pg:'')+'.'}
+function pjBib(p){return(p.src||[]).slice().sort((a,b)=>(pjShort(a,p.style)+a.ti).localeCompare(pjShort(b,p.style)+b.ti,'de')).map(s=>pjCite(s,p.style))}
+function pjLampOf(s){const c=s.chk||{};if(c.ai)return c.ai;const v=['au','akt','zw','bel'].map(k=>c[k]).filter(Boolean);if(v.length<4)return'n';if(v.includes('n'))return v.filter(x=>x==='n').length>1?'r':'y';return v.every(x=>x==='j')?'g':'y'}
+const PJ_LAMP={g:'gut nutzbar',y:'mit Vorsicht',r:'eher nicht nutzen',n:'noch nicht geprüft'};
+
+/* Zeitplan: rückwärts vom Termin, als Aufgaben in Heute und Aufgaben */
+async function pjPlan(p){const due=pjD(p.due);if(!due){pjSet('plan','Erst einen Termin eintragen.',true);return}
+ const t0=pjNow();const start=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());const span=Math.max(1,Math.round((due-start)/864e5));
+ const old=(p.plan||[]);for(const s of old){const t=(S.todos||[]).find(x=>x.id===s.id);if(t&&!t.done&&typeof delTodo==='function')await delTodo(t.id)}
+ const keep=old.filter(s=>{const t=(S.todos||[]).find(x=>x.id===s.id);return t&&t.done});
+ let last=start;const out=[];
+ for(const[t,f,ph]of PJ_STEPS){if(keep.some(k=>k.t===t)){out.push(keep.find(k=>k.t===t));continue}
+  let d=f<0?new Date(due.getFullYear(),due.getMonth(),due.getDate()+f):f>=1?due:new Date(start.getTime()+Math.round(span*f)*864e5);
+  if(f<1){while(d.getDay()===0||d.getDay()===6)d=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1)}
+  if(d<last)d=last;if(d>due)d=due;last=d;
+  const todo={id:typeof uid==='function'?uid():Date.now().toString(36)+out.length,title:t+' – '+p.title,subj:p.subj,kind:'eigen',lw:typeof lwInfo==='function'?(lwInfo(d).lw||null):null,due:pjYmd(d),done:false,src:'Projekt '+p.title,pj:p.id,created:Date.now()};
+  await saveTodo(todo);out.push({id:todo.id,t,d:todo.due,ph})}
+ p.plan=out;await pjSave(p);pjSet('plan',out.length+' Schritte stehen jetzt unter Heute und Aufgaben.');pjRender()}
+
+/* Claude */
+function pjSys(){return'Du begleitest '+(PJ_ME()||'eine Schülerin oder einen Schüler')+' (Q2, Gymnasium in NRW, Abitur 2027) bei einem Schulprojekt als Coach für Recherche und wissenschaftliches Arbeiten. Antworte auf Deutsch, knapp, freundlich, per Du. Erfinde nie Quellen, Autoren, Zahlen oder Zitate; wenn dir etwas fehlt, sag es.'+(PJ_FULL?' Wenn du darum gebeten wirst, darfst du Inhalte vollständig ausformulieren; stütze dich dabei auf die Quellen und Exzerpte im Projekt.':' Du schreibst keine fertigen Texte, Folieninhalte, Thesen oder Antworten für die Abgabe. Du stellst Rückfragen, erklärst Methoden, machst Strukturvorschläge und gibst konkretes Feedback zu dem, was schon da ist.')}
+function pjCtx(p,full){const L=['Projekt: '+p.title,'Fach: '+pjSn(p.subj),'Art: '+(PJ_TYPES[p.type]||p.type)];if(p.due)L.push('Termin: '+pjDe(p.due));if(p.topic)L.push('Oberthema: '+p.topic);if(p.question)L.push('Leitfrage: '+p.question);if(p.hyp)L.push('Hypothesen: '+p.hyp);
+ if((p.crit||[]).length)L.push('Vorgaben/Bewertungskriterien: '+p.crit.map(c=>c.t).join('; '));
+ if(full!==false&&(p.src||[]).length){L.push('Quellen:');p.src.slice(0,25).forEach((s,i)=>{L.push((i+1)+'. '+pjCite(s,p.style));(s.ex||[]).slice(0,8).forEach(e=>{if(e.q)L.push('   Zitat'+(e.pg?' S. '+e.pg:'')+': „'+String(e.q).slice(0,400)+'“');if(e.p)L.push('   Eigene Worte: '+String(e.p).slice(0,400))})})}
+ if(full!==false&&p.outline)L.push('Gliederung:\n'+p.outline);return L.join('\n')}
+function pjJSON(t){const s=String(t||'');const a=s.indexOf('{'),b=s.indexOf('[');const i=a<0?b:b<0?a:Math.min(a,b);if(i<0)throw new Error('Keine Daten erhalten');const open=s[i],close=open==='{'?'}':']';const j=s.lastIndexOf(close);return JSON.parse(s.slice(i,j+1))}
+async function pjAsk(p,task,o={}){if(typeof sample!=='function'||!sample)throw Object.assign(new Error('Claude ist hier nicht verfügbar.'),{code:'none'});
+ const prompt=pjSys()+'\n\n'+pjCtx(p,o.full)+'\n\nAufgabe: '+task;const opt={cache:false};if(o.img)opt.images=[o.img];if(o.onText)opt.onText=o.onText;if(o.tier)opt.modelTier=o.tier;
+ const r=await sample(prompt,opt);return r&&r.text||''}
+function pjErr(e){return e&&e.code==='rate_limited'?'Gerade zu viele Anfragen – gleich nochmal versuchen.':e&&e.code==='not_granted'?'Claude-Zugriff wurde nicht erlaubt.':(e&&e.message)||'Claude hat nicht geantwortet.'}
+async function pjRun(id,fn){if(PJ.busy[id])return;PJ.busy[id]=true;pjSet(id,'Claude arbeitet …');document.querySelectorAll('[data-pa][data-busy="'+id+'"]').forEach(b=>b.disabled=true);
+ try{await fn();if(PJ.msg[id]&&PJ.msg[id].m==='Claude arbeitet …')pjSet(id,'')}catch(e){pjSet(id,pjErr(e),true)}finally{PJ.busy[id]=false;pjRender()}}
+
+/* Fotos */
+async function pjShrink(f,max){try{const b=await createImageBitmap(f);const s=Math.min(1,(max||1600)/Math.max(b.width,b.height));const c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(x=>r(x||f),'image/jpeg',.85));return{blob,w:c.width,h:c.height}}catch(e){return{blob:f,w:0,h:0}}}
+function pjPick(kind,arg){PJ.photo={kind,arg};const i=document.getElementById('pjFile');i.value='';i.click()}
+async function pjPhoto(file){const job=PJ.photo;PJ.photo=null;const p=pjCur();if(!job||!p||!file)return;
+ if(job.kind==='slide'){const sl=(p.slides||[])[job.arg];if(!sl)return;const{blob,w,h}=await pjShrink(file,1600);let asset=null;try{const A=await window.claude.use('assets');if(A){const r=await A.upload(blob);asset=r&&r.id||null}}catch(_){}
+  if(asset)sl.img={asset,w,h};else{const sm=await pjShrink(file,900);const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(sm.blob)});if(url.length>450000){pjSet('slides','Das Bild ist zu groß für diesen Speicher.',true);return}sl.img={data:url,w:sm.w,h:sm.h}}
+  await pjSave(p);pjRender();return}
+ const{blob}=await pjShrink(file,1800);
+ if(job.kind==='crit')return pjRun('crit',async()=>{const t=await pjAsk(p,'Auf dem Foto ist ein Aufgabenblatt oder Bewertungsbogen. Lies daraus die Bewertungskriterien und Vorgaben ab (z. B. Dauer, Umfang, Form, Termin, geforderte Inhalte). Antworte nur mit JSON: {"kriterien":["…"],"termin":"YYYY-MM-DD oder leer"}. Jedes Kriterium als kurzer, abhakbarer Punkt.',{img:blob,full:false});const j=pjJSON(t);(j.kriterien||[]).forEach(k=>{if(k&&!(p.crit||[]).some(c=>c.t===k))p.crit.push({t:String(k),done:false})});if(j.termin&&/^\d{4}-\d{2}-\d{2}$/.test(j.termin)&&!p.due)p.due=j.termin;pjLog(p,'Kriterien vom Aufgabenblatt abgelesen');await pjSave(p);pjSet('crit',(j.kriterien||[]).length+' Punkte übernommen.')});
+ if(job.kind==='src')return pjRun('src',async()=>{const t=await pjAsk(p,'Auf dem Foto ist die Titelseite, das Impressum oder der Kopf einer Quelle. Lies die Literaturangaben ab. Antworte nur mit JSON: {"typ":"buch|artikel|web|video|sonst","autoren":"Nachname, Vorname; Nachname, Vorname","titel":"","jahr":"","verlag":"Verlag, Website oder Institution","ort":"","auflage":"","zeitschrift":"","heft":"","seiten":"","url":""}. Felder, die nicht zu sehen sind, bleiben leer – nichts raten.',{img:blob,full:false});const j=pjJSON(t);
+  const s=pjSrcNew();Object.assign(s,{kind:PJ_SRC[j.typ]?j.typ:'buch',au:j.autoren||'',ti:j.titel||'',yr:j.jahr||'',pub:j.verlag||'',ort:j.ort||'',ed:j.auflage||'',jo:j.zeitschrift||'',heft:j.heft||'',pg:j.seiten||'',url:j.url||''});p.src.push(s);PJ.src=s.id;pjLog(p,'Literaturangaben von einem Foto abgelesen: '+(s.ti||'Quelle'));await pjSave(p);pjSet('src','Angaben übernommen – bitte kurz prüfen.')});
+ if(job.kind==='page'){const[sid]=[job.arg];return pjRun('ex'+sid,async()=>{const s=(p.src||[]).find(x=>x.id===sid);if(!s)return;const t=await pjAsk(p,'Schreib den Text auf dem Foto (eine Buch- oder Zeitschriftenseite) wortgetreu ab. Nur den Text, ohne Kommentar. Wenn eine Seitenzahl zu sehen ist, schreib in die erste Zeile „Seite: <Zahl>“.',{img:blob,full:false});
+  let pg='',txt=t.trim();const m=txt.match(/^Seite:\s*([\w–-]+)\s*\n/);if(m){pg=m[1];txt=txt.slice(m[0].length).trim()}s.ex=s.ex||[];s.ex.push({id:typeof uid==='function'?uid():Date.now().toString(36),pg,raw:txt,q:'',p:'',n:''});pjLog(p,'Seite abgeschrieben (Quelle: '+(s.ti||'')+')');await pjSave(p);pjSet('ex'+sid,'Seite abgeschrieben. Markiere das Wichtige und kopiere es ins Zitat-Feld.')})}}
+
+/* Webseite (nur Mac/PC): Titel, Autor und Datum aus den Metadaten */
+async function pjFetchMeta(p,s){if(!(typeof dxOn==='function'&&dxOn()&&typeof http==='function')){pjSet('src','Geht nur in der Mac- oder PC-App.',true);return}
+ if(!/^https?:\/\//i.test(s.url||'')){pjSet('src','Erst eine Adresse mit https:// eintragen.',true);return}
+ pjSet('src','Lese die Seite …');try{const r=await http({url:s.url,max:20,jar:'pj'});const h=String(r.text||'');
+  const meta=n=>{const re=new RegExp('<meta[^>]+(?:name|property)=["\']'+n+'["\'][^>]*>','ig');const out=[];let m;while((m=re.exec(h))){const c=m[0].match(/content=["']([^"']*)["']/i);if(c)out.push(c[1].trim())}return out};
+  const dec=t=>{const d=document.createElement('textarea');d.innerHTML=t;return d.value.replace(/\s+/g,' ').trim()};
+  const ti=meta('citation_title')[0]||meta('og:title')[0]||meta('dc.title')[0]||((h.match(/<title[^>]*>([\s\S]*?)<\/title>/i)||[])[1]||'');
+  const au=meta('citation_author').length?meta('citation_author'):meta('author').concat(meta('article:author')).filter(a=>!/^https?:/.test(a));
+  const dt=meta('citation_publication_date')[0]||meta('article:published_time')[0]||meta('dc.date')[0]||meta('date')[0]||'';
+  const site=meta('og:site_name')[0]||meta('citation_publisher')[0]||new URL(r.url||s.url).hostname.replace(/^www\./,'');
+  if(ti&&!s.ti)s.ti=dec(ti);if(au.length&&!s.au)s.au=au.slice(0,6).map(a=>{a=dec(a);if(a.includes(','))return a;const w=a.split(' ');return w.length>1?w.pop()+', '+w.join(' '):a}).join('; ');
+  const y=String(dt).match(/(19|20)\d{2}/);if(y&&!s.yr)s.yr=y[0];if(!s.pub)s.pub=dec(site);if(!s.acc)s.acc=pjYmd(pjNow());
+  await pjSave(p);pjSet('src',ti?'Angaben von der Seite übernommen – bitte prüfen.':'Die Seite hat kaum Angaben. Bitte von Hand ergänzen.');pjRender()}catch(e){pjSet('src','Seite nicht erreichbar: '+(e.message||e),true)}}
+
+function pjSrcNew(){return{id:typeof uid==='function'?uid():Date.now().toString(36),kind:'web',au:'',ti:'',yr:'',pub:'',ort:'',ed:'',jo:'',heft:'',pg:'',url:'',acc:pjYmd(pjNow()),chk:{},ex:[],note:''}}
+
+/* Dateien: Word (Aptos) und PowerPoint, selbst gebaut mit JSZip */
+const pjX=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+function pjDocx(o){const z=new JSZip();const pg=o.page||{w:11906,h:16838,m:1418,orient:''};
+ z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ const run=(t,r)=>`<w:r><w:rPr><w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:cs="Aptos"/>${r.b?'<w:b/>':''}${r.i?'<w:i/>':''}${r.c?`<w:color w:val="${r.c}"/>`:''}<w:sz w:val="${r.sz||24}"/><w:szCs w:val="${r.sz||24}"/></w:rPr><w:t xml:space="preserve">${pjX(t)}</w:t></w:r>`;
+ const P=o.paras.map(x=>{const ind=x.bul?'<w:ind w:left="360" w:hanging="240"/>':x.hang?'<w:ind w:left="567" w:hanging="567"/>':'';
+  return`<w:p><w:pPr>${x.brk?'<w:pageBreakBefore/>':''}<w:spacing w:before="${x.before||0}" w:after="${x.after==null?120:x.after}" w:line="${x.line||300}" w:lineRule="auto"/>${ind}${x.al?`<w:jc w:val="${x.al}"/>`:''}</w:pPr>${run((x.bul?'• ':'')+x.t,x)}</w:p>`}).join('');
+ z.file('word/document.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${P}<w:sectPr><w:pgSz w:w="${pg.w}" w:h="${pg.h}"${pg.orient?` w:orient="${pg.orient}"`:''}/><w:pgMar w:top="${pg.m}" w:right="${pg.m}" w:bottom="${pg.m}" w:left="${pg.m}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`);
+ return z.generateAsync({type:'uint8array'})}
+function pjOutline(p){const out=[];String(p.outline||'').split('\n').forEach(l=>{const t=l.trim();if(!t)return;if(/^#/.test(t))out.push({h:t.replace(/^#+\s*/,''),s:[]});else{const s=t.replace(/^[-•*]\s*/,'');if(!out.length)out.push({h:'',s:[]});out[out.length-1].s.push(s)}});return out}
+function pjMetaLine(p){return[PJ_ME(),pjSn(p.subj),p.due?pjDe(p.due):pjDe(pjYmd(pjNow()))].filter(Boolean).join(' · ')}
+function pjSlidesFromOutline(p){const O=pjOutline(p).filter(x=>x.h);const S0=[{kind:'title',t:p.title,b:[],n:''}];
+ if(O.length>2)S0.push({t:'Gliederung',b:O.map(x=>x.h),n:''});O.forEach(x=>S0.push({t:x.h,b:x.s.slice(0,8),n:''}));return S0}
+async function pjImgBytes(img){try{if(img.asset){const r=await fetch('/_blob/'+img.asset);if(!r.ok)return null;return new Uint8Array(await r.arrayBuffer())}if(img.data){const b=atob(img.data.split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}}catch(_){}return null}
+async function pjPptx(p){const z=new JSZip();const W=12192000,H=6858000,col=pjCol(p.subj).replace('#','').toUpperCase().slice(0,6);
+ const NS='xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
+ const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';const REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
+ const rels=L=>X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+L.map(([id,t,tg])=>`<Relationship Id="${id}" Type="${t.startsWith('http')?t:REL+t}" Target="${tg}"/>`).join('')+'</Relationships>';
+ const grp='<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>';
+ let sid=2;const rp=(o)=>`<a:rPr lang="de-DE" sz="${o.sz}"${o.b?' b="1"':''}${o.i?' i="1"':''} dirty="0"><a:solidFill><a:srgbClr val="${o.c||'1F2937'}"/></a:solidFill><a:latin typeface="${o.f||'Aptos'}"/><a:cs typeface="${o.f||'Aptos'}"/></a:rPr>`;
+ const para=(t,o)=>`<a:p><a:pPr${o.bul?' marL="342900" indent="-342900"':o.hang?' marL="457200" indent="-457200"':''}${o.al?` algn="${o.al}"`:''}>${o.sp?`<a:spcBef><a:spcPts val="${o.sp}"/></a:spcBef>`:''}${o.bul?`<a:buClr><a:srgbClr val="${col}"/></a:buClr><a:buFont typeface="Arial"/><a:buChar char="•"/>`:'<a:buNone/>'}</a:pPr><a:r>${rp(o)}<a:t>${pjX(t)}</a:t></a:r></a:p>`;
+ const box=(x,y,w,h,paras,o={})=>`<p:sp><p:nvSpPr><p:cNvPr id="${sid++}" name="${o.name||'Text'}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${o.anchor||'t'}"><a:normAutofit/></a:bodyPr><a:lstStyle/>${paras||'<a:p><a:endParaRPr lang="de-DE"/></a:p>'}</p:txBody></p:sp>`;
+ const rect=(x,y,w,h,c)=>`<p:sp><p:nvSpPr><p:cNvPr id="${sid++}" name="Akzent"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="${c}"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr></p:sp>`;
+ const pic=(rid,x,y,w,h)=>`<p:pic><p:nvPicPr><p:cNvPr id="${sid++}" name="Bild"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
+ const L=(p.slides||[]).slice();const bib=pjBib(p);if(bib.length)L.push({kind:'src',t:'Quellen',b:bib,n:''});
+ const N=L.length,foot=p.title+' · '+pjSn(p.subj);const ct=[],sldIds=[],presRels=[['rId1','slideMaster','slideMasters/slideMaster1.xml'],['rId2','notesMaster','notesMasters/notesMaster1.xml'],['rId3','theme','theme/theme1.xml'],['rId4','presProps','presProps.xml'],['rId5','viewProps','viewProps.xml'],['rId6','tableStyles','tableStyles.xml']];
+ let media=0;
+ for(let i=0;i<N;i++){const s=L[i],n=i+1;sid=2;let tree='';const srels=[['rId1','slideLayout','../slideLayouts/slideLayout1.xml'],['rId2','notesSlide','../notesSlides/notesSlide'+n+'.xml']];
+  tree+=rect(0,0,228600,H,col);
+  if(s.kind==='title'){tree+=box(1097280,1920240,9875520,1554480,para(s.t||p.title,{sz:4400,b:true,f:'Aptos Display'}),{anchor:'b',name:'Titel'});
+   tree+=rect(1097280,3611880,1371600,54864,col);tree+=box(1097280,3840480,9875520,548640,para(pjMetaLine(p),{sz:2000,c:'6B7280'}),{name:'Untertitel'});
+   if(p.question)tree+=box(1097280,4572000,9875520,1097280,para(p.question,{sz:2000,i:true,c:col}),{name:'Leitfrage'})}
+  else{tree+=box(731520,457200,10728960,868680,para(s.t||'',{sz:3200,b:true,f:'Aptos Display'}),{anchor:'b',name:'Titel'});tree+=rect(731520,1417320,1097280,45720,col);
+   let bw=10728960;if(s.img&&s.img.w){const bytes=await pjImgBytes(s.img);if(bytes){media++;const nm='image'+media+'.jpeg';z.file('ppt/media/'+nm,bytes);srels.push(['rId3','image','../media/'+nm]);
+     const bx=6858000,by=1645920,mw=4602480,mh=4389120;const sc=Math.min(mw/s.img.w,mh/s.img.h);const w=Math.round(s.img.w*sc),h=Math.round(s.img.h*sc);tree+=pic('rId3',bx+Math.round((mw-w)/2),by+Math.round((mh-h)/2),w,h);bw=5852160}}
+   const B=(s.b||[]).filter(x=>String(x).trim());const sz=s.kind==='src'?(B.length>8?1200:1400):B.length>7?1800:B.length>5?2000:2400;
+   tree+=box(731520,1737360,bw,4297680,B.map(t=>para(t,s.kind==='src'?{sz,hang:true,sp:400}:{sz,bul:true,sp:1000})).join(''),{name:'Inhalt'})}
+  tree+=box(731520,6355080,8229600,274320,para(foot,{sz:1100,c:'9CA3AF'}),{name:'Fußzeile'});tree+=box(10515600,6355080,944880,274320,para(n+' / '+N,{sz:1100,c:'9CA3AF',al:'r'}),{name:'Foliennummer'});
+  z.file('ppt/slides/slide'+n+'.xml',X+`<p:sld ${NS}><p:cSld><p:spTree>${grp}${tree}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`);
+  z.file('ppt/slides/_rels/slide'+n+'.xml.rels',rels(srels));
+  const notes=String(s.n||'').split('\n').map(t=>`<a:p><a:r><a:rPr lang="de-DE" sz="1200" dirty="0"/><a:t>${pjX(t)}</a:t></a:r></a:p>`).join('')||'<a:p><a:endParaRPr lang="de-DE"/></a:p>';
+  z.file('ppt/notesSlides/notesSlide'+n+'.xml',X+`<p:notes ${NS}><p:cSld><p:spTree>${grp}<p:sp><p:nvSpPr><p:cNvPr id="2" name="Folienbild"/><p:cNvSpPr><a:spLocks noGrp="1" noRot="1" noChangeAspect="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldImg" idx="2"/></p:nvPr></p:nvSpPr><p:spPr/></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Notizen"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="3"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/>${notes}</p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`);
+  z.file('ppt/notesSlides/_rels/notesSlide'+n+'.xml.rels',rels([['rId1','notesMaster','../notesMasters/notesMaster1.xml'],['rId2','slide','../slides/slide'+n+'.xml']]));
+  ct.push(`<Override PartName="/ppt/slides/slide${n}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/><Override PartName="/ppt/notesSlides/notesSlide${n}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>`);
+  sldIds.push(`<p:sldId id="${255+n}" r:id="rId${10+n}"/>`);presRels.push(['rId'+(10+n),'slide','slides/slide'+n+'.xml'])}
+ const CT='application/vnd.openxmlformats-officedocument.';
+ z.file('[Content_Types].xml',X+`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/ppt/presentation.xml" ContentType="${CT}presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="${CT}presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="${CT}presentationml.slideLayout+xml"/><Override PartName="/ppt/notesMasters/notesMaster1.xml" ContentType="${CT}presentationml.notesMaster+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="${CT}theme+xml"/><Override PartName="/ppt/theme/theme2.xml" ContentType="${CT}theme+xml"/><Override PartName="/ppt/presProps.xml" ContentType="${CT}presentationml.presProps+xml"/><Override PartName="/ppt/viewProps.xml" ContentType="${CT}presentationml.viewProps+xml"/><Override PartName="/ppt/tableStyles.xml" ContentType="${CT}presentationml.tableStyles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="${CT}extended-properties+xml"/>${ct.join('')}</Types>`);
+ z.file('_rels/.rels',rels([['rId1','officeDocument','ppt/presentation.xml'],['rId2','http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties','docProps/core.xml'],['rId3','extended-properties','docProps/app.xml']]));
+ const iso=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+ z.file('docProps/core.xml',X+`<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${pjX(p.title)}</dc:title><dc:creator>${pjX(PJ_ME()||'Schulzentrale')}</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${iso}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${iso}</dcterms:modified></cp:coreProperties>`);
+ z.file('docProps/app.xml',X+`<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Schulzentrale</Application><Slides>${N}</Slides><Notes>${N}</Notes></Properties>`);
+ z.file('ppt/presentation.xml',X+`<p:presentation ${NS} saveSubsetFonts="1"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:notesMasterIdLst><p:notesMasterId r:id="rId2"/></p:notesMasterIdLst><p:sldIdLst>${sldIds.join('')}</p:sldIdLst><p:sldSz cx="${W}" cy="${H}"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`);
+ z.file('ppt/_rels/presentation.xml.rels',rels(presRels));
+ z.file('ppt/presProps.xml',X+`<p:presentationPr ${NS}/>`);z.file('ppt/viewProps.xml',X+`<p:viewPr ${NS}><p:normalViewPr><p:restoredLeft sz="15620"/><p:restoredTop sz="94660"/></p:normalViewPr><p:gridSpacing cx="72008" cy="72008"/></p:viewPr>`);
+ z.file('ppt/tableStyles.xml',X+'<a:tblStyleLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" def="{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"/>');
+ const clr=`<a:dk1><a:srgbClr val="1F2937"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="1D2A44"/></a:dk2><a:lt2><a:srgbClr val="F3F4F6"/></a:lt2><a:accent1><a:srgbClr val="${col}"/></a:accent1><a:accent2><a:srgbClr val="F08A00"/></a:accent2><a:accent3><a:srgbClr val="16A34A"/></a:accent3><a:accent4><a:srgbClr val="7C3AED"/></a:accent4><a:accent5><a:srgbClr val="DC2626"/></a:accent5><a:accent6><a:srgbClr val="0891B2"/></a:accent6><a:hlink><a:srgbClr val="2563EB"/></a:hlink><a:folHlink><a:srgbClr val="7C3AED"/></a:folHlink>`;
+ const th=X+`<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Schulzentrale"><a:themeElements><a:clrScheme name="Schulzentrale">${clr}</a:clrScheme><a:fontScheme name="Aptos"><a:majorFont><a:latin typeface="Aptos Display"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Aptos"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Schulzentrale"><a:fillStyleLst>${'<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>'.repeat(3)}</a:fillStyleLst><a:lnStyleLst>${'<a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>'.repeat(3)}</a:lnStyleLst><a:effectStyleLst>${'<a:effectStyle><a:effectLst/></a:effectStyle>'.repeat(3)}</a:effectStyleLst><a:bgFillStyleLst>${'<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>'.repeat(3)}</a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults/><a:extraClrSchemeLst/></a:theme>`;
+ z.file('ppt/theme/theme1.xml',th);z.file('ppt/theme/theme2.xml',th);
+ const cmap='<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>';
+ z.file('ppt/slideMasters/slideMaster1.xml',X+`<p:sldMaster ${NS}><p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg><p:spTree>${grp}</p:spTree></p:cSld>${cmap}<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle><a:lvl1pPr><a:defRPr sz="3200"><a:latin typeface="+mj-lt"/></a:defRPr></a:lvl1pPr></p:titleStyle><p:bodyStyle><a:lvl1pPr><a:defRPr sz="2000"><a:latin typeface="+mn-lt"/></a:defRPr></a:lvl1pPr></p:bodyStyle><p:otherStyle><a:lvl1pPr><a:defRPr><a:latin typeface="+mn-lt"/></a:defRPr></a:lvl1pPr></p:otherStyle></p:txStyles></p:sldMaster>`);
+ z.file('ppt/slideMasters/_rels/slideMaster1.xml.rels',rels([['rId1','slideLayout','../slideLayouts/slideLayout1.xml'],['rId2','theme','../theme/theme1.xml']]));
+ z.file('ppt/slideLayouts/slideLayout1.xml',X+`<p:sldLayout ${NS} preserve="1"><p:cSld name="Leer"><p:spTree>${grp}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`);
+ z.file('ppt/slideLayouts/_rels/slideLayout1.xml.rels',rels([['rId1','slideMaster','../slideMasters/slideMaster1.xml']]));
+ z.file('ppt/notesMasters/notesMaster1.xml',X+`<p:notesMaster ${NS}><p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg><p:spTree>${grp}<p:sp><p:nvSpPr><p:cNvPr id="2" name="Folienbild"/><p:cNvSpPr><a:spLocks noGrp="1" noRot="1" noChangeAspect="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldImg" idx="2"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="381000" y="685800"/><a:ext cx="6096000" cy="3429000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln w="12700"><a:solidFill><a:srgbClr val="000000"/></a:solidFill></a:ln></p:spPr></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Notizen"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" sz="quarter" idx="3"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="685800" y="4400550"/><a:ext cx="5486400" cy="3600450"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="de-DE"/></a:p></p:txBody></p:sp></p:spTree></p:cSld>${cmap}<p:notesStyle><a:lvl1pPr><a:defRPr sz="1200"><a:solidFill><a:schemeClr val="tx1"/></a:solidFill><a:latin typeface="+mn-lt"/></a:defRPr></a:lvl1pPr></p:notesStyle></p:notesMaster>`);
+ z.file('ppt/notesMasters/_rels/notesMaster1.xml.rels',rels([['rId1','theme','../theme/theme2.xml']]));
+ return z.generateAsync({type:'uint8array'})}
+function pjCardsDocx(p){const L=(p.slides||[]);const N=L.length;const paras=[];
+ L.forEach((s,i)=>{const lines=String(s.n||'').split('\n').map(x=>x.trim()).filter(Boolean);const pts=lines.length?lines:(s.kind==='title'?['Begrüßung','Thema: '+p.title].concat(p.question?['Leitfrage: '+p.question]:[]):(s.b||[]).filter(Boolean));
+  paras.push({t:'Karte '+(i+1)+' / '+N+'  ·  Folie '+(i+1),sz:18,c:'6B7280',brk:i>0,after:60});paras.push({t:s.t||p.title,sz:30,b:true,after:160});
+  pts.forEach(t=>paras.push({t,sz:28,bul:true,after:100,line:320}))});
+ return pjDocx({page:{w:8391,h:5953,m:567,orient:'landscape'},paras})}
+function pjHandoutDocx(p){const O=pjOutline(p);const paras=[{t:p.title,sz:32,b:true,after:60},{t:pjMetaLine(p),sz:22,c:'6B7280',after:240}];
+ if(p.question)paras.push({t:'Leitfrage: '+p.question,sz:24,i:true,after:200});
+ if(O.length){paras.push({t:'Gliederung',sz:26,b:true,before:120,after:100});O.forEach((x,i)=>{if(x.h)paras.push({t:(i+1)+'. '+x.h,sz:24,b:true,before:80,after:60});x.s.forEach(t=>paras.push({t,sz:22,bul:true,after:40}))})}
+ const T=String(p.theses||'').split('\n').map(x=>x.trim()).filter(Boolean);if(T.length){paras.push({t:'Thesen',sz:26,b:true,before:200,after:100});T.forEach((t,i)=>paras.push({t:(i+1)+'. '+t.replace(/^\d+[.)]\s*/,''),sz:22,after:80}))}
+ const B=pjBib(p);if(B.length){paras.push({t:'Quellen',sz:26,b:true,before:200,after:100});B.forEach(t=>paras.push({t,sz:20,hang:true,after:60}))}
+ return pjDocx({paras})}
+function pjBibDocx(p){return pjDocx({paras:[{t:'Literaturverzeichnis',sz:32,b:true,after:60},{t:p.title+' · '+pjMetaLine(p),sz:22,c:'6B7280',after:240}].concat(pjBib(p).map(t=>({t,sz:24,hang:true,after:120})))})}
+function pjLogDocx(p){return pjDocx({paras:[{t:'Protokoll der KI-Nutzung',sz:32,b:true,after:60},{t:p.title+' · '+pjMetaLine(p),sz:22,c:'6B7280',after:200},{t:'Bei diesem Projekt habe ich Claude (KI) in der Schulzentrale für folgende Schritte genutzt:',sz:24,after:160}].concat((p.log||[]).map(l=>({t:new Date(l.t).toLocaleDateString('de-DE')+' – '+l.a,sz:22,bul:true,after:60}))).concat([{t:'Alle Inhalte habe ich selbst geprüft und verantworte sie.',sz:24,before:240}])})}
+async function pjFile(p,name,bytes,mime){name=String(name).replace(/[\/\\:*?"<>|]/g,'-').replace(/\s+/g,' ').trim();const ext=name.split('.').pop();
+ const base=(typeof SUB!=='undefined'&&SUB[p.subj]&&SUB[p.subj].mac)||'';
+ if(base&&typeof dxOn==='function'&&dxOn()){const dir=base+'/Projekte/'+String(p.title).replace(/[\/\\:*?"<>|]/g,'-').trim();try{await desktop.fs.mkdir(dir,{recursive:true})}catch(_){}
+  let nm=name,i=2;const stem=name.slice(0,-(ext.length+1));while(await desktop.fs.exists(dir+'/'+nm).catch(()=>false)){nm=stem+' ('+i+').'+ext;i++}
+  await desktop.fs.writeFile(dir+'/'+nm,bytes);if(desktop.shell)desktop.shell.openPath(dir+'/'+nm).catch(()=>{});return'Gespeichert in '+pjSn(p.subj)+' › Projekte › '+p.title+' und geöffnet.'}
+ const blob=new Blob([bytes],{type:mime});if(typeof dl!=='undefined'&&dl){try{await dl.save({filename:name,data:blob});return name+' bereitgestellt.'}catch(e){}}
+ const url=URL.createObjectURL(blob);PJ.dls.unshift({name,url});PJ.dls=PJ.dls.slice(0,4);return name+' ist fertig – unten zum Herunterladen.'}
+const PJ_MIME={docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation'};
+async function pjExport(p,what){if(typeof JSZip==='undefined'){pjSet('exp','Die Office-Bibliothek lädt noch – gleich nochmal.',true);return}
+ pjSet('exp','Erstelle Datei …');try{let bytes,name;
+  if(what==='pptx'){if((p.slides||[]).length<1)throw new Error('Erst Folien anlegen.');bytes=await pjPptx(p);name=p.title+'.pptx'}
+  else if(what==='cards'){if(!(p.slides||[]).length)throw new Error('Erst Folien anlegen.');bytes=await pjCardsDocx(p);name=p.title+' - Moderationskarten.docx'}
+  else if(what==='handout'){bytes=await pjHandoutDocx(p);name=p.title+' - '+(String(p.theses||'').trim()?'Thesenpapier':'Handout')+'.docx'}
+  else if(what==='bib'){if(!(p.src||[]).length)throw new Error('Noch keine Quellen eingetragen.');bytes=await pjBibDocx(p);name=p.title+' - Literaturverzeichnis.docx'}
+  else if(what==='log'){bytes=await pjLogDocx(p);name=p.title+' - KI-Protokoll.docx'}
+  const m=await pjFile(p,name,bytes,PJ_MIME[name.split('.').pop()]);pjSet('exp',m);pjRender()}catch(e){pjSet('exp',e.message||'Export fehlgeschlagen',true)}}
+
+/* Mindmap als SVG */
+function pjMapSvg(p){const m=p.map;if(!m||!(m.zw||[]).length)return'';const C=['#3069dc','#f08a00','#16a34a','#7c3aed','#dc2626','#0891b2','#ca8a04','#db2777'];
+ const cut=(t,n)=>{t=String(t);return t.length>n?t.slice(0,n-1)+'…':t};const Z=m.zw.slice(0,8).map((b,i)=>({t:String(b.t||''),p:(b.p||[]).slice(0,6).map(String),c:C[i%C.length]}));
+ const W=1000,cx=W/2,LH=30,GAP=22;const R=Z.slice(0,Math.ceil(Z.length/2)),Lf=Z.slice(Math.ceil(Z.length/2));
+ const hOf=b=>Math.max(1,b.p.length)*LH;const side=L=>L.reduce((a,b)=>a+hOf(b),0)+GAP*Math.max(0,L.length-1);const H=Math.max(side(R),side(Lf),80)+60,cy=H/2;let g='',lab='';
+ [[R,1],[Lf,-1]].forEach(([L,dir])=>{let y=cy-side(L)/2;L.forEach(b=>{const h=hOf(b),by=y+h/2,bx=cx+dir*195;const pw=Math.min(190,Math.max(90,cut(b.t,20).length*9+28));
+  g+=`<path d="M${cx+dir*110},${cy} C${cx+dir*150},${cy} ${bx-dir*(pw/2+40)},${by} ${bx-dir*pw/2},${by}" fill="none" stroke="${b.c}" stroke-width="4" stroke-linecap="round"/>`;
+  b.p.forEach((t,j)=>{const ly=y+j*LH+LH/2,lx=bx+dir*(pw/2+38);g+=`<path d="M${bx+dir*pw/2},${by} C${bx+dir*(pw/2+24)},${by} ${lx-dir*22},${ly} ${lx-dir*6},${ly}" fill="none" stroke="${b.c}" stroke-width="1.8" opacity=".75"/>`;
+   lab+=`<g><title>${pjE(t)}</title><circle cx="${lx}" cy="${ly}" r="4" fill="${b.c}"/><text x="${lx+dir*10}" y="${ly+5}" text-anchor="${dir>0?'start':'end'}">${pjE(cut(t,21))}</text></g>`});
+  lab+=`<g><title>${pjE(b.t)}</title><rect x="${bx-pw/2}" y="${by-17}" width="${pw}" height="34" rx="17" fill="var(--card)" stroke="${b.c}" stroke-width="2.5"/><text x="${bx}" y="${by+6}" text-anchor="middle" font-weight="600">${pjE(cut(b.t,20))}</text></g>`;y+=h+GAP})});
+ const ct=p.question||p.topic||p.title;const words=String(ct).split(/\s+/);const lines=[''];words.forEach(w=>{if((lines[lines.length-1]+' '+w).trim().length>22&&lines.length<3)lines.push(w);else lines[lines.length-1]=(lines[lines.length-1]+' '+w).trim()});if(words.join(' ').length>lines.join(' ').length)lines[lines.length-1]=cut(lines[lines.length-1]+'…',26);
+ const chh=lines.length*20+24;
+ return`<svg class="pjMap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mindmap">${g}<g class="c"><title>${pjE(ct)}</title><rect x="${cx-110}" y="${cy-chh/2}" width="220" height="${chh}" rx="18" fill="${pjCol(p.subj)}"/>${lines.map((l,i)=>`<text x="${cx}" y="${cy-chh/2+28+i*20}" text-anchor="middle">${pjE(l)}</text>`).join('')}</g>${lab}</svg>`}
+function pjMapToOutline(p){const m=p.map;if(!m)return'';const L=['# Einleitung','- Hinführung zum Thema'];if(p.question)L.push('- Leitfrage: '+p.question);(m.zw||[]).forEach(b=>{L.push('# '+b.t);(b.p||[]).forEach(t=>L.push('- '+t))});L.push('# Fazit','- Antwort auf die Leitfrage','- Ausblick');return L.join('\n')}
+
+/* Oberfläche */
+function pjSoon(){if((location.hash||'').slice(1)!=='projekte')return;const a=document.activeElement;if(a&&a.closest&&a.closest('#pjRoot')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){PJ.later=true;return}pjRender()}
+function pjRender(){const root=document.getElementById('pjRoot');if(!root)return;PJ.later=false;const y=window.scrollY;const p=pjCur();root.innerHTML=p?pjViewProject(p):pjViewList();if(p)window.scrollTo(0,y)}
+function pjViewList(){const act=PJ.list.filter(p=>!p.archived).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1),arc=PJ.list.filter(p=>p.archived);
+ const item=p=>{const d=pjDone(p),k=pjDays(p.due);return`<button type="button" class="card pjItem" data-pa="open" data-id="${pjE(p.id)}"><div class="pjMeta">${typeof stag==='function'?stag(p.subj):pjE(pjSn(p.subj))}<span>${pjE(PJ_TYPES[p.type]||'')}</span></div><h3>${pjE(p.title)}</h3><div class="pjMeta">${p.due?'<span>'+(k==null?'':k<0?'Termin vorbei':k===0?'heute':k===1?'morgen':'in '+k+' Tagen')+' · '+pjE(pjDe(p.due))+'</span>':'<span>kein Termin</span>'}<span>${(p.src||[]).length} Quellen</span></div><div class="pjBar" aria-label="Fortschritt">${PJ_PH.map(([id])=>`<i class="${d[id]?'on':''}"></i>`).join('')}</div></button>`};
+ const subs=pjSubs();
+ return`<div class="head"><div><h1>Projekte</h1><p>Recherche, wissenschaftliches Arbeiten und Präsentation – Schritt für Schritt</p></div><div class="acts"><button class="btn pri" type="button" data-pa="newform">Neues Projekt</button></div></div>
+ <div class="card" id="pjNewCard" ${PJ.newOpen||!PJ.list.length?'':'hidden'} style="margin-bottom:16px"><h2>Neues Projekt</h2><form class="pjF" id="pjNewForm">
+ <div><label class="f" for="pjNT">Titel</label><input type="text" id="pjNT" required placeholder="z. B. Referat: Gentechnik in der Landwirtschaft"></div>
+ <div class="pjR3"><div><label class="f" for="pjNS">Fach</label><select id="pjNS">${subs.map(k=>`<option value="${pjE(k)}">${pjE(pjSn(k))}</option>`).join('')}</select></div><div><label class="f" for="pjNA">Art</label><select id="pjNA">${Object.entries(PJ_TYPES).map(([k,v])=>`<option value="${k}">${pjE(v)}</option>`).join('')}</select></div><div><label class="f" for="pjND">Termin</label><input type="date" id="pjND"></div></div>
+ <div><label class="f" for="pjNO">Oberthema <span class="muted">(optional)</span></label><input type="text" id="pjNO" placeholder="z. B. Grüne Gentechnik"></div>
+ <div class="pjActs"><button class="btn pri" type="submit">Projekt anlegen</button>${PJ.list.length?'<button class="btn" type="button" data-pa="newclose">Abbrechen</button>':''}</div></form></div>
+ ${act.length?`<div class="pjList">${act.map(item).join('')}</div>`:PJ.list.length?'':`<div class="card"><div class="pjHint"><b>So funktioniert’s:</b> Du legst ein Projekt an und gehst durch sechs Phasen – vom Thema über Recherche, Quellen und Gliederung bis zur fertigen PowerPoint mit Moderationskarten. Claude begleitet dich als Coach: Es stellt Rückfragen, erklärt Methoden und gibt Feedback${PJ_FULL?' und kann auf Wunsch Folien ausformulieren':''}. Die Zwischenschritte erscheinen automatisch unter Heute.</div></div>`}
+ ${arc.length?`<details style="margin-top:16px"><summary class="muted" style="cursor:pointer">Archiv (${arc.length})</summary><div class="pjList" style="margin-top:12px">${arc.map(item).join('')}</div></details>`:''}`}
+function pjViewProject(p){const d=pjDone(p),ph=PJ.phase;const k=pjDays(p.due);
+ return`<button class="pjBack" type="button" data-pa="back">‹ Alle Projekte</button>
+ <div class="pjTop"><h1>${pjE(p.title)}</h1>${typeof stag==='function'?stag(p.subj):''}<span class="muted small">${pjE(PJ_TYPES[p.type]||'')}${p.due?' · '+(k<0?'Termin vorbei':k===0?'heute':'noch '+k+' Tage')+' ('+pjE(pjDe(p.due))+')':''}</span></div>
+ <nav class="pjSteps" aria-label="Phasen">${PJ_PH.map(([id,t],i)=>`<button type="button" data-pa="phase" data-ph="${id}" class="${d[id]?'ok':''}"${ph===id?' aria-current="step"':''}><b>${d[id]?'✓':i+1}</b>${t}</button>`).join('')}</nav>
+ <div id="pjFlash" class="pjMsg"></div>
+ ${ph==='gliederung'&&p.map?`<div class="card" style="margin-bottom:16px"><h2>Mindmap</h2><div class="pjMapWrap">${pjMapSvg(p)}</div></div>`:''}
+ <div class="pjGrid"><div class="pjCol">${({thema:pjPThema,recherche:pjPRech,quellen:pjPQuellen,gliederung:pjPGl,praesentation:pjPPraes,abschluss:pjPAbschluss}[ph]||pjPThema)(p)}</div><div class="pjCol">${pjSide(p)}${pjCoach(p)}</div></div>`}
+const pjAI=(id,label,o={})=>typeof sample==='function'&&sample?`<button class="btn${o.pri?' pri':''}" type="button" data-pa="${o.pa||id}" data-busy="${o.busy||id}"${o.arg!=null?` data-arg="${pjE(o.arg)}"`:''}${PJ.busy[o.busy||id]?' disabled':''}>${label}</button>`:'';
+function pjPThema(p){const sug=p._lf||[];
+ return`<div class="card"><h2>Thema & Leitfrage</h2><div class="pjF">
+ <div><label class="f" for="pjTop">Oberthema</label><input type="text" id="pjTop" data-pf="topic" value="${pjE(p.topic)}" placeholder="Worum geht es grob?"></div>
+ <div><label class="f" for="pjQ">Leitfrage</label><textarea id="pjQ" data-pf="question" placeholder="Eine offene Frage, die du im Projekt beantwortest – z. B. „Inwiefern …?“">${pjE(p.question)}</textarea></div>
+ <div class="pjActs">${pjAI('lf','Leitfrage finden',{pri:!p.question})}${p.question?pjAI('lfck','Leitfrage prüfen'):''}</div>${pjMsgEl('lf')}
+ ${sug.length?`<div class="pjSug">${sug.map((s,i)=>`<div><b>${pjE(s.frage)}</b><p>${pjE(s.warum||'')}</p><button class="btn" type="button" data-pa="lfuse" data-arg="${i}">Übernehmen</button></div>`).join('')}</div>`:''}
+ ${p._lfck?`<div class="pjBox ai">${pjE(p._lfck)}</div>`:''}
+ <div><label class="f" for="pjH">Hypothesen <span class="muted">(deine Vermutungen vor der Recherche)</span></label><textarea id="pjH" data-pf="hyp" placeholder="Ich vermute, dass …">${pjE(p.hyp)}</textarea></div>
+ <p class="pjHint"><b>Gute Leitfragen</b> sind offen (nicht mit Ja/Nein zu beantworten), eingegrenzt (Zeit, Ort, Gruppe) und mit Quellen beantwortbar. Operatoren wie „erörtern“ oder „beurteilen“ zeigen, was erwartet wird.</p></div></div>
+ <div class="card"><h2>Vorgaben & Bewertung <span class="muted">${(p.crit||[]).filter(c=>c.done).length}/${(p.crit||[]).length}</span></h2>
+ ${(p.crit||[]).length?(p.crit||[]).map((c,i)=>`<div class="pjRow${c.done?' done':''}"><input type="checkbox" data-pc="${i}"${c.done?' checked':''} aria-label="erfüllt"><span>${pjE(c.t)}</span><button class="pjX" type="button" data-pa="critdel" data-arg="${i}" aria-label="Entfernen">×</button></div>`).join(''):'<p class="pjHint">Was verlangt die Lehrkraft? Trag die Kriterien ein oder fotografiere das Aufgabenblatt – dann hakst du sie am Ende ab.</p>'}
+ <form class="pjActs" id="pjCritForm" style="margin-top:10px"><input type="text" id="pjCritIn" placeholder="z. B. 10–15 Minuten, Handout, 3 Quellen" style="flex:1;min-width:180px"><button class="btn" type="submit">Hinzufügen</button>${typeof sample==='function'&&sample?'<button class="btn" type="button" data-pa="photo" data-arg="crit">Aufgabenblatt fotografieren</button>':''}</form>${pjMsgEl('crit')}</div>`}
+function pjPRech(p){const T=p.terms;const W=(PJ_WHERE[p.subj]||[]).concat(PJ_WHERE._);
+ return`<div class="card"><h2>Suchbegriffe</h2><div class="pjF">
+ <p class="pjHint">Mit den richtigen Wörtern findest du mehr: Fachbegriffe, Synonyme und englische Begriffe. Kombiniere sie mit AND, OR und "Anführungszeichen" für feste Wortgruppen.</p>
+ <div class="pjActs">${pjAI('terms',T?'Neue Vorschläge':'Suchbegriffe vorschlagen',{pri:!T})}</div>${pjMsgEl('terms')}
+ ${T?[['deutsch','Deutsch'],['fach','Fachbegriffe'],['englisch','Englisch'],['kombinationen','Suchanfragen']].filter(([k])=>(T[k]||[]).length).map(([k,l])=>`<div><label class="f">${l}</label><div class="pjChips">${T[k].map(t=>`<span class="pjChip"><span>${pjE(t)}</span><button type="button" data-pa="copy" data-arg="${pjE(t)}" aria-label="Kopieren" title="Kopieren">⧉</button></span>`).join('')}</div></div>`).join(''):''}
+ <div><label class="f" for="pjTO">Eigene Notizen zur Suche</label><textarea id="pjTO" data-pf="termsOwn" placeholder="Was hast du schon gesucht, was hat geklappt?">${pjE(p.termsOwn)}</textarea></div></div></div>
+ <div class="card"><h2>Wo suchen?</h2><div>${W.map(([n,u,t])=>`<div class="pjRow" style="grid-template-columns:minmax(0,1fr) auto"><span><a href="${pjE(u)}" target="_blank" rel="noopener">${pjE(n)}</a><br><small style="white-space:normal">${pjE(t)}</small></span><span></span></div>`).join('')}</div>
+ <p class="pjHint" style="margin-top:10px"><b>Wikipedia</b> ist ein guter Einstieg, aber keine zitierfähige Quelle. Nutze die Einzelnachweise unten im Artikel. <b>Bücher</b> findest du in der Stadtbibliothek und über die Onleihe.</p></div>`}
+function pjSrcForm(p,s){const k=s.kind;const f=(id,l,ph,w)=>`<div${w?' style="grid-column:1/-1"':''}><label class="f">${l}</label><input type="${id==='url'?'url':id==='acc'?'date':'text'}" data-ps="${pjE(s.id)}" data-k="${id}" value="${pjE(s[id])}" placeholder="${pjE(ph||'')}"></div>`;
+ return`<div class="pjF"><div class="pjR2"><div><label class="f">Art</label><select data-ps="${pjE(s.id)}" data-k="kind">${Object.entries(PJ_SRC).map(([a,b])=>`<option value="${a}"${a===k?' selected':''}>${b}</option>`).join('')}</select></div>${f('yr','Jahr','z. B. 2023')}</div>
+ ${f('au','Autor(en)','Nachname, Vorname; Nachname, Vorname',1)}${f('ti','Titel','',1)}
+ <div class="pjR2">${k==='artikel'?f('jo','Zeitschrift / Zeitung')+f('heft','Heft / Ausgabe')+f('pg','Seiten','z. B. 12–15'):''}${k==='buch'?f('pub','Verlag')+f('ort','Ort')+f('ed','Auflage','z. B. 3'):''}${k==='web'||k==='video'?f('pub','Website / Herausgeber','z. B. bpb'):''}${k==='sonst'?f('pub','Herausgeber / Institution'):''}</div>
+ ${k==='web'||k==='video'?`<div class="pjR2">${f('url','Adresse (URL)','https://…')}${f('acc','Abgerufen am')}</div>`:''}
+ <div class="pjActs">${(k==='web'||k==='video')&&typeof dxOn==='function'&&dxOn()?`<button class="btn" type="button" data-pa="srcmeta" data-arg="${pjE(s.id)}">Angaben von der Seite holen</button>`:''}<button class="btn" type="button" data-pa="srcdel" data-arg="${pjE(s.id)}">${PJ.del===s.id?'Wirklich löschen?':'Quelle löschen'}</button></div></div>`}
+function pjSrcCheck(p,s){const c=s.chk||{};const Q=[['au','Wer hat es geschrieben – erkennbar und fachkundig?'],['akt','Ist es aktuell genug für dein Thema?'],['zw','Will es sachlich informieren (nicht werben oder überreden)?'],['bel','Sind Aussagen belegt, z. B. mit Quellen oder Daten?']];
+ return`<div><label class="f">Quellencheck</label>${Q.map(([k,t])=>`<div class="pjQ"><span>${t}</span><span class="seg">${[['j','ja'],['t','teils'],['n','nein']].map(([v,l])=>`<button type="button" data-pa="chk" data-arg="${pjE(s.id)}|${k}|${v}" aria-pressed="${c[k]===v}">${l}</button>`).join('')}</span></div>`).join('')}
+ <div class="pjActs" style="margin-top:8px">${pjAI('ck'+s.id,'Claude um Einschätzung bitten',{pa:'srcai',arg:s.id})}</div>${pjMsgEl('ck'+s.id)}${c.why?`<div class="pjBox ai" style="margin-top:8px">${pjE(c.why)}</div>`:''}</div>`}
+function pjExHTML(p,s,e){const ind=pjInText(s,p.style,e.pg,true),dir=pjInText(s,p.style,e.pg,false);
+ return`<div class="pjEx"><div class="pjR2"><div><label class="f">Seite</label><input type="text" data-pe="${pjE(s.id)}|${pjE(e.id)}" data-k="pg" value="${pjE(e.pg)}" placeholder="z. B. 42"></div><div style="display:flex;align-items:end;justify-content:flex-end"><button class="pjX" type="button" data-pa="exdel" data-arg="${pjE(s.id)}|${pjE(e.id)}" aria-label="Exzerpt löschen">×</button></div></div>
+ ${e.raw?`<details><summary class="muted small" style="cursor:pointer">Abgeschriebener Seitentext</summary><textarea data-pe="${pjE(s.id)}|${pjE(e.id)}" data-k="raw" style="margin-top:6px">${pjE(e.raw)}</textarea></details>`:''}
+ <div><label class="f">Wörtliches Zitat</label><textarea data-pe="${pjE(s.id)}|${pjE(e.id)}" data-k="q" placeholder="Genau so, wie es in der Quelle steht">${pjE(e.q)}</textarea></div>
+ ${e.q?`<div class="pjCopy"><code>„${pjE(e.q)}“ ${pjE(p.style==='apa'?dir:'¹')}</code><button class="btn" type="button" data-pa="copy" data-arg="${pjE('„'+e.q+'“ '+(p.style==='apa'?dir:''))}">Kopieren</button></div>${p.style==='apa'?'':`<div class="pjCopy"><code>Fußnote ¹: ${pjE(dir)}</code><button class="btn" type="button" data-pa="copy" data-arg="${pjE(dir)}">Kopieren</button></div>`}`:''}
+ <div><label class="f">In eigenen Worten <span class="muted">(Paraphrase)</span></label><textarea data-pe="${pjE(s.id)}|${pjE(e.id)}" data-k="p" placeholder="Was sagt die Stelle? Ohne Blick auf den Text formulieren.">${pjE(e.p)}</textarea></div>
+ ${e.p?`<div class="pjCopy"><code>${pjE(p.style==='apa'?ind:'Fußnote: '+ind)}</code><button class="btn" type="button" data-pa="copy" data-arg="${pjE(ind)}">Kopieren</button></div>`:''}</div>`}
+function pjPQuellen(p){const open=(p.src||[]).find(s=>s.id===PJ.src);
+ return`<div class="card"><h2><span>Quellenkartei <span class="muted">${(p.src||[]).length}</span></span><select data-pf="style" aria-label="Zitierweise" style="width:auto;font-size:14px;padding:5px 8px"><option value="de"${p.style!=='apa'?' selected':''}>Deutsche Zitierweise (Fußnoten)</option><option value="apa"${p.style==='apa'?' selected':''}>APA (Autor-Jahr)</option></select></h2>
+ <div class="pjActs" style="margin-bottom:12px"><button class="btn pri" type="button" data-pa="srcadd">Quelle hinzufügen</button>${typeof sample==='function'&&sample?'<button class="btn" type="button" data-pa="photo" data-arg="src">Titelseite fotografieren</button>':''}</div>${pjMsgEl('src')}
+ ${(p.src||[]).length?'':'<p class="pjHint">Trag jede Quelle gleich beim Lesen ein – dann musst du am Ende nichts suchen. Welche Zitierweise gilt, sagt dir deine Lehrkraft.</p>'}
+ ${(p.src||[]).map(s=>{const L=pjLampOf(s),o=s.id===PJ.src;return`<div class="pjSrc${o?' open':''}"><div class="pjActs" style="justify-content:space-between"><span class="pjLamp ${L}">${PJ_LAMP[L]}</span><button class="btn" type="button" data-pa="srcopen" data-arg="${pjE(s.id)}">${o?'Schließen':'Bearbeiten'}</button></div><div class="cit">${pjE(pjCite(s,p.style))}</div>
+  ${o?pjSrcForm(p,s)+pjSrcCheck(p,s)+`<div><label class="f">Exzerpte <span class="muted">${(s.ex||[]).length}</span></label>${(s.ex||[]).map(e=>pjExHTML(p,s,e)).join('')}<div class="pjActs" style="margin-top:8px"><button class="btn" type="button" data-pa="exadd" data-arg="${pjE(s.id)}">Exzerpt hinzufügen</button>${typeof sample==='function'&&sample?`<button class="btn" type="button" data-pa="photo" data-arg="page|${pjE(s.id)}"${PJ.busy['ex'+s.id]?' disabled':''}>Seite fotografieren</button>`:''}</div>${pjMsgEl('ex'+s.id)}</div>`:`<div class="pjMeta"><span>${(s.ex||[]).length} Exzerpte</span></div>`}</div>`}).join('')}</div>
+ ${(p.src||[]).length?`<div class="card"><h2>Literaturverzeichnis <button class="btn" type="button" data-pa="exp" data-arg="bib">Als Word</button></h2><div class="pjBib">${pjBib(p).map(t=>`<div>${pjE(t)}</div>`).join('')}</div>${pjMsgEl('exp')}</div>`:''}`}
+function pjPGl(p){const O=pjOutline(p);
+ return`<div class="card"><h2>Ideen sammeln & Mindmap</h2><div class="pjF"><p class="pjHint">Schreib alles auf, was dir zum Thema einfällt – ungeordnet. Claude sortiert deine Ideen danach in Zweige.</p>
+ <div class="pjChips">${(p.ideas||[]).map((t,i)=>`<span class="pjChip"><span>${pjE(t)}</span><button type="button" data-pa="ideadel" data-arg="${i}" aria-label="Entfernen">×</button></span>`).join('')}</div>
+ <form class="pjActs" id="pjIdeaForm"><input type="text" id="pjIdeaIn" placeholder="Idee, Stichwort, Aspekt …" style="flex:1;min-width:180px" value="${pjE(PJ.idea)}"><button class="btn" type="submit">Hinzufügen</button></form>
+ <div class="pjActs">${(p.ideas||[]).length>=3?pjAI('map',p.map?'Mindmap neu ordnen':'Mindmap erstellen',{pri:!p.map}):'<span class="pjHint">Ab drei Ideen kann Claude eine Mindmap bauen.</span>'}${p.map?'<button class="btn" type="button" data-pa="map2gl">Als Gliederung übernehmen</button>':''}</div>${pjMsgEl('map')}${p.map?'<p class="pjHint">Die Mindmap steht oben über den Karten.</p>':''}</div></div>
+ <div class="card"><h2>Gliederung</h2><div class="pjF"><p class="pjHint">Überschriften mit <b>#</b>, Unterpunkte mit <b>-</b>. Klassisch: Einleitung (mit Leitfrage) – Hauptteil – Fazit (Antwort auf die Leitfrage).</p>
+ <textarea class="pjBig" data-pf="outline" placeholder="# Einleitung&#10;- Hinführung&#10;- Leitfrage&#10;# Hauptteil 1&#10;- …&#10;# Fazit">${pjE(p.outline)}</textarea>
+ <div class="pjActs">${pjAI('gl',PJ_FULL?'Gliederung vorschlagen':'Gliederungsvorschlag',{pri:!p.outline})}${p.outline?pjAI('glfb','Feedback zur Gliederung'):''}</div>${pjMsgEl('gl')}${pjMsgEl('glfb')}
+ ${p._gl?`<div class="pjBox ai">${pjE(p._gl)}</div><div class="pjActs"><button class="btn" type="button" data-pa="gluse">Vorschlag übernehmen</button><button class="btn" type="button" data-pa="glx">Verwerfen</button></div>`:''}
+ ${p._glfb?`<div class="pjBox ai">${pjE(p._glfb)}</div>`:''}
+ ${O.length?`<div class="pjOut">${O.map((x,i)=>`${x.h?`<div class="h">${i+1}. ${pjE(x.h)}</div>`:''}${x.s.map(t=>`<div class="s">${pjE(t)}</div>`).join('')}`).join('')}</div>`:''}</div></div>`}
+function pjThumb(p,s,i){const img=s.img?(s.img.data||(s.img.asset?'/_blob/'+s.img.asset:'')):'';return`<div class="pjThumb${s.kind==='title'?' title':''}" style="--pjc:${pjE(pjCol(p.subj))}"><b>${pjE(s.t||'')}</b>${s.kind==='title'?`<span>${pjE(pjMetaLine(p))}</span>`:(s.b||[]).slice(0,5).map(t=>`<span>• ${pjE(t)}</span>`).join('')}${img?`<img src="${pjE(img)}" alt="">`:''}</div><div class="no">Folie ${i+1}</div>`}
+function pjPPraes(p){const L=p.slides||[];
+ return`<div class="card"><h2><span>Folien <span class="muted">${L.length}</span></span></h2>
+ ${L.length?'':`<p class="pjHint">Aus deiner Gliederung werden Folien: eine Titelfolie, eine Übersicht und eine Folie je Abschnitt. Die Quellenfolie hängt die App beim Export automatisch an.</p>`}
+ <div class="pjActs" style="margin-bottom:12px"><button class="btn${L.length?'':' pri'}" type="button" data-pa="sl4gl"${PJ.del==='slides'?' style="border-color:var(--bad);color:var(--bad)"':''}>${L.length?(PJ.del==='slides'?'Wirklich neu erstellen? Änderungen gehen verloren':'Neu aus Gliederung'):'Folien aus Gliederung erstellen'}</button>${PJ_FULL&&L.length?pjAI('slfull','Folien ausformulieren'):''}${L.length?pjAI('slfb','Feedback zu den Folien'):''}</div>${pjMsgEl('slides')}${pjMsgEl('slfb')}${pjMsgEl('slfull')}
+ ${p._slfb?`<div class="pjBox ai" style="margin-bottom:12px">${pjE(p._slfb)}</div>`:''}
+ <div class="pjSlides">${L.map((s,i)=>`<div class="pjSlide"><div>${pjThumb(p,s,i)}</div><div class="pjF">
+  <input type="text" data-psl="${i}" data-k="t" value="${pjE(s.t)}" aria-label="Folientitel" placeholder="Folientitel">
+  ${s.kind==='title'?'':`<textarea data-psl="${i}" data-k="b" aria-label="Stichpunkte" placeholder="Ein Stichpunkt pro Zeile – kurz halten">${pjE((s.b||[]).join('\n'))}</textarea>`}
+  <textarea data-psl="${i}" data-k="n" aria-label="Sprechernotizen" placeholder="Sprechernotizen: Was sagst du zu dieser Folie? (erscheinen auch auf den Moderationskarten)" style="min-height:64px">${pjE(s.n)}</textarea>
+  <div class="pjActs">${s.kind==='title'?'':`<button class="btn" type="button" data-pa="slimg" data-arg="${i}">${s.img?'Bild ersetzen':'Bild hinzufügen'}</button>${s.img?`<button class="btn" type="button" data-pa="slimgdel" data-arg="${i}">Bild entfernen</button>`:''}`}<button class="pjX" type="button" data-pa="slup" data-arg="${i}" aria-label="Nach oben"${i===0?' disabled':''}>↑</button><button class="pjX" type="button" data-pa="sldown" data-arg="${i}" aria-label="Nach unten"${i===L.length-1?' disabled':''}>↓</button><button class="pjX" type="button" data-pa="sldel" data-arg="${i}" aria-label="Folie löschen">×</button></div></div></div>`).join('')}</div>
+ ${L.length?'<div class="pjActs" style="margin-top:10px"><button class="btn" type="button" data-pa="sladd">Folie hinzufügen</button></div>':''}</div>
+ <div class="card"><h2>Thesen <span class="muted">optional, für ein Thesenpapier</span></h2><textarea data-pf="theses" placeholder="Eine These pro Zeile – eine zugespitzte Behauptung, über die man diskutieren kann">${pjE(p.theses)}</textarea>${PJ_FULL?'':'<p class="pjHint" style="margin-top:8px">Formuliere deine Thesen selbst. Im Coach-Feld kannst du Claude fragen, ob sie zugespitzt genug sind.</p>'}</div>`}
+function pjPAbschluss(p){const r=p.refl||{};const f=(k,l,ph)=>`<div><label class="f">${l}</label><textarea data-pf="refl.${k}" placeholder="${pjE(ph)}">${pjE(r[k])}</textarea></div>`;
+ return`<div class="card"><h2>Reflexion</h2><div class="pjF">${f('good','Was lief gut?','z. B. Die Recherche in der Onleihe hat viel gebracht …')}${f('bad','Was würde ich beim nächsten Mal anders machen?','z. B. Früher mit den Folien anfangen …')}${f('learn','Was nehme ich mit?','')}
+ <div class="pjR2"><div><label class="f">Note / Punkte</label><input type="text" data-pf="refl.grade" value="${pjE(r.grade)}" placeholder="z. B. 12 Punkte"></div><div><label class="f">Feedback der Lehrkraft</label><input type="text" data-pf="refl.fb" value="${pjE(r.fb)}"></div></div></div></div>
+ <div class="card"><h2>KI-Protokoll <button class="btn" type="button" data-pa="exp" data-arg="log">Als Word</button></h2><p class="pjHint" style="margin-bottom:8px">Hier steht, wobei Claude geholfen hat. Praktisch, wenn deine Lehrkraft danach fragt oder eine Eigenständigkeitserklärung verlangt.</p>
+ ${(p.log||[]).length?`<div class="pjLog">${p.log.slice().reverse().map(l=>`<div><small>${new Date(l.t).toLocaleDateString('de-DE')}</small><span>${pjE(l.a)}</span></div>`).join('')}</div>`:'<p class="pjHint">Noch keine KI-Hilfe genutzt.</p>'}${pjMsgEl('exp')}</div>
+ <div class="card"><h2>Projekt</h2><div class="pjActs"><button class="btn${p.archived?'':' pri'}" type="button" data-pa="archive">${p.archived?'Aus dem Archiv holen':'Projekt abschließen und archivieren'}</button><button class="btn" type="button" data-pa="pjdel">${PJ.del===p.id?'Wirklich löschen?':'Projekt löschen'}</button></div></div>`}
+function pjSide(p){const ph=PJ.phase;const plan=(p.plan||[]).map(s=>({...s,todo:(S.todos||[]).find(t=>t.id===s.id)}));
+ let html=`<div class="card"><h2>Zeitplan</h2>${plan.length?plan.map(s=>`<div class="pjRow${s.todo&&s.todo.done?' done':''}"><input type="checkbox" data-pt="${pjE(s.id)}"${s.todo&&s.todo.done?' checked':''}${s.todo?'':' disabled'} aria-label="erledigt"><span>${pjE(s.t)}</span><small>${pjE(pjDe(s.d).slice(0,6))}</small></div>`).join(''):`<p class="pjHint">${p.due?'Die App plant rückwärts vom Termin – die Schritte erscheinen unter Heute und Aufgaben.':'Trag unten einen Termin ein, dann plant die App rückwärts.'}</p>`}
+ <div class="pjActs" style="margin-top:10px">${p.due?`<button class="btn${plan.length?'':' pri'}" type="button" data-pa="plan">${plan.length?'Neu planen':'Zeitplan erstellen'}</button>`:''}</div>${pjMsgEl('plan')}
+ <details style="margin-top:10px"${p.due?'':' open'}><summary class="muted small" style="cursor:pointer">Projektdaten</summary><div class="pjF" style="margin-top:10px">
+ <div><label class="f">Titel</label><input type="text" data-pf="title" value="${pjE(p.title)}"></div>
+ <div class="pjR2"><div><label class="f">Fach</label><select data-pf="subj">${pjSubs().map(k=>`<option value="${pjE(k)}"${k===p.subj?' selected':''}>${pjE(pjSn(k))}</option>`).join('')}</select></div><div><label class="f">Termin</label><input type="date" data-pf="due" value="${pjE(p.due)}"></div></div>
+ <div><label class="f">Art</label><select data-pf="type">${Object.entries(PJ_TYPES).map(([k,v])=>`<option value="${k}"${k===p.type?' selected':''}>${pjE(v)}</option>`).join('')}</select></div>
+ ${p.type==='gruppe'?`<div><label class="f">Gruppe</label><input type="text" data-pf="members" value="${pjE(p.members)}" placeholder="Namen, mit Komma getrennt"></div>`:''}</div></details></div>`;
+ if(ph==='praesentation'||ph==='quellen'||ph==='abschluss'){html+=`<div class="card"><h2>Dateien erstellen</h2><div class="pjDl">${ph==='praesentation'?`<button class="btn pri" type="button" data-pa="exp" data-arg="pptx">PowerPoint (.pptx)</button><button class="btn" type="button" data-pa="exp" data-arg="cards">Moderationskarten (Word, A6)</button><button class="btn" type="button" data-pa="exp" data-arg="handout">${String(p.theses||'').trim()?'Thesenpapier':'Handout'} (Word)</button>`:''}<button class="btn" type="button" data-pa="exp" data-arg="bib">Literaturverzeichnis (Word)</button>${pjMsgEl('exp')}
+  ${PJ.dls.map(d=>`<a href="${d.url}" download="${pjE(d.name)}">⬇ ${pjE(d.name)}</a>`).join('')}</div>${ph==='praesentation'?'<p class="pjHint" style="margin-top:10px">Schrift Aptos, Fachfarbe als Akzent. Den letzten Schliff gibst du in PowerPoint oder Keynote.</p>':''}</div>`}
+ return html}
+function pjCoach(p){if(typeof sample!=='function'||!sample)return'';const C=(p.chat||[]).slice(-12);const sug=PJ_COACH[PJ.phase]||[];
+ return`<div class="card"><h2>Coach</h2>${C.length?`<div class="pjChat">${C.map(m=>`<div class="m ${m.r==='u'?'u':'a'}">${pjE(m.t)}</div>`).join('')}</div>`:`<p class="pjHint" style="margin-bottom:8px">Frag Claude zu deinem Projekt – ${PJ_FULL?'zu Methoden, Inhalten oder Formulierungen':'Claude erklärt, fragt zurück und gibt Feedback, schreibt aber nichts für dich'}.</p>`}
+ <div class="pjChips" style="margin-bottom:8px">${sug.map(t=>`<button class="pjChip add" type="button" data-pa="coachsug" data-arg="${pjE(t)}">${pjE(t)}</button>`).join('')}</div>
+ <form class="pjActs" id="pjCoachForm"><textarea id="pjCoachIn" placeholder="Deine Frage …" style="min-height:46px;flex:1;min-width:160px"></textarea><button class="btn pri" type="submit"${PJ.busy.coach?' disabled':''}>Fragen</button></form>${pjMsgEl('coach')}${C.length?'<button class="pjBack" type="button" data-pa="coachclr">Verlauf leeren</button>':''}</div>`}
+
+/* Aktionen */
+async function pjCoachAsk(p,q){if(!q.trim())return;p.chat=(p.chat||[]);p.chat.push({r:'u',t:q},{r:'a',t:'…'});pjRender();
+ await pjRun('coach',async()=>{const hist=p.chat.slice(-10,-2).map(m=>(m.r==='u'?'Schüler: ':'Coach: ')+m.t).join('\n');const ans=p.chat[p.chat.length-1];
+  const t=await pjAsk(p,'Aktuelle Phase: '+(PJ_PH.find(x=>x[0]===PJ.phase)||['',''])[1]+'.\n'+(hist?'Bisheriges Gespräch:\n'+hist+'\n':'')+'Frage: '+q+'\nAntworte als Coach in höchstens 8 Sätzen oder einer kurzen Liste, ohne Markdown-Überschriften.',{onText:({text})=>{ans.t=text||'…';const n=document.querySelector('.pjChat .m:last-child');if(n)n.textContent=ans.t}});
+  ans.t=t.trim()||'Keine Antwort.';p.chat=p.chat.slice(-30);pjLog(p,'Coach gefragt: '+q.slice(0,90));await pjSave(p)});
+ const last=p.chat[p.chat.length-1];if(last&&last.t==='…'){p.chat.pop();p.chat.pop();pjRender()}}
+async function pjAction(a,arg,el){const p=pjCur();
+ if(a==='newform'){PJ.newOpen=true;PJ.open=null;pjRender();setTimeout(()=>{const i=document.getElementById('pjNT');if(i)i.focus()},30);return}
+ if(a==='newclose'){PJ.newOpen=false;pjRender();return}
+ if(a==='open'){PJ.open=el.dataset.id;const q=pjCur();const d=pjDone(q);PJ.phase=(PJ_PH.find(([id])=>!d[id])||['abschluss'])[0];PJ.src=null;PJ.del=null;pjRender();window.scrollTo(0,0);return}
+ if(a==='back'){PJ.open=null;PJ.del=null;pjRender();window.scrollTo(0,0);return}
+ if(a==='copy'){try{await navigator.clipboard.writeText(arg);pjFlash('Kopiert.')}catch(_){pjFlash('Kopieren nicht möglich – bitte markieren.',true)}return}
+ if(!p)return;
+ if(a==='phase'){PJ.phase=el.dataset.ph;PJ.del=null;pjRender();return}
+ if(a==='photo'){const[k,x]=String(arg).split('|');pjPick(k,x);return}
+ if(a==='critdel'){p.crit.splice(+arg,1);await pjSave(p);pjRender();return}
+ if(a==='plan')return pjPlan(p);
+ if(a==='lfuse'){const s=(p._lf||[])[+arg];if(s){p.question=s.frage;delete p._lf;pjLog(p,'Leitfrage aus einem Vorschlag übernommen');await pjSave(p);pjRender()}return}
+ if(a==='lf')return pjRun('lf',async()=>{const t=await pjAsk(p,'Schlage 4 mögliche Leitfragen für dieses Projekt vor, unterschiedlich zugespitzt. Jede offen, eingegrenzt und mit Schulmitteln recherchierbar. Antworte nur mit JSON: [{"frage":"…","warum":"ein Satz, wofür sie sich eignet"}]',{full:false});p._lf=pjJSON(t).slice(0,5);pjLog(p,'Vorschläge für Leitfragen erhalten');await pjSave(p)});
+ if(a==='lfck')return pjRun('lf',async()=>{p._lfck=(await pjAsk(p,'Prüfe die Leitfrage: Ist sie offen, eingegrenzt, beantwortbar und passend zum Fach? Nenne kurz Stärken, dann höchstens drei konkrete Verbesserungsideen als Rückfragen. Kein Markdown.',{full:false})).trim();pjLog(p,'Leitfrage prüfen lassen');await pjSave(p)});
+ if(a==='terms')return pjRun('terms',async()=>{const t=await pjAsk(p,'Erstelle Suchbegriffe für die Recherche. Antworte nur mit JSON: {"deutsch":["5–8 Begriffe und Synonyme"],"fach":["4–6 Fachbegriffe"],"englisch":["4–6 englische Begriffe"],"kombinationen":["3–4 fertige Suchanfragen mit AND/OR/Anführungszeichen"]}',{full:false});p.terms=pjJSON(t);pjLog(p,'Suchbegriffe vorschlagen lassen');await pjSave(p)});
+ if(a==='srcadd'){const s=pjSrcNew();p.src.push(s);PJ.src=s.id;await pjSave(p);pjRender();return}
+ if(a==='srcopen'){PJ.src=PJ.src===arg?null:arg;PJ.del=null;pjRender();return}
+ if(a==='srcdel'){if(PJ.del!==arg){PJ.del=arg;pjRender();return}p.src=p.src.filter(s=>s.id!==arg);PJ.del=null;PJ.src=null;await pjSave(p);pjRender();return}
+ if(a==='srcmeta'){const s=p.src.find(x=>x.id===arg);if(s)await pjFetchMeta(p,s);return}
+ if(a==='chk'){const[sid,k,v]=String(arg).split('|');const s=p.src.find(x=>x.id===sid);if(!s)return;s.chk=s.chk||{};s.chk[k]=s.chk[k]===v?undefined:v;delete s.chk.ai;await pjSave(p);pjRender();return}
+ if(a==='srcai'){const s=p.src.find(x=>x.id===arg);if(!s)return;return pjRun('ck'+s.id,async()=>{const ex=(s.ex||[]).map(e=>e.q||e.raw||'').join('\n').slice(0,3000);
+  const t=await pjAsk(p,'Schätze die Glaubwürdigkeit dieser Quelle für ein Schulprojekt ein: '+pjCite(s,'de')+(s.note?'\nNotiz: '+s.note:'')+(ex?'\nAuszüge:\n'+ex:'')+'\nBerücksichtige Autor/Herausgeber, Aktualität, Zweck und Belege. Wenn du die Quelle nicht kennst, sag das und erkläre, was der Schüler selbst prüfen sollte. Antworte nur mit JSON: {"ampel":"g|y|r","text":"3–5 Sätze Begründung und ein Tipp"}',{full:false});
+  const j=pjJSON(t);s.chk=s.chk||{};s.chk.ai=['g','y','r'].includes(j.ampel)?j.ampel:'y';s.chk.why=String(j.text||'').trim();pjLog(p,'Quelle einschätzen lassen: '+(s.ti||'').slice(0,60));await pjSave(p)})}
+ if(a==='exadd'){const s=p.src.find(x=>x.id===arg);if(!s)return;s.ex=s.ex||[];s.ex.push({id:typeof uid==='function'?uid():Date.now().toString(36),pg:'',raw:'',q:'',p:'',n:''});await pjSave(p);pjRender();return}
+ if(a==='exdel'){const[sid,eid]=String(arg).split('|');const s=p.src.find(x=>x.id===sid);if(s){s.ex=(s.ex||[]).filter(e=>e.id!==eid);await pjSave(p);pjRender()}return}
+ if(a==='ideadel'){p.ideas.splice(+arg,1);await pjSave(p);pjRender();return}
+ if(a==='map')return pjRun('map',async()=>{const t=await pjAsk(p,'Ordne diese Ideen des Schülers in 3 bis 6 sinnvolle Zweige für eine Mindmap: '+JSON.stringify(p.ideas)+'. Nutze nur die Ideen des Schülers (sinngemäß gekürzt); du darfst höchstens zwei fehlende Aspekte ergänzen und markierst sie mit „(Vorschlag)“. Antworte nur mit JSON: {"zweige":[{"titel":"…","punkte":["…"]}]}',{full:false});const j=pjJSON(t);p.map={zw:(j.zweige||[]).map(z=>({t:String(z.titel||''),p:(z.punkte||[]).map(String)}))};pjLog(p,'Ideen zu einer Mindmap ordnen lassen');await pjSave(p)});
+ if(a==='map2gl'){const o=pjMapToOutline(p);if(String(p.outline||'').trim()&&!confirmLike('gl'))return;p.outline=o;await pjSave(p);pjSet('gl','Mindmap als Gliederung übernommen.');pjRender();return}
+ if(a==='gl')return pjRun('gl',async()=>{p._gl=(await pjAsk(p,(PJ_FULL?'Schlage eine vollständige Gliederung vor':'Schlage eine Gliederung als Struktur vor: Überschriften und je Abschnitt 2–4 Leitfragen oder Stichworte, was dort hingehört (keine ausformulierten Inhalte)')+' für einen '+(PJ_TYPES[p.type]||'Vortrag')+'. Nutze die Leitfrage, die Mindmap und die Quellen. Format: Überschriften mit „# “, Unterpunkte mit „- “. Nur die Gliederung, ohne Kommentar.'+(p.map?'\nMindmap: '+JSON.stringify(p.map):''))).trim();pjLog(p,'Gliederungsvorschlag erhalten');await pjSave(p)});
+ if(a==='gluse'){if(String(p.outline||'').trim()&&!confirmLike('gl'))return;p.outline=String(p._gl||'').replace(/^```\w*\n?|```$/g,'').trim();delete p._gl;await pjSave(p);pjRender();return}
+ if(a==='glx'){delete p._gl;await pjSave(p);pjRender();return}
+ if(a==='glfb')return pjRun('glfb',async()=>{p._glfb=(await pjAsk(p,'Gib Feedback zur Gliederung: Beantwortet sie die Leitfrage? Ist die Reihenfolge logisch? Fehlt etwas, ist etwas doppelt? Höchstens 6 Punkte als Liste mit „- “, konkret und freundlich.')).trim();pjLog(p,'Feedback zur Gliederung erhalten');await pjSave(p)});
+ if(a==='sl4gl'){if((p.slides||[]).length&&PJ.del!=='slides'){PJ.del='slides';pjRender();return}PJ.del=null;if(!pjOutline(p).some(x=>x.h)){pjSet('slides','Erst unter „Gliederung“ Überschriften mit # anlegen.',true);return}p.slides=pjSlidesFromOutline(p);await pjSave(p);pjSet('slides',p.slides.length+' Folien angelegt. Kürze die Stichpunkte und schreib Sprechernotizen.');pjRender();return}
+ if(a==='slfull')return pjRun('slfull',async()=>{const t=await pjAsk(p,'Formuliere die Folien für den Vortrag aus. Halte dich an die Folientitel: '+JSON.stringify((p.slides||[]).map(s=>s.t))+'. Je Folie 3–5 kurze Stichpunkte (keine ganzen Sätze) und Sprechernotizen (3–6 Sätze, was gesagt wird). Für die Titelfolie keine Stichpunkte, aber Notizen für den Einstieg. Stütze dich auf die Exzerpte. Antworte nur mit JSON: [{"titel":"…","punkte":["…"],"notizen":"…"}] in derselben Reihenfolge.',{tier:'complex'});const j=pjJSON(t);
+  let kept=0;(p.slides||[]).forEach((s,i)=>{const x=j[i];if(!x)return;if(s.kind!=='title'&&Array.isArray(x.punkte))s.b=x.punkte.map(String);if(x.notizen){if(String(s.n||'').trim())kept++;else s.n=String(x.notizen)}});pjLog(p,'Folien ausformulieren lassen');await pjSave(p);pjSet('slfull','Folien ausformuliert – bitte prüfen und anpassen.'+(kept?' Deine eigenen Sprechernotizen ('+kept+') habe ich behalten.':''))});
+ if(a==='slfb')return pjRun('slfb',async()=>{p._slfb=(await pjAsk(p,'Gib Feedback zu diesen Folien: '+JSON.stringify((p.slides||[]).map(s=>({titel:s.t,punkte:s.b,notizen:s.n})))+'. Achte auf: zu viel Text, roter Faden zur Leitfrage, Einstieg und Schluss, Quellenangaben, fehlende Sprechernotizen. Höchstens 6 Punkte mit „- “, konkret mit Foliennummer.')).trim();pjLog(p,'Feedback zu den Folien erhalten');await pjSave(p)});
+ if(a==='sladd'){p.slides.push({t:'',b:[],n:''});await pjSave(p);pjRender();return}
+ if(a==='sldel'){p.slides.splice(+arg,1);await pjSave(p);pjRender();return}
+ if(a==='slup'||a==='sldown'){const i=+arg,j=a==='slup'?i-1:i+1;if(j<0||j>=p.slides.length)return;[p.slides[i],p.slides[j]]=[p.slides[j],p.slides[i]];await pjSave(p);pjRender();return}
+ if(a==='slimg'){pjPick('slide',+arg);return}
+ if(a==='slimgdel'){delete p.slides[+arg].img;await pjSave(p);pjRender();return}
+ if(a==='exp')return pjExport(p,arg);
+ if(a==='archive'){p.archived=!p.archived;await pjSave(p);if(p.archived){PJ.open=null}pjRender();return}
+ if(a==='pjdel'){if(PJ.del!==p.id){PJ.del=p.id;pjRender();return}PJ.del=null;return pjDelete(p)}
+ if(a==='coachsug')return pjCoachAsk(p,arg);
+ if(a==='coachclr'){p.chat=[];await pjSave(p);pjRender();return}}
+function confirmLike(k){if(PJ.del==='ow'+k){PJ.del=null;return true}PJ.del='ow'+k;pjSet(k,'Deine Gliederung wird ersetzt – zum Bestätigen nochmal tippen.',true);return false}
+function pjField(el){const p=pjCur();if(!p)return;const v=el.type==='checkbox'?el.checked:el.value;
+ if(el.dataset.pf){const k=el.dataset.pf;if(k.startsWith('refl.')){p.refl=p.refl||{};p.refl[k.slice(5)]=v}else p[k]=v;
+  if(k==='style'||k==='subj'||k==='type'||k==='due'){pjSave(p).then(pjRender);return}}
+ else if(el.dataset.ps){const s=(p.src||[]).find(x=>x.id===el.dataset.ps);if(!s)return;s[el.dataset.k]=v;if(el.dataset.k==='kind'){pjSave(p).then(pjRender);return}}
+ else if(el.dataset.pe){const[sid,eid]=el.dataset.pe.split('|');const s=(p.src||[]).find(x=>x.id===sid);const e=s&&(s.ex||[]).find(x=>x.id===eid);if(!e)return;e[el.dataset.k]=v}
+ else if(el.dataset.psl!=null){const s=(p.slides||[])[+el.dataset.psl];if(!s)return;const k=el.dataset.k;s[k]=k==='b'?String(v).split('\n').map(x=>x.replace(/^[-•*]\s*/,'')).filter((x,i,a)=>x.trim()||i<a.length-1):v}
+ pjTouch(p)}
+(function pjInit(){const root=document.getElementById('pjRoot');if(!root)return;
+ const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.id='pjFile';fi.hidden=true;document.body.appendChild(fi);fi.addEventListener('change',()=>{if(fi.files[0])pjPhoto(fi.files[0])});
+ root.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||b.disabled)return;e.preventDefault();pjAction(b.dataset.pa,b.dataset.arg,b)});
+ root.addEventListener('input',e=>{const t=e.target;if(t.id==='pjIdeaIn'){PJ.idea=t.value;return}if(t.matches('[data-pf],[data-ps],[data-pe],[data-psl]')&&t.tagName!=='SELECT'&&t.type!=='date')pjField(t)});
+ root.addEventListener('change',e=>{const t=e.target;if(t.dataset.pc!=null){const p=pjCur();if(p){p.crit[+t.dataset.pc].done=t.checked;pjSave(p).then(pjRender)}return}
+  if(t.dataset.pt){const td=(S.todos||[]).find(x=>x.id===t.dataset.pt);if(td)saveTodo({...td,done:t.checked}).then(()=>setTimeout(pjRender,300));return}
+  if(t.matches('select[data-pf],select[data-ps],input[type=date][data-pf],input[type=date][data-ps]'))pjField(t)});
+ root.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(PJ.later&&!(a&&a.closest&&a.closest('#pjRoot')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))pjRender()},0));
+ root.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
+  if(f.id==='pjNewForm'){const t=document.getElementById('pjNT').value.trim();if(!t)return;const p=pjNew({title:t,subj:document.getElementById('pjNS').value,type:document.getElementById('pjNA').value,due:document.getElementById('pjND').value,topic:document.getElementById('pjNO').value.trim()});await pjSave(p);PJ.newOpen=false;PJ.open=p.id;PJ.phase='thema';pjRender();window.scrollTo(0,0);return}
+  const p=pjCur();if(!p)return;
+  if(f.id==='pjCritForm'){const v=document.getElementById('pjCritIn').value.trim();if(!v)return;p.crit.push({t:v,done:false});await pjSave(p);pjRender();setTimeout(()=>{const i=document.getElementById('pjCritIn');if(i)i.focus()},20)}
+  else if(f.id==='pjIdeaForm'){const v=PJ.idea.trim();if(!v)return;v.split(/[;\n]/).map(x=>x.trim()).filter(Boolean).forEach(x=>p.ideas.push(x));PJ.idea='';await pjSave(p);pjRender();setTimeout(()=>{const i=document.getElementById('pjIdeaIn');if(i)i.focus()},20)}
+  else if(f.id==='pjCoachForm'){const i=document.getElementById('pjCoachIn');const q=i.value;i.value='';pjCoachAsk(p,q)}});
+ root.addEventListener('keydown',e=>{if(e.target.id==='pjCoachIn'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.target.form.requestSubmit()}});
+ pjRender()})();
+
 /* ---------- Claude ---------- */
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='fLw'){S.fLw=e.target.value;renderFiles()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fda]');if(b){S.fDa=b.dataset.fda;renderFiles()}else if(e.target.id==='fReset'){S.fLw='';S.fDa='all';renderFiles()}});
@@ -1774,9 +2314,9 @@ async function syncCalendarOld(){const st=$('#gcalStatus');if(!mcp){st.textConte
 async function callTool(server,tool,input){const r=await mcp.callTool(server,tool,input);let p=r&&r.payload!==undefined?r.payload:r;if(p&&Array.isArray(p.content)){const t=p.content.map(c=>c.text||'').join('');try{p=JSON.parse(t)}catch(_){p=t}}if(typeof p==='string'){try{p=JSON.parse(p)}catch(_){}}return p}
 function foot(m){$('#syncFoot').textContent=m}
 function renderFoot(){const part=(n,o,k)=>{const t=seen(o,k);return n+': '+(t?rel(t):'–')};const g='Kalender: '+(GC.state==='ok'?'verbunden':GC.state==='err'?'Fehler':GC.state==='busy'?'gleicht ab …':GC.state==='off'?'nicht verfügbar':'–');$('#syncFoot').innerHTML=[part('Untis',S.untis,'untis'),part('Dalton',S.dalton,'ankerplatz'),part('Moodle',S.moodle,'moodle'),part('Teams',S.teams,'teams'),part('Talk',S.talk,'talk')].map(esc).join('<br>')+'<br><span'+(GC.state==='err'?' style="color:var(--bad)"':'')+' title="'+esc(GC.msg)+'">'+esc(g)+'</span>'}
-const VIEWS=['heute','woche','aufgaben','dalton','lernzettel','kurse','dateien','abitur','claude'];
+const VIEWS=['heute','woche','aufgaben','dalton','lernzettel','kurse','dateien','projekte','abitur','claude'];
 function show(v){if(v==='moodle'||v==='teams')v='kurse';if(!VIEWS.includes(v))v='heute';document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav a.tab').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(v==='lernzettel')loadLZ();if(v==='abitur'){renderAbiPlus();if(mcp&&!S.lz)loadLZ().then(renderAbiPlus).catch(()=>{})}if(v==='dateien')renderFiles();if(v==='claude')renderChat();window.scrollTo(0,0)}
+ if(v==='lernzettel')loadLZ();if(v==='abitur'){renderAbiPlus();if(mcp&&!S.lz)loadLZ().then(renderAbiPlus).catch(()=>{})}if(v==='dateien')renderFiles();if(v==='claude')renderChat();if(v==='projekte'&&typeof pjRender==='function')pjRender();window.scrollTo(0,0)}
 function renderAll(){spFill();renderHeute();renderWoche();renderTodos();renderDalton();renderDP();renderPlanner();renderKurse();renderAbi();renderCards();renderFoot();updateTray()}
 
 /* ---------- Ereignisse ---------- */
@@ -1871,7 +2411,7 @@ function spClose(){if(spDone)return;spDone=true;clearInterval(spT);const el=$('#
 
 
 /* ========== Mitschüler-Erweiterungen: Version, Updates, Einrichtung, Backup, Problem melden, Stufen-Termine, Windows ========== */
-var SZ_BUILD=15,SZ_VER='2.3',SZ_UPD='https://vincentpaul1.github.io/schulzentrale/',SZ_MAIL='Vincent.paule@icloud.com',SZ_NOTES=[{"build": 15, "version": "2.3", "date": "2026-12-21", "dateLabel": "21. Dezember 2026", "notes": ["Neu: Abitur → Abi-Materialien: Vorgaben 2027, Operatoren, Beispielaufgaben, Altklausuren und IQB-Übungsaufgaben für jedes deiner Abifächer"]}, {"build": 14, "version": "2.2", "date": "2026-12-21", "dateLabel": "21. Dezember 2026", "notes": ["Neu: Dalton-Prognose auch ohne Computer – unter „Einrichtung & Hilfe“ den Stufen-Code von Vincent eintragen", "Neu: Unter „Einrichtung & Hilfe“ → „Bereiche in der App“ kannst du Dalton, Lernen, Kurse, Dateien, Abitur und Claude ausblenden", "Stundenplan selbst eintragen: „von“ zeigt jetzt, wann die Stunde anfängt, „bis“ wann sie endet – für die 3. Stunde einfach zweimal „3.“ wählen", "Neu: Einzel- oder Doppelstunde mit einem Tipp; „bis“ stellt sich automatisch passend zu „von“ ein", "Neu: Tutorstunde lässt sich wie Dalton in den Stundenplan eintragen", "Fächer stehen überall alphabetisch, deine eigenen Fächer zuerst", "Kurs und Abifach in einer Auswahl: LK ist automatisch 1. oder 2. Abifach"]}, {"build": 13, "version": "2.1.1", "date": "2026-12-19", "dateLabel": "19. Dezember 2026", "notes": ["Sicherheitsupdate – bitte installieren", "Behoben: Eine Test-Schnittstelle, über die gespeicherte Passwörter auslesbar waren, ist entfernt", "Behoben: Die Pfadprüfung beim Lesen von Schuldateien ließ sich mit „../“ umgehen", "Sicherer: pdf.js aktualisiert (Sicherheitslücke CVE-2024-4367) und nur noch mit Prüfsumme geladen; JSZip ist jetzt fest eingebaut", "Sicherer: Passwörter und Tokens stehen nicht mehr in den Startargumenten von curl", "Geändert: Claude schreibt keine fertigen Abgaben mehr, sondern erklärt die Aufgabe, schlägt eine Gliederung vor und gibt Feedback", "Geändert: Keine Schrift mehr von Google Fonts"]}, {"build": 12, "version": "2.1", "date": "2026-12-19", "dateLabel": "19. Dezember 2026", "notes": ["Neu: Größeres Dock unten auf dem Handy mit Glas-Linse, die zum gewählten Bereich gleitet – zum Wechseln tippen oder über das Dock ziehen", "Neu: „Mehr“ öffnet ein Glasfeld mit Stundenplan, Kurse, Dateien und Abitur", "Neu: Mehr Liquid Glass in der ganzen App – Knöpfe, Umschalter, Eingabefelder und Fenster", "Behoben: Das Dock auf dem Handy reagiert jetzt zuverlässig und schneidet keine Knöpfe mehr ab"]}, {"build": 11, "version": "2.0", "date": "2026-12-19", "dateLabel": "19. Dezember 2026", "notes": ["Neu: Komplett neues Design im Apple-Stil – mit schwebender Glas-Seitenleiste auf dem Mac, Glas-Leiste unten auf dem Handy, Fachfarben im Stundenplan und einem ruhigen dunklen Modus wie im Apple-Kalender", "Neu: Beim ersten Start führt ein Assistent Schritt für Schritt durch Fächer, Lehrkräfte, Abifächer und die Verbindung mit der Schule", "Neu: „Einrichtung & Hilfe“ ist aufgeräumt – oben siehst du, wie viel schon eingerichtet ist und was als Nächstes kommt", "Neu: Die Download-Seite ist neu gestaltet, mit einer Anleitung zum Durchklicken", "Neu: Altklausuren führen für jedes deiner Abifächer direkt zur richtigen Seite mit den Prüfungsaufgaben", "Behoben: Das Abhaken bearbeiteter Altklausuren wird jetzt zuverlässig gespeichert", "Aufgeräumt: „Foto → Aufgabe“ gibt es nur noch unter Aufgaben, „Kalender abgleichen“ nur noch unter Heute"]}, {"build": 10, "version": "1.9", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Läuft jetzt auch mit kostenlosem Claude-Konto – dann speichert die App nur auf diesem Gerät (ohne Abgleich mit dem Handy und ohne Google)"]}, {"build": 9, "version": "1.8", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil & Fächer“ das Fach als „4. Fach“ wählen", "Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch"]}, {"build": 8, "version": "1.7", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht", "Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche", "Neu: Modus pro Gerät umschaltbar unter „Einrichtung & Hilfe“: Automatisch, Einfach oder Voll"]}, {"build": 7, "version": "1.6", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“", "Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen", "Verbessert: Passwortfelder so breit wie die übrigen Felder", "Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung & Hilfe → Teams → Anleitung)"]}, {"build": 6, "version": "1.5", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu", "Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)", "Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad", "Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht", "Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“"]}, {"build": 5, "version": "1.4", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)", "Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert", "Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK", "Behoben: Spanisch-Lernzettel werden wieder angezeigt"]}, {"build": 4, "version": "1.3", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)", "Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“", "Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton"]}, {"build": 3, "version": "1.2", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung & Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung", "Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)", "Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine", "Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender", "Behoben: Links öffnen unter Windows wieder"]}, {"build": 2, "version": "1.1", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt", "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten", "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)", "Neu: Nach jedem Update zeigt die App, was neu ist", "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern", "Neu: Dunkles Design, passend zur Systemeinstellung", "Neu: Erste Windows-Version (Testphase)"]}, {"build": 1, "version": "1.0", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Erste Version auf der Download-Seite", "Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt"]}];
+var SZ_BUILD=16,SZ_VER='2.4',SZ_UPD='https://vincentpaul1.github.io/schulzentrale/',SZ_MAIL='Vincent.paule@icloud.com',SZ_NOTES=[{"build": 16, "version": "2.4", "date": "2026-12-27", "dateLabel": "27. Dezember 2026", "notes": ["Neu: Bereich „Projekte“ begleitet dich bei Referaten, Präsentationen und Ausarbeitungen – in sechs Phasen vom Thema bis zum Abschluss", "Thema & Leitfrage: Claude hilft beim Eingrenzen, das Aufgabenblatt wird per Foto zur Checkliste, der Zeitplan erscheint unter Heute", "Recherche: Suchbegriffe auf Deutsch und Englisch und passende Quellen für dein Fach", "Quellenkartei: Titelseite fotografieren, Quellencheck als Ampel, Exzerpte mit Seitenzahl, Zitierhilfe und fertiges Literaturverzeichnis", "Gliederung: Ideen sammeln, als Mindmap ordnen lassen, Feedback von Claude", "Präsentation: Folien aus der Gliederung, als PowerPoint mit Quellenfolie, dazu Moderationskarten und Handout als Word-Datei", "Claude arbeitet in Projekten als Coach: Es fragt zurück und gibt Feedback, schreibt aber nichts für dich"]}, {"build": 15, "version": "2.3", "date": "2026-12-21", "dateLabel": "21. Dezember 2026", "notes": ["Neu: Abitur → Abi-Materialien: Vorgaben 2027, Operatoren, Beispielaufgaben, Altklausuren und IQB-Übungsaufgaben für jedes deiner Abifächer"]}, {"build": 14, "version": "2.2", "date": "2026-12-21", "dateLabel": "21. Dezember 2026", "notes": ["Neu: Dalton-Prognose auch ohne Computer – unter „Einrichtung & Hilfe“ den Stufen-Code von Vincent eintragen", "Neu: Unter „Einrichtung & Hilfe“ → „Bereiche in der App“ kannst du Dalton, Lernen, Kurse, Dateien, Abitur und Claude ausblenden", "Stundenplan selbst eintragen: „von“ zeigt jetzt, wann die Stunde anfängt, „bis“ wann sie endet – für die 3. Stunde einfach zweimal „3.“ wählen", "Neu: Einzel- oder Doppelstunde mit einem Tipp; „bis“ stellt sich automatisch passend zu „von“ ein", "Neu: Tutorstunde lässt sich wie Dalton in den Stundenplan eintragen", "Fächer stehen überall alphabetisch, deine eigenen Fächer zuerst", "Kurs und Abifach in einer Auswahl: LK ist automatisch 1. oder 2. Abifach"]}, {"build": 13, "version": "2.1.1", "date": "2026-12-19", "dateLabel": "19. Dezember 2026", "notes": ["Sicherheitsupdate – bitte installieren", "Behoben: Eine Test-Schnittstelle, über die gespeicherte Passwörter auslesbar waren, ist entfernt", "Behoben: Die Pfadprüfung beim Lesen von Schuldateien ließ sich mit „../“ umgehen", "Sicherer: pdf.js aktualisiert (Sicherheitslücke CVE-2024-4367) und nur noch mit Prüfsumme geladen; JSZip ist jetzt fest eingebaut", "Sicherer: Passwörter und Tokens stehen nicht mehr in den Startargumenten von curl", "Geändert: Claude schreibt keine fertigen Abgaben mehr, sondern erklärt die Aufgabe, schlägt eine Gliederung vor und gibt Feedback", "Geändert: Keine Schrift mehr von Google Fonts"]}, {"build": 12, "version": "2.1", "date": "2026-12-19", "dateLabel": "19. Dezember 2026", "notes": ["Neu: Größeres Dock unten auf dem Handy mit Glas-Linse, die zum gewählten Bereich gleitet – zum Wechseln tippen oder über das Dock ziehen", "Neu: „Mehr“ öffnet ein Glasfeld mit Stundenplan, Kurse, Dateien und Abitur", "Neu: Mehr Liquid Glass in der ganzen App – Knöpfe, Umschalter, Eingabefelder und Fenster", "Behoben: Das Dock auf dem Handy reagiert jetzt zuverlässig und schneidet keine Knöpfe mehr ab"]}, {"build": 11, "version": "2.0", "date": "2026-12-19", "dateLabel": "19. Dezember 2026", "notes": ["Neu: Komplett neues Design im Apple-Stil – mit schwebender Glas-Seitenleiste auf dem Mac, Glas-Leiste unten auf dem Handy, Fachfarben im Stundenplan und einem ruhigen dunklen Modus wie im Apple-Kalender", "Neu: Beim ersten Start führt ein Assistent Schritt für Schritt durch Fächer, Lehrkräfte, Abifächer und die Verbindung mit der Schule", "Neu: „Einrichtung & Hilfe“ ist aufgeräumt – oben siehst du, wie viel schon eingerichtet ist und was als Nächstes kommt", "Neu: Die Download-Seite ist neu gestaltet, mit einer Anleitung zum Durchklicken", "Neu: Altklausuren führen für jedes deiner Abifächer direkt zur richtigen Seite mit den Prüfungsaufgaben", "Behoben: Das Abhaken bearbeiteter Altklausuren wird jetzt zuverlässig gespeichert", "Aufgeräumt: „Foto → Aufgabe“ gibt es nur noch unter Aufgaben, „Kalender abgleichen“ nur noch unter Heute"]}, {"build": 10, "version": "1.9", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Läuft jetzt auch mit kostenlosem Claude-Konto – dann speichert die App nur auf diesem Gerät (ohne Abgleich mit dem Handy und ohne Google)"]}, {"build": 9, "version": "1.8", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Den Trainer für die mündliche Prüfung gibt es jetzt für jedes 4. Abifach – einfach unter „Profil & Fächer“ das Fach als „4. Fach“ wählen", "Neu: In Englisch, Französisch und Spanisch läuft die Probeprüfung in der Fremdsprache, das Feedback kommt auf Deutsch"]}, {"build": 8, "version": "1.7", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Einfach-Modus für alle ohne Mac oder PC – die App erkennt das selbst und blendet aus, was ohne Computer nicht geht", "Neu: Stundenplan von Hand eintragen (Stundenplan → „Selbst eintragen“), auch mit A- und B-Woche", "Neu: Modus pro Gerät umschaltbar unter „Einrichtung & Hilfe“: Automatisch, Einfach oder Voll"]}, {"build": 7, "version": "1.6", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Verbessert: Auf dem Handy zeigt die Leiste unten nur noch die vier wichtigsten Bereiche, der Rest liegt unter „Mehr“", "Verbessert: Fächer-Umschalter der Abi-Checkliste lässt sich auf dem Handy wischen", "Verbessert: Passwortfelder so breit wie die übrigen Felder", "Neu: Schritt-für-Schritt-Anleitung für Teams auf dem Mac (Einrichtung & Hilfe → Teams → Anleitung)"]}, {"build": 6, "version": "1.5", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Goodnotes als Lernzettel-Quelle – über das automatische PDF-Backup in OneDrive oder Google Drive; Ordner wie „Bio“ oder „Mathe LK“ ordnen die Notizen dem Fach zu", "Neu: Handschriftliche Notizen liest Claude auf Wunsch (bis zu 10 Seiten, wird gespeichert)", "Neu: PDFs werden jetzt überall gelesen, auch unter Windows und auf dem iPad", "Neu: Eigenen Schulordner wählen (Dateien → „Schulordner“) – Fachordner wie „Biologie“ oder „Mathe LK“ werden automatisch erkannt, Daltonpläne dort gesucht", "Neu: Namensschema für neue Dateien wählbar; hochgeladene Dateien erscheinen auch unter „Dateien“"]}, {"build": 5, "version": "1.4", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Lernzettel aus mehreren Quellen – Google Docs, Ordner auf dem Computer (z. B. OneDrive) und hochgeladene Dateien (Lernen → „Quellen“)", "Neu: Dateien hochladen oder auf die Liste ziehen – Word, PDF, PowerPoint, Text und Fotos werden automatisch nach Fach und Thema einsortiert", "Verbessert: Bio, Mathe, Deutsch und SoWi haben jetzt getrennte Themenlisten für LK und GK", "Behoben: Spanisch-Lernzettel werden wieder angezeigt"]}, {"build": 4, "version": "1.3", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Abi-Checkliste und Lernplan für Englisch, Physik, Geschichte, Erdkunde, Pädagogik, Latein und Informatik (Abiturvorgaben NRW 2027, getrennt nach LK und GK)", "Neu: Eigene Themen für Abifächer ohne Liste (z. B. Chemie, Kunst, Religion) – unter Abitur → „Eigene Themen“", "Neu: Koop-Kurse – zweiter Untis-Zugang für die Kooperationsschule oder Kurse von Hand eintragen (Stundenplan → „Koop-Kurse“). Sie erscheinen in Heute, im Stundenplan und bei Dalton"]}, {"build": 3, "version": "1.2", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: Daltonstunden pro Woche festlegen (Dalton → „Daltonstunden“ oder in „Einrichtung & Hilfe“). Überzählige Daltonstunden aus Untis zeigt die App als frei – in Heute, Stundenplan und Wochenplanung", "Neu: Du kannst auswählen, welche Daltonstunden du lieber frei nimmst, und Stunden angeben, die anders abgedeckt sind (z. B. Tutorstunde)", "Neu: Alle Abiturtermine NRW 2027 als Stufen-Termine", "Neu: Abi-Checkliste und Lernplan richten sich nach den Prüfungsterminen deiner Abifächer aus dem Stufenkalender", "Behoben: Links öffnen unter Windows wieder"]}, {"build": 2, "version": "1.1", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Neu: „Einrichtung & Hilfe“ zeigt Schritt für Schritt, welche Verbindungen laufen und was noch fehlt", "Neu: Backup speichern und laden für Aufgaben, Fächer, Noten, Abi-Checkliste und Karteikarten", "Neu: „Problem melden“ schickt Vincent die Fehlerinfos (ohne Passwörter)", "Neu: Nach jedem Update zeigt die App, was neu ist", "Neu: Termine der Stufe (z. B. Abiturprüfungen) kommen automatisch von der Website, passend zu deinen Fächern", "Neu: Dunkles Design, passend zur Systemeinstellung", "Neu: Erste Windows-Version (Testphase)"]}, {"build": 1, "version": "1.0", "date": "2026-12-18", "dateLabel": "18. Dezember 2026", "notes": ["Erste Version auf der Download-Seite", "Die App zeigt jetzt einen Hinweis, wenn es ein Update gibt"]}];
 var IS_WIN=false,STUFE=[];
 try{STUFE=JSON.parse(localStorage.getItem('sz_stufe')||'[]')}catch(_){STUFE=[]}
 
@@ -1998,7 +2538,7 @@ function szReport(){const r=DX.res||{};const L=['Version '+SZ_VER+' (Build '+SZ_
  Object.keys(SVC).forEach(k=>{const x=r[k];L.push(SVC[k].name+': '+(x?(x.ok?'ok':'Fehler – '+x.err):'–'))});return L.join('\n')}
 function szNotesHTML(from){const L=(SZ_NOTES||[]).filter(x=>x.build>from);return(L.length?L:(SZ_NOTES||[]).slice(0,1)).map(x=>'<div style="margin-bottom:8px"><b>Version '+esc(x.version)+'</b> <span class="muted">'+esc(x.dateLabel||x.date)+'</span><ul class="szn" style="margin:4px 0 0;padding-left:18px">'+(x.notes||[]).map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></div>').join('')}
 function szOpen(focusNew,from){const d=$('#szDlg');$('#szNew').innerHTML=szNotesHTML(focusNew?from:-1);const nv=$('#szNewV');if(nv)nv.textContent='Version '+SZ_VER;const nd=$('#szNewD');if(nd)nd.open=!!focusNew;if(!d.open)d.showModal();szRender();if(focusNew&&nd)setTimeout(()=>nd.scrollIntoView({block:'start'}),60)}
-const BK_DOCS=['settings/profil','settings/dalton','abi/topics','abi/altk','abi/grades','abi/dates','abi/muendlich','plan/dalton'],BK_COLS=['todos','cards'];
+const BK_DOCS=['settings/profil','settings/dalton','abi/topics','abi/altk','abi/grades','abi/dates','abi/muendlich','plan/dalton'],BK_COLS=['todos','cards','projects'];
 async function szBackup(){const m=$('#szBkMsg');if(!db){m.textContent='Datenbank nicht verfügbar – bitte in Claude anmelden.';return}m.textContent='Sammle Daten …';
  const out={app:'Schulzentrale (Mitschüler)',version:SZ_VER,build:SZ_BUILD,date:new Date().toISOString(),docs:{},cols:{}};
  for(const p of BK_DOCS){try{const s=await db.doc(p).get();if(s.exists)out.docs[p]=s.data()}catch(_){}}
@@ -2722,11 +3262,11 @@ function szEasyApply(){const on=szEasyOn();SZE.on=on;document.body.classList.tog
  if(on){const f=document.getElementById('syncFoot');if(f)f.innerHTML='Einfach-Modus<br>Stundenplan: '+(manual?'von Hand':'nicht eingetragen')}}
 
 /* ---------- Bereiche ein- und ausblenden (Einrichtung & Hilfe) ---------- */
-const SZ_AREAS=[['dalton','Dalton'],['lernzettel','Lernen'],['kurse','Kurse'],['dateien','Dateien'],['abitur','Abitur'],['claude','Claude']];
+const SZ_AREAS=[['dalton','Dalton'],['lernzettel','Lernen'],['kurse','Kurse'],['dateien','Dateien'],['projekte','Projekte'],['abitur','Abitur'],['claude','Claude']];
 var SZ_HIDE=(()=>{try{const j=JSON.parse(localStorage.getItem('sz_hide')||'[]');return Array.isArray(j)?j.filter(v=>SZ_AREAS.some(a=>a[0]===v)):[]}catch(_){return[]}})();
 function szAreasApply(){let st=document.getElementById('szHideCss');if(!st){st=document.createElement('style');st.id='szHideCss';document.head.appendChild(st)}
  const H=SZ_HIDE;st.textContent=H.map(v=>'nav.side a.tab[data-v="'+v+'"],#szSheet a[href="#'+v+'"]'+(v==='claude'?',#szClaudeFab,a.btn[href="#claude"]':'')).join(',')+(H.length?'{display:none!important}':'')+
-  (['kurse','dateien','abitur','claude'].every(v=>H.includes(v))?'nav.side #szMore{display:none!important}':'');
+  (['kurse','dateien','projekte','abitur','claude'].every(v=>H.includes(v))?'nav.side #szMore{display:none!important}':'');
  const v=(location.hash||'#heute').slice(1);if(H.includes(v))location.hash='#heute'}
 async function szAreasSet(H){SZ_HIDE=H;try{localStorage.setItem('sz_hide',JSON.stringify(H))}catch(_){}szAreasApply();try{szRender()}catch(_){}
  if(typeof db!=='undefined'&&db)await db.doc('settings/ui').set({hide:H,updated:Date.now()}).catch(()=>{})}

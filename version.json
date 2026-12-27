@@ -1,10 +1,16 @@
 {
-  "build": 15,
-  "version": "2.3",
-  "date": "2026-12-21",
-  "dateLabel": "21. Dezember 2026",
+  "build": 16,
+  "version": "2.4",
+  "date": "2026-12-27",
+  "dateLabel": "27. Dezember 2026",
   "notes": [
-    "Neu: Abitur → Abi-Materialien: Vorgaben 2027, Operatoren, Beispielaufgaben, Altklausuren und IQB-Übungsaufgaben für jedes deiner Abifächer"
+    "Neu: Bereich „Projekte“ begleitet dich bei Referaten, Präsentationen und Ausarbeitungen – in sechs Phasen vom Thema bis zum Abschluss",
+    "Thema & Leitfrage: Claude hilft beim Eingrenzen, das Aufgabenblatt wird per Foto zur Checkliste, der Zeitplan erscheint unter Heute",
+    "Recherche: Suchbegriffe auf Deutsch und Englisch und passende Quellen für dein Fach",
+    "Quellenkartei: Titelseite fotografieren, Quellencheck als Ampel, Exzerpte mit Seitenzahl, Zitierhilfe und fertiges Literaturverzeichnis",
+    "Gliederung: Ideen sammeln, als Mindmap ordnen lassen, Feedback von Claude",
+    "Präsentation: Folien aus der Gliederung, als PowerPoint mit Quellenfolie, dazu Moderationskarten und Handout als Word-Datei",
+    "Claude arbeitet in Projekten als Coach: Es fragt zurück und gibt Feedback, schreibt aber nichts für dich"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
