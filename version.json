@@ -1,16 +1,16 @@
 {
-  "build": 16,
-  "version": "2.4",
+  "build": 17,
+  "version": "2.5",
   "date": "2026-12-27",
   "dateLabel": "27. Dezember 2026",
   "notes": [
-    "Neu: Bereich „Projekte“ begleitet dich bei Referaten, Präsentationen und Ausarbeitungen – in sechs Phasen vom Thema bis zum Abschluss",
-    "Thema & Leitfrage: Claude hilft beim Eingrenzen, das Aufgabenblatt wird per Foto zur Checkliste, der Zeitplan erscheint unter Heute",
-    "Recherche: Suchbegriffe auf Deutsch und Englisch und passende Quellen für dein Fach",
-    "Quellenkartei: Titelseite fotografieren, Quellencheck als Ampel, Exzerpte mit Seitenzahl, Zitierhilfe und fertiges Literaturverzeichnis",
-    "Gliederung: Ideen sammeln, als Mindmap ordnen lassen, Feedback von Claude",
-    "Präsentation: Folien aus der Gliederung, als PowerPoint mit Quellenfolie, dazu Moderationskarten und Handout als Word-Datei",
-    "Claude arbeitet in Projekten als Coach: Es fragt zurück und gibt Feedback, schreibt aber nichts für dich"
+    "Behoben: In Projekten ließen sich keine Vorgaben eintragen, Häkchen und Knöpfe reagierten nicht und der Coach antwortete nicht",
+    "Neu: Phase „Üben“ – Probevortrag mit Zeit je Folie und Zielzeit, auf Wunsch mit Mitschrift; Claude gibt Feedback zu Tempo, Füllwörtern und Aufbau",
+    "Neu: Rückfragen-Training – Claude spielt Lehrkraft, Mitschüler oder Kritiker und stellt dir fünf Fragen zu deinem Vortrag",
+    "Neu: Karteikarten aus deinem Projekt, die direkt unter „Lernen“ landen",
+    "Neu: Paraphrasen-Check bei Exzerpten und Belege-Check für deine Folien",
+    "Neu: Gruppenarbeit – Aufgaben verteilen und das Projekt als Datei weitergeben und importieren",
+    "Projekt löschen geht jetzt auch unter „Projektdaten“"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
