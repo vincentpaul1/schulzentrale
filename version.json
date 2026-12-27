@@ -1,16 +1,12 @@
 {
-  "build": 17,
-  "version": "2.5",
+  "build": 18,
+  "version": "2.6",
   "date": "2026-12-27",
   "dateLabel": "27. Dezember 2026",
   "notes": [
-    "Behoben: In Projekten ließen sich keine Vorgaben eintragen, Häkchen und Knöpfe reagierten nicht und der Coach antwortete nicht",
-    "Neu: Phase „Üben“ – Probevortrag mit Zeit je Folie und Zielzeit, auf Wunsch mit Mitschrift; Claude gibt Feedback zu Tempo, Füllwörtern und Aufbau",
-    "Neu: Rückfragen-Training – Claude spielt Lehrkraft, Mitschüler oder Kritiker und stellt dir fünf Fragen zu deinem Vortrag",
-    "Neu: Karteikarten aus deinem Projekt, die direkt unter „Lernen“ landen",
-    "Neu: Paraphrasen-Check bei Exzerpten und Belege-Check für deine Folien",
-    "Neu: Gruppenarbeit – Aufgaben verteilen und das Projekt als Datei weitergeben und importieren",
-    "Projekt löschen geht jetzt auch unter „Projektdaten“"
+    "Nachrichten unter Kurse lassen sich jetzt als gelesen markieren oder wegstreichen – einzeln oder alle auf einmal",
+    "Weggestrichene Nachrichten kannst du jederzeit wieder einblenden",
+    "Auch Talk-Räume lassen sich als gelesen markieren; die Zahl neben „Kurse“ zählt nur noch Ungelesenes"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
