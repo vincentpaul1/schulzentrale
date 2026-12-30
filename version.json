@@ -1,12 +1,14 @@
 {
-  "build": 18,
-  "version": "2.6",
-  "date": "2026-12-27",
-  "dateLabel": "27. Dezember 2026",
+  "build": 19,
+  "version": "2.7",
+  "date": "2026-12-30",
+  "dateLabel": "30. Dezember 2026",
   "notes": [
-    "Nachrichten unter Kurse lassen sich jetzt als gelesen markieren oder wegstreichen – einzeln oder alle auf einmal",
-    "Weggestrichene Nachrichten kannst du jederzeit wieder einblenden",
-    "Auch Talk-Räume lassen sich als gelesen markieren; die Zahl neben „Kurse“ zählt nur noch Ungelesenes"
+    "Neu: Rechner – ein CAS mit den Befehlen vom TI-Nspire (solve, derivative, integral, limit, binomCdf, normCdf, invNorm, rref …), exakte Ergebnisse mit Brüchen und Wurzeln",
+    "Graph mit mehreren Funktionen, Schiebereglern für Parameter, Nullstellen, Extrema, Wendepunkten, Schnittpunkten, Flächen und Tangenten",
+    "Abi-Werkzeuge: Funktionsuntersuchung, Steckbriefaufgaben, Geometrie (Lage, Abstand, Winkel), Übergangsmatrizen, Gauß-Verfahren, Binomialverteilung, Hypothesentest, Normalverteilung, Vierfeldertafel",
+    "Zeichnen mit dem Apple Pencil auf Notizblättern – Claude kann Handschrift in den Rechner übernehmen und deinen Rechenweg prüfen",
+    "Den Rechner kannst du in den Einstellungen wie die anderen Bereiche ausblenden"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
