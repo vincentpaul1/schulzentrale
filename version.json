@@ -1,14 +1,15 @@
 {
-  "build": 19,
-  "version": "2.7",
+  "build": 20,
+  "version": "2.8",
   "date": "2026-12-30",
   "dateLabel": "30. Dezember 2026",
   "notes": [
-    "Neu: Rechner – ein CAS mit den Befehlen vom TI-Nspire (solve, derivative, integral, limit, binomCdf, normCdf, invNorm, rref …), exakte Ergebnisse mit Brüchen und Wurzeln",
-    "Graph mit mehreren Funktionen, Schiebereglern für Parameter, Nullstellen, Extrema, Wendepunkten, Schnittpunkten, Flächen und Tangenten",
-    "Abi-Werkzeuge: Funktionsuntersuchung, Steckbriefaufgaben, Geometrie (Lage, Abstand, Winkel), Übergangsmatrizen, Gauß-Verfahren, Binomialverteilung, Hypothesentest, Normalverteilung, Vierfeldertafel",
-    "Zeichnen mit dem Apple Pencil auf Notizblättern – Claude kann Handschrift in den Rechner übernehmen und deinen Rechenweg prüfen",
-    "Den Rechner kannst du in den Einstellungen wie die anderen Bereiche ausblenden"
+    "Rechner: Das Ergebnis erscheint schon beim Tippen, wie beim Taschenrechner",
+    "Zeichnen: Schreib eine Rechnung und dahinter ein =, dann steht das Ergebnis daneben – es rechnet neu, wenn du etwas änderst",
+    "Graph skizzieren: Zeichne einen Graphen grob, daraus wird eine passende Funktion mit Schiebereglern zum Anpassen",
+    "Zeichnen: Mit zwei Fingern kurz tippen wechselt zwischen Stift und Radierer",
+    "Notizblätter lassen sich als PDF direkt in den richtigen Fachordner in OneDrive ablegen, auf Wunsch automatisch aktuell",
+    "Behoben: Das Feld „n“ bei „Matrizen rechnen“ ragte aus der Karte heraus"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
