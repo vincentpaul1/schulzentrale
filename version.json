@@ -1,11 +1,10 @@
 {
-  "build": 22,
-  "version": "2.10",
+  "build": 23,
+  "version": "2.11",
   "date": "2026-12-30",
   "dateLabel": "30. Dezember 2026",
   "notes": [
-    "Rechner: Legst du eine Funktion fest, z. B. f(x):=x^2-2, kannst du sie mit „Als Graph zeigen“ sofort zeichnen lassen",
-    "Graph: Alle im Rechner festgelegten Funktionen stehen als Knöpfe bereit – antippen zeigt sie im Graphen, nochmal antippen nimmt sie heraus"
+    "Rechner: Neuer Knopf „Vollbild“ – Seitenleiste und Kopfzeile verschwinden, Zeichnen und Graph nutzen den ganzen Bildschirm. Zurück mit „Vollbild beenden“ oder Esc"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
