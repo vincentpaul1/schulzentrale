@@ -1,15 +1,14 @@
 {
-  "build": 20,
-  "version": "2.8",
+  "build": 21,
+  "version": "2.9",
   "date": "2026-12-30",
   "dateLabel": "30. Dezember 2026",
   "notes": [
-    "Rechner: Das Ergebnis erscheint schon beim Tippen, wie beim Taschenrechner",
-    "Zeichnen: Schreib eine Rechnung und dahinter ein =, dann steht das Ergebnis daneben – es rechnet neu, wenn du etwas änderst",
-    "Graph skizzieren: Zeichne einen Graphen grob, daraus wird eine passende Funktion mit Schiebereglern zum Anpassen",
-    "Zeichnen: Mit zwei Fingern kurz tippen wechselt zwischen Stift und Radierer",
-    "Notizblätter lassen sich als PDF direkt in den richtigen Fachordner in OneDrive ablegen, auf Wunsch automatisch aktuell",
-    "Behoben: Das Feld „n“ bei „Matrizen rechnen“ ragte aus der Karte heraus"
+    "Zeichnen: Schreibst du dein Ergebnis selbst hinter das =, rechnet die App nicht mehr dazwischen und schreibt nichts mehr darüber",
+    "Gleichungen wie 3x = 8 werden erkannt und gelöst, die Lösung steht daneben (⇒ x = 8/3)",
+    "Funktionen festlegen, z. B. f(x) = x² + 1, und mit „Graph zeigen“ direkt aufs Blatt zeichnen lassen",
+    "Unter dem Blatt steht alles Erkannte – mit einem Tipp geht es in den Rechner oder den Graph-Tab",
+    "Zoomen: mit zwei Fingern auseinanderziehen oder mit den Knöpfen − und +"
   ],
   "file": "Schulzentrale-Mitschueler.html"
 }
